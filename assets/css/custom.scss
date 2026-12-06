@@ -1,0 +1,58 @@
+---
+---
+@import "minima";
+
+body {
+    background-color: #181818;
+    color: #d8d8d8;
+}
+
+.site-header {
+    background-color: #1b1b1b;
+    border-top: 0;
+    border-bottom: 1px solid #333;
+}
+
+.site-title,
+.site-title:visited {
+    color: #ffffff;
+}
+
+.page-link {
+    color: #cccccc !important;
+}
+
+.page-link:hover {
+    color: #ffffff !important;
+}
+
+a {
+    color: #7ab7ff;
+}
+
+a:hover {
+    color: #a6d1ff;
+}
+
+.site-footer {
+    background-color: #1b1b1b;
+    border-top: 1px solid #333;
+}
+
+.post-content {
+    color: #e0e0e0;
+}
+
+.theorem {
+    background-color: #202020;
+    border-left: 4px solid #4c8fff;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.definition {
+    background-color: #202020;
+    border-left: 4px solid #2bb673;
+    padding: 1rem;
+    margin: 1rem 0;
+}

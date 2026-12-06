@@ -4,15 +4,20 @@ title: About
 permalink: /about/
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+Welcome to my mathematical notebook.
 
-You can find the source code for Minima at GitHub:
-[jekyll][jekyll-organization] /
-[minima](https://github.com/jekyll/minima)
+I hold a Master's degree in Pure Mathematics and originally focused on a dissertation studying a proof of the Gauss-Bonnet-Chern theorem, including characteristic classes arising from invariant polynomials, Hodge theory, Lie algebras, and connections on vector bundles.
 
-You can find the source code for Jekyll at GitHub:
-[jekyll][jekyll-organization] /
-[jekyll](https://github.com/jekyll/jekyll)
+This website documents my ongoing mathematical journey.
 
+My current focus is graduate-level algebra, with long-term interests including:
 
-[jekyll-organization]: https://github.com/jekyll
+- Commutative algebra
+- Algebraic geometry
+- Differential geometry
+- Topology
+- Moduli spaces
+
+The aim of this site is to record ideas, proofs, examples, and reflections as I work through textbooks and research literature.
+
+Many posts will consist of learning notes rather than polished expositions. The hope is that documenting the process of learning mathematics will be useful both to myself and to others following a similar path.
