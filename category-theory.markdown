@@ -15,25 +15,29 @@ class="diagram-small">
 
 ## Why Categories?
 *"Who? What? Where? When? Why? How?"* I believe this is the idiom drilled into a lot of students from a young age with the intention
-of shaping how they process new information. Let us adopt this protocol, then.
+of shaping how they process new information. So let's apply these questions to category theory.
 
-The who, where and when are pretty easy. A quick Google search reveals that the first notion 
-of a category was constructed during the 1940s in Poland by Samuel Eilenberg and Saunders Mac Lane and was initially introduced 
-for the needs of homological algebra (see [here](https://en.wikipedia.org/wiki/Category_theory?googsrc=ai-uk#Historical_notes)).
-However, their version was relatively unpolished when compared to what is taught today.
+The who, where and when are pretty easy. Category theory was introduced in the 1940s by Samuel Eilenberg and Saunders Mac Lane,
+working in the United States, initially to make sense of "natural" constructions in algebraic topology and homological algebra
+(see [here](https://en.wikipedia.org/wiki/Category_theory?googsrc=ai-uk#Historical_notes)). Their original version was 
+far less polished than what is taught today.
 
-The renowned mathematician Emmy Noether, a teacher of Eilenberg, is stated to have realised that:
+Emmy Noether, who influenced Mac Lane, championed the idea that understanding a mathematical structure means understanding the 
+maps that preserve it. I think this gives us a good insight into the *why*. By using category theory, we can study the
+structure of, say, groups by analysing their homomorphisms instead of the groups' elements directly. The same may be 
+applied to rings, modules, vector spaces, manifolds, vector bundles, etc. This is what makes category theory such a 
+potent tool for studying mathematical structures.
 
-> *"Understanding a type of mathematical structure requires understanding the processes that preserve that structure."*
+Now we have only the what and the how left, and we explore at length in the following sections. But, for the sake of 
+this introduction, here is the short version: 
 
-Which I believe gives us a good insight into the *why*. In that, using category theory, we can study the structure of,
-let's say, groups by instead analysing group homomorphisms. The same may be applied to rings, modules, vector spaces, 
-manifolds, vector bundles, etc. This is what makes category theory such a potent tool for studying 
-mathematical structures.
+> A category consists of a collection of objects and, for each pair of objects,
+> a set of morphisms between them, together with an associative way of composing morphisms and an identity morphism for
+> each object. Often the morphisms are structure-preserving functions, but they need not be.
 
-Now we have only the what and the how left, which we explore at length in the following sections. But, for the sake of 
-this introduction, the short version is that a category consists of two things: a collection of *objects* and, for 
-any pair of objects, a set of *morphisms* (links, functions) between these objects that respect composition.
+Throughout this page, I will mainly draw on two sources. Paolo Aluffi's [*Algebra: Chapter 0*](https://books.google.co.uk/books?id=deWkZWYbyHQC&source=gbs_navlinks_s) 
+gives a brief introduction to the category theory needed for algebra. Ravi Vakil's [*The Rising Sea*](https://www.jstor.org/stable/jj.30669912)
+goes further, since category theory plays a much larger role in algebraic geometry.
 
 ## Definition
 <div class="definition" markdown="1">
