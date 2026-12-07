@@ -14,21 +14,21 @@ class="diagram-small">
 </figure> -->
 
 ## Why Categories?
-*"Who? What? Where? When? Why? How?"* I believe this is the idiom drilled into a lot of students from a young age with the intention
+*"Who? What? Where? When? Why? How?"* I believe this is the checklist drilled into a lot of students from a young age with the intention
 of shaping how they process new information. So let's apply these questions to category theory.
 
 The who, where and when are pretty easy. Category theory was introduced in the 1940s by Samuel Eilenberg and Saunders Mac Lane,
 working in the United States, initially to make sense of "natural" constructions in algebraic topology and homological algebra
-(see [here](https://en.wikipedia.org/wiki/Category_theory?googsrc=ai-uk#Historical_notes)). Their original version was 
+(see [here](https://en.wikipedia.org/wiki/Category_theory#Historical_notes)). Their original version was 
 far less polished than what is taught today.
 
-Emmy Noether, who influenced Mac Lane, championed the idea that understanding a mathematical structure means understanding the 
+Emmy Noether, a major influence on Mac Lane, championed the idea that understanding a mathematical structure means understanding the 
 maps that preserve it. I think this gives us a good insight into the *why*. By using category theory, we can study the
-structure of, say, groups by analysing their homomorphisms instead of the groups' elements directly. The same may be 
-applied to rings, modules, vector spaces, manifolds, vector bundles, etc. This is what makes category theory such a 
-potent tool for studying mathematical structures.
+structure of, say, groups by analysing their homomorphisms instead of the groups' elements directly. It also lets us define familiar
+constructions, such as products and quotients of groups, purely in terms of homomorphisms. The same approach works for rings, 
+modules, vector spaces, manifolds, vector bundles and more. This is what makes category theory such a potent tool.
 
-Now we have only the what and the how left, and we explore at length in the following sections. But, for the sake of 
+Now we have only the what and the how left, and we explore both at length in the following sections. But for the sake of 
 this introduction, here is the short version: 
 
 > A category consists of a collection of objects and, for each pair of objects,
@@ -39,9 +39,3 @@ Throughout this page, I will mainly draw on two sources. Paolo Aluffi's [*Algebr
 gives a brief introduction to the category theory needed for algebra. Ravi Vakil's [*The Rising Sea*](https://www.jstor.org/stable/jj.30669912)
 goes further, since category theory plays a much larger role in algebraic geometry.
 
-## Definition
-<div class="definition" markdown="1">
-
-**Definition of a Category**
-
-</div>

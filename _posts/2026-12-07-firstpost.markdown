@@ -14,7 +14,7 @@ $$
 WOO, and again
 
 $$
-H^\bullet(\mathbb{C}P^n;\mathbb{Z})=\mathbb{Z}[h]/(h^{n+1})
+H^*(\mathbb{C}P^n;\mathbb{Z})=\mathbb{Z}[h]/(h^{n+1})
 $$
 
 *aah*. In your **FACE**, whoever you are!
