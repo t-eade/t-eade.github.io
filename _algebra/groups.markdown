@@ -1,6 +1,7 @@
 ---
 layout: single
 title: Groups
+permalink: /algebra/groups/
 ---
 A group is a set $G$ paired with an operation
 
