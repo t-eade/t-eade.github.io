@@ -3,21 +3,21 @@ layout: single
 title: "My First Post! 🥹"
 ---
 
-On my end, this marks the end of the first hurdle when creating this website. Making it work! I am so happy, the person helping me set this up kept imploring that I would not be able to use the Euler math font. But here it is 
+On my end, this marks the end of the first hurdle when creating this website. Making it work! I am so happy, the entity helping me set this up kept imploring that I would not be able to use the Euler math font. But here it is:
 
 $$
 c(T\mathbb{C}P^n)=(1+H)^{n+1}
 $$
 
-WOOOOO, and again
+WOO, and again
 
 $$
-H^*(\mathbb{C}P^n;\mathbb{Z})=\mathbb{Z}[h]/(h^{n+1})
+H^\bullet(\mathbb{C}P^n;\mathbb{Z})=\mathbb{Z}[h]/(h^{n+1})
 $$
 
-aaaahh. In your face, whoever you are.
+*aah*. In your **FACE**, whoever you are!
 
-To anyone reading this, probably just myself, this website will simply be my personal journal through learning graduate level algebra and beyond. I am hoping to go into algebraic geometry further down the line and maybe recap some topics in differential geometry that I did while completing my masters. But who knows. I am really hopeful that at some point in time this site will help *somebody*.
+To anyone reading this, probably just myself, this website will simply be my personal journal through learning graduate level algebra and beyond. I am hoping to go into algebraic geometry further down the line and maybe recap some topics in differential geometry that I did while completing my masters. But who knows. I am really hopeful that at some point in time this site will be helpful to *somebody*.
 
 ## This Week's Hopefuls 🤞
 

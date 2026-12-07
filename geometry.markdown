@@ -8,5 +8,5 @@ This section contains my notes on geometry.
 
 ## Topics
 
-- Differential geometry
-- Algebraic geometry
+- [Differential geometry](/geometry/differential-geometry/)
+- [Algebraic geometry](/geometry/algebraic-geometry/)
