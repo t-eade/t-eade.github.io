@@ -1,0 +1,187 @@
+/* ------------------------------------ */
+/* Shared styling */
+/* ------------------------------------ */
+
+.theorem,
+.proposition,
+.lemma,
+.corollary,
+.definition,
+.example,
+.remark,
+.proof {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.theorem p:last-child,
+.proposition p:last-child,
+.lemma p:last-child,
+.corollary p:last-child,
+.definition p:last-child,
+.example p:last-child,
+.remark p:last-child,
+.proof p:last-child {
+    margin-bottom: 0;
+}
+
+/* ------------------------------------ */
+/* Theorem-like environments */
+/* ------------------------------------ */
+
+.theorem {
+    background: #1d2330;
+    border-left: 5px solid #4f83ff;
+}
+
+/* ------------------------------------ */
+
+.proposition {
+    background: #16282d;
+    border-left: 5px solid #37c8ab;
+}
+
+/* ------------------------------------ */
+
+.lemma {
+    background: #1d2330;
+    border-left: 5px solid #9cb8ff;
+}
+
+/* ------------------------------------ */
+
+.corollary {
+    background: #1d2330;
+    border-left: 5px solid #bfd2ff;
+}
+
+.corollary::before {
+    content: "Corollary";
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+/* ------------------------------------ */
+/* Definitions */
+/* ------------------------------------ */
+
+.definition {
+    background: #1e2b21;
+    border-left: 5px solid #4caf50;
+}
+
+/* ------------------------------------ */
+/* Examples */
+/* ------------------------------------ */
+
+.example {
+    background: #302617;
+    border-left: 5px solid #d4a444;
+}
+
+.example::before {
+    content: "Example";
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+/* ------------------------------------ */
+/* Remarks */
+/* ------------------------------------ */
+
+.remark {
+    background: #272727;
+    border-left: 5px solid #888888;
+}
+
+.remark::before {
+    content: "Remark";
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+/* ------------------------------------ */
+/* Proofs */
+/* ------------------------------------ */
+
+.proof {
+    background: #181818;
+    border-left: 4px solid #777777;
+}
+
+.proof::before {
+    content: "Proof";
+    display: block;
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+
+.proof::after {
+    content: "∎";
+    display: block;
+    text-align: right;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+}
+
+/* ------------------------------------ */
+/* Optional named theorem titles */
+/* ------------------------------------ */
+
+.box-title {
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+
+.exercise {
+    background: #241f30;
+    border-left: 5px solid #b784ff;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+}
+
+.exercise::before {
+    content: "Exercise";
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+.diagram-figure {
+    text-align: center;
+    margin: 2rem auto;
+}
+
+.diagram-figure figcaption {
+    margin-top: 0.75rem;
+    font-style: italic;
+    color: #bbbbbb;
+}
+
+.diagram-small {
+    width: 20%;
+    height: auto;
+    margin: 2rem auto;
+}
+
+.diagram-medium {
+    width: 30%;
+    height: auto;
+}
+
+.diagram-large {
+    width: 50%;
+    height: auto;
+}
+
+.diagram-full {
+    width: 100%;
+    height: auto;
+}

@@ -8,7 +8,7 @@ This section contains my notes on graduate algebra.
 
 ## Topics
 
-- [Groups](/algebra/groups/)
-- Rings
+- Groups
+- [Rings](/algebra/rings/)
 - Modules
 - Galois Theory

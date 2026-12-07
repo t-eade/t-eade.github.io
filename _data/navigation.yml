@@ -5,11 +5,5 @@ main:
   - title: "Blog"
     url: /blog/
 
-  - title: "Algebra"
-    url: /algebra/
-
-  - title: "Geometry"
-    url: /geometry/
-
-  - title: "Reading Notes"
-    url: /reading-notes/
+  - title: "Categories"
+    url: /category-theory/

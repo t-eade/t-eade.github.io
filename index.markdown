@@ -18,12 +18,12 @@ This site contains:
 ## Current Reading
 
 - Aluffi - Algebra: Chapter 0
+- Vakil - Foundations of Algebraic Geometry
 
 ## Explore
 
 - [Blog](/blog/)
-- [Algebra](/algebra/)
-- [Geometry](/geometry/)
+- [Categories](/category-theory/)
 - [About](/about/)
 
 ## Recent Posts
