@@ -1,0 +1,15 @@
+main:
+  - title: "About"
+    url: /about/
+
+  - title: "Blog"
+    url: /blog/
+
+  - title: "Algebra"
+    url: /algebra/
+
+  - title: "Geometry"
+    url: /geometry/
+
+  - title: "Reading Notes"
+    url: /reading-notes/

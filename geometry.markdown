@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: single
 title: Geometry
 permalink: /geometry/
 ---

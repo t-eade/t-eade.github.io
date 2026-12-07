@@ -1,0 +1,24 @@
+---
+layout: single
+title: "My First Post! 🥹"
+---
+
+On my end, this marks the end of the first hurdle when creating this website. Making it work! I am so happy, the person helping me set this up kept imploring that I would not be able to use the Euler math font. But here it is 
+
+$$
+c(T\mathbb{C}P^n)=(1+H)^{n+1}
+$$
+
+WOOOOO, and again
+
+$$
+H^*(\mathbb{C}P^n;\mathbb{Z})=\mathbb{Z}[h]/(h^{n+1})
+$$
+
+aaaahh. In your face, whoever you are.
+
+To anyone reading this, probably just myself, this website will simply be my personal journal through learning graduate level algebra and beyond. I am hoping to go into algebraic geometry further down the line and maybe recap some topics in differential geometry that I did while completing my masters. But who knows. I am really hopeful that at some point in time this site will help *somebody*.
+
+## This Week's Hopefuls 🤞
+
+This week I am simply hoping to write a section on groups and rings, as that is about as far as I got to in Aluffi's book before I had the idea to document my journey.

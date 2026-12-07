@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: single
 title: Algebra
 permalink: /algebra/
 ---
