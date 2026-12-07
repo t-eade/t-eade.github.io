@@ -21,4 +21,4 @@ To anyone reading this, probably just myself, this website will simply be my per
 
 ## This Week's Hopefuls 🤞
 
-This week I am simply hoping to write a section on groups and rings, as that is about as far as I got to in Aluffi's book before I had the idea to document my journey.
+This week I am simply hoping to write a section introducing category theory. I am a modern mathematician after all, and category theory is incredibly important to the topic of algebraic geometry, while also providing a useful outlook on other topics in mathematics as well.
