@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "My First Post! 🥹"
+tags: [category-theory]
 ---
 
 ## Monday, 7th of December 2026

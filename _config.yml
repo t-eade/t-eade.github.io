@@ -23,12 +23,15 @@ kramdown:
 collections:
   algebra:
     output: true
+    sort_by: order
 
   geometry:
     output: true
+    sort_by: order
 
-  reading:
+  category-theory:
     output: true
+    sort_by: order
 
 defaults:
   - scope:
@@ -37,3 +40,16 @@ defaults:
       layout: single
       author_profile: false
       mathjax: true
+
+search: true
+search_full_content: true
+
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
+
+include:
+  - _pages

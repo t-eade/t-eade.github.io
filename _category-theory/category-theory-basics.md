@@ -1,9 +1,12 @@
 ---
 layout: single
-title: Category Theory
-permalink: /category-theory/
+title: Category Theory Basics
+permalink: /category-theory/category-theory-basics/
 toc: true
 toc_sticky: true
+excerpt: "Definitions, examples and constructions, following Aluffi, Vakil and Riehl."
+last_modified_at: 2026-12-09
+order: 1
 ---
 
 <!-- <figure class="diagram">
@@ -216,7 +219,7 @@ We will give a few more important examples before moving on to the next section.
  - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a full subcategory of $\cat{Grp}$.
  - $\cat{Ring}$: Rings with ring homomorphisms. Also important is the category $\cat{CRing}$ of commutative rings, a full subcategory of $\cat{Ring}$.
  - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
- - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set R=k).
+ - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).
  - $\cat{Top}$: Topological spaces with continuous maps.
  - $\cat{Man}:$ Smooth manifolds and smooth maps.
 

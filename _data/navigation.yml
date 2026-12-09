@@ -7,3 +7,12 @@ main:
 
   - title: "Category Theory"
     url: /category-theory/
+
+  - title: "Algebra"
+    url: /algebra/
+
+  - title: "Geometry"
+    url: /geometry/
+
+  - title: "Tags"
+    url: /tags/
