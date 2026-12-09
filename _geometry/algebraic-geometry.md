@@ -6,6 +6,7 @@ toc: true
 toc_sticky: true
 excerpt: "The beginning of my struggles through understanding varieties and schemes."
 last_modified_at: 2026-12-09
+order: 1
 ---
 
 <!-- <figure class="diagram">

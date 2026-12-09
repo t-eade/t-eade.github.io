@@ -48,7 +48,7 @@ detailed exposition on its origins in the first chapter.
 ### Definition
 First and foremost, we need to define what a category is.
 
-<div class="definition" markdown="1">
+<div class="definition" id="def-category" markdown="1">
 
 **What is a Category?**
 
@@ -113,7 +113,7 @@ $$
 
 to be the subset of isomorphisms on the object $X\in\cat C$ to itself, called the *automorphism group* of $X$.
 
-<div class="definition" markdown="1">
+<div class="definition" id="def-subcategory" markdown="1">
 
 **Subcategories**
 
@@ -221,6 +221,6 @@ We will give a few more important examples before moving on to the next section.
  - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
  - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).
  - $\cat{Top}$: Topological spaces with continuous maps.
- - $\cat{Man}:$ Smooth manifolds and smooth maps.
+ - $\cat{Man}$: Smooth manifolds and smooth maps.
 
 </div>

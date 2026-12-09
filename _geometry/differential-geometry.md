@@ -6,6 +6,7 @@ toc: true
 toc_sticky: true
 excerpt: "A page where I revisit areas I covered in my dissertation."
 last_modified_at: 2026-12-09
+order: 2
 ---
 
 <!-- <figure class="diagram">

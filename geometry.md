@@ -1,5 +1,5 @@
 ---
-title: "Geomtry"
+title: "Geometry"
 layout: collection
 permalink: /geometry/
 collection: geometry
