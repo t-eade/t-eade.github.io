@@ -84,8 +84,8 @@ $$
 f:X\then Y
 $$
 
-for objects $X,Y\in\obj(\cat C)$. Often we will use $\cat C$ instead of $\obj(C)$ and drop the $\cat C$ for morphisms.
-So we are left with $\Mor(X,Y)$ the set of morphisms for objects $X,Y\in\cat C$. Finally, we set 
+for objects $X,Y\in\obj(\cat C)$. Often we will use $\cat C$ instead of $\obj(\cat C)$ and drop the $\cat C$ for morphisms.
+So we are left with $\Mor(X,Y)$ the set of morphisms between objects $X,Y\in\cat C$. Finally, we set 
 
 $$
 \End_{\cat C}(X):=\Mor_{\cat C}(X,X)
@@ -94,8 +94,8 @@ $$
 and refer to elements of $\End_{\cat C}(X)$ as *endomorphisms* of $X$. As before, we sometimes drop the $\cat C$ when we
 already know what category we are working in.
 
-Notice that, from the definition given above, given a category $\cat C$ and object $X\in\cat C$ the identity
-$\id_X\in\End(X)$ is unique. Indeed, if $f\in\End(X)$ is any other endomorphism satisfying the axioms of an identity, then
+Notice that, from the definition given above, for a category $\cat C$ and object $X\in\cat C$, the identity
+$\id_X\in\End(X)$ is unique. Indeed, if $f\in\End(X)$ is any other endomorphism satisfying the properties of an identity, then
 
 $$
 \id_X=\id_X\circ f=f.
@@ -105,10 +105,30 @@ For a given category $\cat C$, a morphism $f\in\Mor(X,Y)$ is said to be an *isom
 such that $g\circ f=\id_X$ and $f\circ g=\id_Y$. We allow 
 
 $$
-\Aut_{\cat C}(X)\subset\End_{\cat C}(X)
+\Aut_{\cat C}(X)\subseteq\End_{\cat C}(X)
 $$
 
-to be the subset of isomorphisms of the object $X\in\cat C$, called the *automorphism group* of $X$.
+to be the subset of isomorphisms on the object $X\in\cat C$ to itself, called the *automorphism group* of $X$.
+
+<div class="definition" markdown="1">
+
+**Subcategories**
+
+A category $\cat{A}$ is a *subcategory* of some category $\cat B$ if $\obj(\cat A)$ is a subcollection of $\obj(\cat B)$ and for any $X,Y\in\cat A$ we have
+
+$$
+\Mor_{\cat A}(X,Y)\subseteq\Mor_{\cat B}(X,Y).
+$$
+
+Composition and identities are inherited from $\cat B$.
+
+The subcategory $\cat A$ is *full* if
+
+$$
+\Mor_{\cat A}(X,Y)=\Mor_{\cat B}(X,Y).
+$$
+
+</div>
 
 ### Examples
 
@@ -117,6 +137,87 @@ to be the subset of isomorphisms of the object $X\in\cat C$, called the *automor
 **$\cat{Set}$**
 
 Probably the most familiar and easiest to reconcile this concept with. The category $\cat{Set}$ has ordinary sets as its objects, and 
-set functions as its morphisms.
+set functions as its morphisms. Clearly, it is a category as every set $X\in\cat{Set}$ has endomorphism 
+
+$$
+\id_X:X\then X
+$$
+
+given by $\id_X(x)=x$ for all $x\in X$, which is the identity on $X$. 
+
+For any sets $X,Y,Z$, and set functions 
+$f\in\Mor_{\cat{Set}}(X,Y)$ and $g\in\Mor_{\cat{Set}}(Y,Z)$, their composition, given by 
+
+$$
+\begin{split}
+    g\circ f:X&\longrightarrow Z\\ x&\longmapsto g(f(x)),
+\end{split}
+$$
+
+is a morphism in $\Mor_{\cat{Set}}(X,Z)$. Associativity of $\circ$ is easy to verify as for some functions $f,g,h$, 
+
+$$
+h((g\circ f)(x))=h(g(f(x)))=(h\circ g)(f(x)).
+$$
+
+</div>
+
+This is a nice, easy example to wrap your head around. In this category, the isomorphisms are precisely the bijections 
+between sets and the structure being preserved by these isomorphisms is the cardinality.
+
+<div class="example" markdown="1">
+
+**$\cat{Grp}$**
+
+The category $\cat{Grp}$ has as objects all groups, and for groups $G,H$ the morphisms are the group homomorphisms:
+
+$$
+\begin{split}
+    \Hom_{\cat{Grp}}(G,H)&:=\Mor_{\cat{Grp}}(G,H)\\&=\{\phi:G\then H\,|\,\phi(ab)=\phi(a)\phi(b),\forall a,b\in G\}.
+\end{split}
+$$
+
+Composition is the usual composition of functions. This is well-defined because a composite of homomorphisms is again 
+a homomorphism, and the identity function $\id_G$ (for group $G$) is a homomorphism, so it serves as the identity morphism.
+Associativity is inherited from associativity of composition of functions.
+
+We write $\Hom$ instead of $\Mor$ to emphasise that the morphisms are structure-preserving maps. We will do the same 
+for rings, modules, vector spaces and so on.
+
+Recall that a morphism $f:X\then Y$ in a category is an isomorphism if there is a morphism $g:Y\then X$ with $g\circ f=\id_X$ 
+and $f\circ g=\id_Y$. In $\cat{Grp}$, the isomorphisms are exactly the bijective homomorphisms. Indeed, if $\phi:G\then H$
+is a bijective homomorphism, its inverse function is again a homomorphism: for $a,b\in H$, 
+
+$$
+\begin{split}
+    \phi\inv(ab)&=\phi\inv(\phi(\phi\inv(a))\cdot\phi(\phi\inv(b)))\\&=\phi\inv(\phi(\phi\inv(a)\phi\inv(b)))\\&=\phi\inv(a)\phi\inv(b).
+\end{split}
+$$
+
+This is a special feature of algebraic structures. We will see later that a bijective morphism need not be an isomorphism.
+
+</div>
+
+Note that every group has an underlying set, and every homomorphism is in particular a function between these sets,
+so we may regard $\Hom_{\cat{Grp}}(G,H)$ as a subset of all the functions $G\then H$. However, $\cat{Grp}$ is *not* a
+subcategory of $\cat{Set}$: an object of $\cat{Grp}$ is a set *together with* a group structure, not just a set. Later on,
+the language of functors will allow us to make this precise.
+
+The group structure is already part of each object, but the *morphisms* are what see it: a function $G\then H$ is a morphism 
+of $\cat{Grp}$ precisely when it respects the group operations. This is a first hint that, in category theory, mathematical 
+structures are characterised by the way they map to one another.
+
+We will give a few more important examples before moving on to the next section.
+
+<div class="example" markdown="1">
+
+**Some more examples**
+
+ - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a full subcategory of $\cat{Grp}$.
+ - $\cat{Ring}$: Rings with ring homomorphisms. Also important is the category $\cat{CRing}$ of commutative rings, a full subcategory of $\cat{Ring}$.
+ - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
+ - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set R=k).
+ - $\cat{Top}$: Topological spaces with continuous maps.
+ - $\cat{Man}:$ Smooth manifolds and smooth maps.
 
 </div>

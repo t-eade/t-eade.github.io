@@ -12,6 +12,7 @@ author:
 
 plugins:
   - jekyll-feed
+  - jekyll-include-cache
 
 markdown: kramdown
 

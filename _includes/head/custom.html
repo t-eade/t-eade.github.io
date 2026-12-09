@@ -1,37 +1,41 @@
+{% if page.mathjax %}
 <script>
-window.MathJax = {
-  tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      macros: {
-          GL: "\\operatorname{GL}",
-          SL: "\\operatorname{SL}",
-          Hom: "\\operatorname{Hom}",
-          End: "\\operatorname{End}",
-          Ext: "\\operatorname{Ext}",
-          Tor: "\\operatorname{Tor}",
-          Gal: "\\operatorname{Gal}",
-          Aut: "\\operatorname{Aut}",
-          Spec: "\\operatorname{Spec}",
-          Proj: "\\operatorname{Proj}",
-          Pic: "\\operatorname{Pic}",
-          Div: "\\operatorname{Div}",
-          Sym: "\\operatorname{Sym}",
-          Gr: "\\operatorname{Gr}",
-          obj: "\\operatorname{obj}",
-          Mor: "\\operatorname{Mor}",
-          id: "\\mathbb 1",
-          cat: "\\mathsf",
-          then: "\\rightarrow",
-          End: "\\operatorname{End}",
-          Aut: "\\operatorname{Aut}",
-      },
-      processEscapes: true,
-      tags: 'ams'
-  },
-  output: { fontExtensions: ['mathjax-euler'] }
-};
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            macros: {
+                GL: "\\operatorname{GL}",
+                SL: "\\operatorname{SL}",
+                Hom: "\\operatorname{Hom}",
+                End: "\\operatorname{End}",
+                Ext: "\\operatorname{Ext}",
+                Tor: "\\operatorname{Tor}",
+                Gal: "\\operatorname{Gal}",
+                Aut: "\\operatorname{Aut}",
+                Spec: "\\operatorname{Spec}",
+                Proj: "\\operatorname{Proj}",
+                Pic: "\\operatorname{Pic}",
+                Div: "\\operatorname{Div}",
+                Sym: "\\operatorname{Sym}",
+                Gr: "\\operatorname{Gr}",
+                obj: "\\operatorname{obj}",
+                Mor: "\\operatorname{Mor}",
+                id: "\\mathbb 1",
+                cat: "\\mathsf",
+                then: "\\rightarrow",
+                inv: "\^{-1}",
+                Z: "\\mathbb{Z}",
+                R: "\\mathbb{R}",
+                C: "\\mathbb{C}",
+            },
+            processEscapes: true,
+            tags: 'ams'
+        },
+        output: { fontExtensions: ['mathjax-euler'] }
+    };
 </script>
+{% endif %}
 
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 
