@@ -23,7 +23,7 @@ This site contains:
 ## Explore
 
 - [Blog](/blog/)
-- [Categories](/category-theory/)
+- [Category Theory](/category-theory/)
 - [About](/about/)
 
 ## Recent Posts

@@ -20,6 +20,8 @@ kramdown:
   input: GFM
   math_engine: mathjax
 
+exclude: [assets/diagrams/source]
+
 collections:
   algebra:
     output: true

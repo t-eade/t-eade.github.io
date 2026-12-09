@@ -9,7 +9,7 @@ last_modified_at: 2026-12-09
 order: 1
 ---
 
-<!-- <figure class="diagram">
+<!-- <figure class="diagram-figure">
 <img
 src="{{ '/assets/diagrams/svg/diagram.svg' | relative_url }}"
 alt="Description"
@@ -135,7 +135,7 @@ $$
 
 ### Examples
 
-<div class="example" markdown="1">
+<div class="example" id="example-category-set" markdown="1">
 
 **$\cat{Set}$**
 
@@ -157,10 +157,10 @@ $$
 \end{split}
 $$
 
-is a morphism in $\Mor_{\cat{Set}}(X,Z)$. Associativity of $\circ$ is easy to verify as for some functions $f,g,h$, 
+is a morphism in $\Mor_{\cat{Set}}(X,Z)$. Associativity of $\circ$ is easy to verify as for any functions $f,g,h$, 
 
 $$
-h((g\circ f)(x))=h(g(f(x)))=(h\circ g)(f(x)).
+(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x).
 $$
 
 </div>
@@ -168,7 +168,7 @@ $$
 This is a nice, easy example to wrap your head around. In this category, the isomorphisms are precisely the bijections 
 between sets and the structure being preserved by these isomorphisms is the cardinality.
 
-<div class="example" markdown="1">
+<div class="example" id="example-category-grp" markdown="1">
 
 **$\cat{Grp}$**
 
@@ -210,9 +210,29 @@ The group structure is already part of each object, but the *morphisms* are what
 of $\cat{Grp}$ precisely when it respects the group operations. This is a first hint that, in category theory, mathematical 
 structures are characterised by the way they map to one another.
 
-We will give a few more important examples before moving on to the next section.
+<div class="example" id="example-category-poset" markdown="1">
 
-<div class="example" markdown="1">
+**Posets**
+
+Let $(S,\leq)$ be a partially ordered set. This means that $\leq$ represents a relation on $S$ that is both
+
+ - reflexive: For any $a\in S$, we have $a\leq a$.
+ - transitive: For all $a,b,c\in S$, if $a\leq b$ and $b\leq c$ then $a\leq c$.
+ - antisymmetric: Whenever $a\leq b$ and $b\leq a$, then $a=b$.
+
+We are actually able to view this structure through the lens of category theory. The objects of the category representing $(S,\leq)$ are simply the elements of $S$. For each $a,b\in S$, we define $\Mor(a,b)$ to be the empty set $\emptyset$ if $a\nleq b$ and $\\{(a,b)\\}$ if $a\leq b$. 
+
+Now suppose we have objects $a,b,c\in S$ with $a\leq b$ and $b\leq c$, then the morphisms $(a,b)$ and $(b,c)$ exist. We define their composition to be $(a,c)\in\Mor(a,c)$ which also exists due to $\leq$ being transitive. This composition is trivially associative as every set of morphisms has at most one element.
+
+Important to note is that, with respect to these definitions, $(a,a)\in\Mor(a,a)$ exists by the reflexivity of $\leq$ and acts as the identity on $a$. Thus, the information determining $(S,\leq)$ may be encoded into the language of categories.
+
+Notice that in this example, we never actually use the antisymmetry property. If we exclude that condition, then $(S,\leq)$ becomes a preordered set and everything above still holds. What antisymmetry guarantees is that if any two objects in our category are isomorphic, then they are equal.
+
+</div>
+
+We will give a few more important examples before moving on to exercises.
+
+<div class="example" id="example-category-list" markdown="1">
 
 **Some more examples**
 
@@ -221,6 +241,38 @@ We will give a few more important examples before moving on to the next section.
  - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
  - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).
  - $\cat{Top}$: Topological spaces with continuous maps.
- - $\cat{Man}$: Smooth manifolds and smooth maps.
+ - $\cat{TMan}$: Topological manifolds with continuous maps.
+ - $\cat{SmMan}$: Smooth manifolds and smooth maps.
 
 </div>
+
+<!--### Exercises
+
+This section now rounds itself off with some exercises that I encourage you to complete before moving on.
+
+<div class="exercise" id="exercise-category-zposet" markdown="1">
+
+**$\Z$ as a poset**
+
+Show how we may consider $\Z$ with the typical $\leq$ relation as a [poset category](#example-category-poset).
+
+<details class="solution" id="solution-category-zposet" markdown="1">
+
+<summary>Solution</summary>
+
+This is a solution.
+
+<figure class="diagram-figure">
+<img
+src="{{ '/assets/diagrams/svg/category-theory/zposet-visual.svg' | relative_url }}"
+alt="Visualisation of the set of integers as a poset category."
+class="diagram-full">
+</figure>
+
+</details>
+
+</div>-->
+
+<!--## Constructions
+
+In this section, we will cover how we can use existing categories to construct new ones.-->

@@ -2,6 +2,8 @@
 /* Shared styling */
 /* ------------------------------------ */
 
+.page__content { max-width: 75ch; }
+
 .theorem,
 .proposition,
 .lemma,
@@ -46,15 +48,15 @@
 /* ------------------------------------ */
 
 .lemma {
-    background: #1d2330;
-    border-left: 5px solid #9cb8ff;
+    background: #15252c;
+    border-left: 5px solid #54d2ff;
 }
 
 /* ------------------------------------ */
 
 .corollary {
-    background: #1d2330;
-    border-left: 5px solid #bfd2ff;
+    background: #1a2432;
+    border-left: 5px solid #9ccfff;
 }
 
 /* ------------------------------------ */
@@ -71,8 +73,8 @@
 /* ------------------------------------ */
 
 .example {
-    background: #302617;
-    border-left: 5px solid #d4a444;
+    background: #3a2c12;
+    border-left: 5px solid #f2c46f;
 }
 
 /* ------------------------------------ */
@@ -81,7 +83,7 @@
 
 .remark {
     background: #272727;
-    border-left: 5px solid #888888;
+    border-left: 5px solid #999999;
 }
 
 /* ------------------------------------ */
@@ -90,7 +92,7 @@
 
 .proof {
     background: #181818;
-    border-left: 4px solid #777777;
+    border-left: 4px solid #666666;
 }
 
 .proof::before {
@@ -119,18 +121,16 @@
 }
 
 .exercise {
-    background: #241f30;
-    border-left: 5px solid #b784ff;
+    background: #301b1b;
+    border-left: 5px solid #d16b6b;
     padding: 1rem 1.25rem;
     border-radius: 8px;
     margin: 1.5rem 0;
 }
 
 .solution {
-    background: #1b1b1b;
-    border-left: 4px solid #777777;
-    border-radius: 8px;
-    margin: 1rem 0 2rem 0;
+    background: #181818;
+    border-left: 4px solid #666666;
     padding: 0.75rem 1rem;
 }
 
@@ -164,14 +164,17 @@
 .diagram-medium {
     width: 30%;
     height: auto;
+    margin: 2rem auto;
 }
 
 .diagram-large {
-    width: 50%;
+    width: 75%;
     height: auto;
+    margin: 2rem auto;
 }
 
 .diagram-full {
     width: 100%;
     height: auto;
+    margin: 2rem auto;
 }
