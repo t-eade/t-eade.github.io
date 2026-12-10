@@ -1,0 +1,31 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{eulervm}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{4F83FF}
+
+\begin{document}
+\color{white}
+
+\begin{tikzpicture}[line width=1.5pt]
+  % hatch lines, clipped to A \triangle B
+  \begin{scope}[even odd rule]
+    \clip (-0.8,0) circle (1.5cm)
+          ( 0.8,0) circle (1.5cm);
+    \foreach \x in {-6,-5.75,...,2}
+      \draw[accent] (\x,-2) -- (\x+4,2);
+  \end{scope}
+
+  % outlines
+  \draw (-0.8,0) circle (1.5cm);
+  \draw ( 0.8,0) circle (1.5cm);
+
+  % labels
+  \node at (-2.1,1.5) {$A$};
+  \node at ( 2.1,1.5) {$B$};
+\end{tikzpicture}
+
+\end{document}

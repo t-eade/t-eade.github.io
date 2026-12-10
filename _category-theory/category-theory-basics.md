@@ -5,7 +5,7 @@ permalink: /category-theory/category-theory-basics/
 toc: true
 toc_sticky: true
 excerpt: "Definitions, examples and constructions, following Aluffi, Vakil and Riehl."
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-10
 order: 1
 ---
 
@@ -214,11 +214,11 @@ structures are characterised by the way they map to one another.
 
 **Posets**
 
-Let $(S,\leq)$ be a partially ordered set. This means that $\leq$ represents a relation on $S$ that is both
+Let $(S,\leq)$ be a partially ordered set. This means that $\leq$ represents a relation on $S$ that is
 
  - reflexive: For any $a\in S$, we have $a\leq a$.
  - transitive: For all $a,b,c\in S$, if $a\leq b$ and $b\leq c$ then $a\leq c$.
- - antisymmetric: Whenever $a\leq b$ and $b\leq a$, then $a=b$.
+ - antisymmetric: Whenever $a\leq b$ and $b\leq a$, we have $a=b$.
 
 We are actually able to view this structure through the lens of category theory. The objects of the category representing $(S,\leq)$ are simply the elements of $S$. For each $a,b\in S$, we define $\Mor(a,b)$ to be the empty set $\emptyset$ if $a\nleq b$ and $\\{(a,b)\\}$ if $a\leq b$. 
 

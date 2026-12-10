@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{eulervm}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{4F83FF}
+
+\begin{document}
+\color{white}
+
+\begin{tikzpicture}[line width=1.5pt]
+  % hatch lines, clipped to A \cap (B \triangle C)
+  \begin{scope}[even odd rule]
+    % B \triangle C: inside exactly one of B and C
+    \clip ( 0.8, 0.5) circle (1.5cm)
+          ( 0  ,-0.9) circle (1.5cm);
+    % 45-degree lines x - y = \k, each drawn only as a chord of circle A
+    % (centre (-0.8,0.5), radius 1.5), so the hatching stays inside A
+    \foreach \k in {-3.25,-3,...,0.75} {
+      \pgfmathsetmacro{\s}{(-0.8-0.5-\k)/sqrt(2)}   % distance from A's centre to the line
+      \pgfmathsetmacro{\h}{sqrt(1.5^2-(\s)^2)}      % half the chord length
+      \pgfmathsetmacro{\xs}{-0.8-(\s+\h)/sqrt(2)}   % chord endpoints
+      \pgfmathsetmacro{\ys}{ 0.5+(\s-\h)/sqrt(2)}
+      \pgfmathsetmacro{\xe}{-0.8-(\s-\h)/sqrt(2)}
+      \pgfmathsetmacro{\ye}{ 0.5+(\s+\h)/sqrt(2)}
+      \draw[accent] (\xs,\ys) -- (\xe,\ye);
+    }
+  \end{scope}
+
+  % outlines
+  \draw (-0.8, 0.5) circle (1.5cm);
+  \draw ( 0.8, 0.5) circle (1.5cm);
+  \draw ( 0  ,-0.9) circle (1.5cm);
+
+  % labels
+  \node at (-2.1, 2.0) {$A$};
+  \node at ( 2.1, 2.0) {$B$};
+  \node at ( 1.6,-2.2) {$C$};
+\end{tikzpicture}
+
+\end{document}

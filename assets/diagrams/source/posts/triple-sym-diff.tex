@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{eulervm}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{4F83FF}
+
+\begin{document}
+\color{white}
+
+\begin{tikzpicture}[line width=1.5pt]
+  % hatch lines, clipped to (A \triangle B) \triangle C
+  \begin{scope}[even odd rule]
+    \clip (-0.8, 0.5) circle (1.5cm)
+          ( 0.8, 0.5) circle (1.5cm)
+          ( 0  ,-0.9) circle (1.5cm);
+    % 45-degree lines x - y = \k, each cut to the box [-2.3,2.3] x [-2.4,2.0]
+    % so no line sticks out of the picture
+    \foreach \k in {-4.25,-4,...,4.75} {
+      \pgfmathsetmacro{\xs}{max(-2.3,-2.4+\k)}
+      \pgfmathsetmacro{\xe}{min( 2.3, 2.0+\k)}
+      \draw[accent] (\xs,\xs-\k) -- (\xe,\xe-\k);
+    }
+  \end{scope}
+
+  % outlines
+  \draw (-0.8, 0.5) circle (1.5cm);
+  \draw ( 0.8, 0.5) circle (1.5cm);
+  \draw ( 0  ,-0.9) circle (1.5cm);
+
+  % labels
+  \node at (-2.1, 2.0) {$A$};
+  \node at ( 2.1, 2.0) {$B$};
+  \node at ( 1.6,-2.2) {$C$};
+\end{tikzpicture}
+
+\end{document}
