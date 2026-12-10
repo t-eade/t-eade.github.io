@@ -1,0 +1,75 @@
+---
+paths:
+  - "_includes/**"
+  - "_layouts/**"
+  - "_plugins/**"
+  - "assets/css/**"
+  - "assets/js/**"
+  - "_config.yml"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "Rakefile"
+---
+
+# Templates, styles, scripts and settings
+
+## Theme overrides: recheck on a Minimal Mistakes upgrade
+
+The theme comes from the gem (`bundle info minimal-mistakes-jekyll --path` shows its files). Keep local
+copies of theme files to these two, both written against 4.28.1:
+
+- `_includes/post_pagination.html`: previous/next cards by `order` for collection notes (no link at
+  either end of a series); for posts, the theme's original markup word for word. On upgrading, compare
+  the posts branch with the gem's new file.
+- `_includes/page__meta.html`: the theme's file with one added line (marked with a comment) for the
+  status badge. On upgrading, copy the gem's new file and add that line again.
+
+`_layouts/content.html` isn't an override: it's the one layout for notes and posts, a thin wrapper
+around the theme's `single` that adds References and Recent changes. Don't add `note` or `post` layouts
+back. Jekyll's `page.previous`/`page.next` for collection documents follow `sort_by: order`.
+
+## MathJax: retest on every version change
+
+MathJax is pinned (4.1.3) in `_includes/head/custom.html`. **Whenever the pinned version changes,
+retest equation numbering and `\eqref` in the browser:** numbers are still (2.1), (2.2)… restarting at
+each `##`; clicking an `\eqref`, and loading a page with an equation `#hash`, still scrolls, flashes and
+opens a closed proof. The section numbering relies on MathJax internals (the tags object and the
+`startup.ready` pre-filter plus `tagformat` in the head include), and `site.js` on MathJax's markup
+(`mjx-container`, `data-mjx-href`, the `mjx-eqn:` ids). Category Theory Basics has a labelled
+equation to test with.
+
+## Colours (`assets/css/custom.css`)
+
+- Every colour is set once, in the `:root` block under "Colours: edit here only". Never write a hex or
+  `rgba()` value in a rule: use a variable (`var(--box-…)` for boxes, glossary and pager purples, and the
+  link flash `--box-flash`).
+- A new colour gets its own variable in `:root`, with a comment saying where it's used. A new box type
+  gets its own accent variable and the same background.
+- Backgrounds are translucent: `color-mix(in srgb, var(--box-…) var(--box-tint), transparent)`.
+  `--box-tint` (8%) sets every tint; keep it at 25% or below so text meets WCAG AA over `#252a34`.
+- The glossary tooltip background (`--gloss-tip-bg`) stays solid, because it floats over text.
+
+## Scripts (`assets/js/site.js`)
+
+- All the site's own JavaScript, in commented parts: link flash, glossary tooltips, collapsible proofs,
+  equation references, with shared helpers at the top. Put new behaviour here, never as an inline
+  script in `_includes/footer/custom.html`.
+- Loaded by one `<script defer>` tag in that footer include, so it runs after the page is parsed, after
+  MathJax and the theme's `main.min.js`. Click handlers use the capture phase to run before the theme's
+  smooth scrolling; anything involving equations waits for `MathJax.startup.promise`.
+
+## Build errors
+
+`{{ "message" | build_error }}` (`_plugins/build_error.rb`) stops the build with that message, shown as
+"Liquid Exception: …". Use it for any front matter an include can't render, and name the page in the
+message. The status and recent-changes includes already use it.
+
+## Settings (`_config.yml`)
+
+- `exclude:` keeps `docs`, `README.md`, `Rakefile` and the LaTeX source folders out of the site.
+- A new collection needs a `collections:` entry and a `defaults:` entry setting `layout: content`.
+- `author` is metadata only (`author_profile: false`); `copyright` is the footer name;
+  `date_format: "%-d %B %Y"` gives British dates.
+- The licence line (notes CC BY 4.0, book material belongs to its authors) is the `<p>` at the top of
+  `_includes/footer/custom.html`.
+- No new gems, plugins or JS libraries without asking me first.
