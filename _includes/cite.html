@@ -3,14 +3,14 @@
     key="aluffi" loc="Exercise III.2.3"   ->  (Aluffi 2009, Exercise III.2.3)
     key="vakil" style="title"             ->  the italic (short) title, linked
     key="riehl" text="Riehl's book"       ->  your own link text (markdown allowed)
-  Links to the page's References section on notes and posts (layouts note and post),
+  Links to the page's References section on notes and posts (layout content),
   otherwise to /references/. data-cite marks which sources the References section lists.
   An unknown key shows a warning and links to a missing #ref-unknown-... anchor, so
   bundle exec rake proof (and CI) fails and names the page.
   Output stays on one line so kramdown keeps the paragraph intact.
 {%- endcomment -%}
 {%- assign cite_entry = site.data.references | where: "key", include.key | first -%}
-{%- if page.layout == "note" or page.layout == "post" -%}{%- assign cite_base = "" -%}{%- else -%}{%- assign cite_base = "/references/" | relative_url -%}{%- endif -%}
+{%- if page.layout == "content" -%}{%- assign cite_base = "" -%}{%- else -%}{%- assign cite_base = "/references/" | relative_url -%}{%- endif -%}
 {%- if cite_entry -%}
 {%- assign cite_href = cite_base | append: "#ref-" | append: cite_entry.key -%}
 {%- if include.text -%}

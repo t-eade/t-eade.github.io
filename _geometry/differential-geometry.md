@@ -1,5 +1,5 @@
 ---
-layout: note
+layout: content
 title: Differential Geometry
 permalink: /geometry/differential-geometry/
 toc: true

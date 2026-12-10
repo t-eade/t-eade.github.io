@@ -1,5 +1,5 @@
 ---
-layout: note
+layout: content
 title: Category Theory Basics
 permalink: /category-theory/category-theory-basics/
 toc: true

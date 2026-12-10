@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:   # redeploy from the Actions tab without a commit
 
 permissions:
   contents: read

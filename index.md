@@ -3,6 +3,7 @@ layout: single
 title: Mathematical Journey
 description: "A public notebook recording my study of algebra, topology, differential geometry and algebraic geometry."
 permalink: /
+mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 
 A public notebook recording my study of algebra, topology, differential geometry and algebraic geometry.

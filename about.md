@@ -3,6 +3,7 @@ layout: single
 title: About
 description: "About me and this site: a Master's graduate in pure mathematics recording ideas, proofs and examples while working through graduate algebra."
 permalink: /about/
+mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 
 Welcome to my mathematical notebook.

@@ -21,7 +21,7 @@ theory and topology. It deploys to GitHub Pages through `../.github/workflows/je
 
 | What | Where | Notes |
 |------|-------|-------|
-| Blog posts | `_posts/YYYY-MM-DD-slug.md` | `layout: post`, `tags:`, optional `categories:` |
+| Blog posts | `_posts/YYYY-MM-DD-slug.md` | `layout: content`, `tags:`, optional `categories:` |
 | Topic notes | `../_algebra`, `_geometry/`, `_category-theory/` | collections sorted by `order` |
 | Top-level pages | root `*.md`, `../_pages` | collection index pages use `layout: collection` |
 | Navigation | `../_data/navigation.yml` | add an entry for each new top-level page |
@@ -30,7 +30,7 @@ Front matter for a collection page:
 
 ```yaml
 ---
-layout: note
+layout: content
 title: Rings
 permalink: /algebra/rings/
 toc: true
@@ -63,7 +63,7 @@ order: 2
   - **Choosing:** `stub` is a placeholder or a list of topics; `in-progress` is readable but still has
     planned or commented-out sections; `complete` is finished.
   - **Posts** don't get a status by default.
-  - Any other value stops the build with `ERROR-unknown-status-<value>-in-<page>`.
+  - Any other value stops the build with `Unknown status "<value>" in <page>`.
 - **`changes:`** is an optional list of `date` and `note` pairs, shown as "Recent changes" at the end of
   the page. They're newest first, with the latest three shown and the rest collapsed.
   - Only record real content changes a reader would care about, not site or formatting work.
@@ -72,11 +72,17 @@ order: 2
     than `last_modified_at` (or a post's date), or if a change lacks a `date` or `note`.
 - The includes are `_includes/status-badge.html` and `_includes/recent-changes.html`. Styles are in the
   "Status badges" and "Recent changes" sections of `assets/css/custom.css`.
+- The build errors come from the `build_error` Liquid filter in `_plugins/build_error.rb`:
+  `{{ "message" | build_error }}` stops the build with that message (shown as "Liquid Exception: …").
+  Use it for any other front matter an include can't render, and name the page in the message.
 
 ## Maths
 
 - MathJax 4 (pinned in `../_includes/head/custom.html`) with the Euler font. Use `$...$` inline and `$$...$$`
   on their own lines, with a blank line before and after.
+- MathJax loads on every page by default (`mathjax: true` in the `_config.yml` defaults). Pages with no
+  maths (home, About, Blog, the index pages, Tags, Categories, 404 and so on) set `mathjax: false` in
+  their front matter: delete that line if the page gains maths. Notes and posts keep it on.
 - Use the macros instead of writing them out:
   `\cat{C}`, `\obj`, `\Mor`, `\Hom`, `\End`, `\Aut`, `\id`, `\then` (for →), `\inv` (for ^{-1}),
   `\Z`, `\R`, `\C`, `\Spec`, and so on. The full list, with meanings, is on `/notation/`.
@@ -119,10 +125,14 @@ Associativity is inherited from composition of functions $\eqref{eq:assoc-set}$.
 - Numbers follow the `##` sections like the boxes: (2.1), (2.2), restarting at each `##`. Before the first
   `##` (and on pages with none) they're (0.1), (0.2). Equations in closed proofs are numbered in page order.
   - The section numbering is the `startup.ready` pre-filter plus `tagformat` in `../_includes/head/custom.html`.
-    It uses MathJax's public tags API, so retest it when changing the pinned MathJax version.
 - Clicking an `\eqref` smooth-scrolls to the equation, opens a closed proof around it and flashes it.
-  That's the fourth script in `../_includes/footer/custom.html`. Styles are under "Numbered equations" in
+  That's the equation-references part of `assets/js/site.js`. Styles are under "Numbered equations" in
   `custom.css`.
+- **Whenever the pinned MathJax version changes, retest equation numbering and `\eqref` in the browser.**
+  The section numbering relies on MathJax internals (its tags object and startup hooks), and `site.js`
+  relies on the markup MathJax generates (`mjx-container`, `data-mjx-href`, the `mjx-eqn:` ids). Check
+  that a page's numbers are still (2.1), (2.2)… and that clicking an `\eqref`, and loading a page with an
+  equation `#hash`, still scrolls, flashes and opens a closed proof.
 - **What doesn't work:**
   - `\eqref` only finds labels on the same page. Elsewhere it shows (???): link to the box or section
     instead. A hand-typed link to `#mjx-eqn:…` on another page fails the link check, because MathJax
@@ -177,18 +187,29 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
   write "Proof" or ∎ in the text.
 - The older `<div class="proof" markdown="1">` form still works and is always expanded. Convert proofs when convenient.
 - Proofs are unnumbered and never affect box numbering.
-- A link to an id or equation inside a closed proof opens it automatically. That's the third script in
-  `../_includes/footer/custom.html`.
+- A link to an id or equation inside a closed proof opens it automatically, and printing expands every
+  proof. That's the collapsible-proofs part of `assets/js/site.js`.
 - Equations inside a proof can be labelled and referenced like any other (see Numbered equations): a click on
   the reference opens the proof.
 
-### Box colours
+### Colours
 
-- Every box colour is set once, in the `:root` block under "Box colours: edit here only" at the top
+- Every colour in `custom.css` is set once, in the `:root` block under "Colours: edit here only" at the top
   of `../assets/css/custom.css`. Each box type has one accent variable (`--box-theorem` …
   `--box-solution`), used for both its left border and its background tint.
-- Never write a box colour as a hex value in a rule: use `var(--box-…)`. This includes the
-  glossary and pager purples (`var(--box-definition)`) and the link flash (`var(--box-flash)`).
+- Never write a colour as a hex or `rgba()` value in a rule: use a variable. For boxes that's
+  `var(--box-…)`, including the glossary and pager purples (`var(--box-definition)`) and the link flash
+  (`var(--box-flash)`).
+- The other colours are under "Other colours" in `:root`:
+  - `--divider` (`#51555d`): thin rules above References, footnotes and Recent changes, notation rows,
+    pager borders;
+  - `--text` (`#eaeaea`) and `--text-muted` (`#a8abb1`): note pager titles and labels;
+  - `--caption` (`#bbbbbb`): diagram captions;
+  - `--link` (`#8cd2d5`) and `--link-hover` (`#a9dddf`): the dark skin's link colours, for `\eqref`
+    numbers and footnote markers;
+  - `--pager-bg` (`#1f242c`): note pager cards;
+  - `--gloss-tip-shadow`: the glossary tooltip's shadow.
+- A new colour gets its own variable there, with a comment saying where it's used.
 - Backgrounds are translucent: `color-mix(in srgb, var(--box-…) var(--box-tint), transparent)`.
   `--box-tint` (8%) sets how strong every tint is. Keep it at 25% or below so text and links
   meet WCAG AA over the page background `#252a34`.
@@ -207,13 +228,13 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
   - `{% include cite.html key="riehl" text="Riehl's book" %}` uses my own wording (markdown allowed);
     `loc` works here too.
 - Never hand-type a book link: add the source to `references.yml` and cite it.
-- Notes (`layout: note`) and posts (`layout: post`) end with an automatic "References" section listing only
-  the sources they cite, and citations link to it. The `_config.yml` defaults set these layouts for every
+- Notes and posts (`layout: content`) end with an automatic "References" section listing only
+  the sources they cite, and citations link to it. The `_config.yml` defaults set this layout for every
   collection and for posts, so a new collection needs a defaults entry too. On other pages, citations link
   to `/references/`, which lists every source and is in the top navigation (between Notation and Tags,
   with the other reference pages).
-  - `_layouts/note.html` and `_layouts/post.html` are thin wrappers around the theme's `single` and `posts`
-    layouts, not copies.
+  - `_layouts/content.html` is a thin wrapper around the theme's `single` layout, not a copy. It also adds
+    Recent changes.
 - An unknown key renders "⚠ unknown source: …" and links to a missing `#ref-unknown-…` anchor. `jekyll build`
   still succeeds, but `bundle exec rake proof` (and CI) fails, naming the page.
 - Styles are in the "Citations and references" section at the end of `assets/css/custom.css`.
@@ -236,8 +257,8 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
   Keep it inline, inside the sentence.
 - A missing key doesn't break the build: the word shows unstyled with a
   `<!-- glossary: missing key "..." -->` comment, so grep `_site` for that after adding terms.
-- The tooltip CSS (`.gloss*`) is at the end of `assets/css/custom.css`. Its script is the second
-  `<script>` in `_includes/footer/custom.html`.
+- The tooltip CSS (`.gloss*`) is at the end of `assets/css/custom.css`. Its script is the glossary part
+  of `assets/js/site.js`.
 
 ## Diagrams
 
@@ -266,7 +287,7 @@ class="diagram-medium">
   - `copyright` is the footer name.
   - `date_format: "%-d %B %Y"` gives British dates.
 - **Licence:** my notes are CC BY 4.0, and book material belongs to its authors. That line is the
-  `<p>` at the top of `../_includes/footer/custom.html`, above the scripts.
+  `<p>` at the top of `../_includes/footer/custom.html`, above the `site.js` tag.
 - **The repository is public:** never add an email address or other private details.
 - **Images:** the favicon (Euler ∂) and the default preview card (`og_image`, 1200×630) live in
   `../assets/images/`.
@@ -276,13 +297,25 @@ class="diagram-medium">
   - A page can use its own preview image with `header.og_image`.
 - **Favicon links:** they're at the end of `../_includes/head/custom.html`, outside the MathJax block.
 
+## Site script
+
+- All the site's own JavaScript is in `assets/js/site.js`: the link flash, glossary tooltips, collapsible
+  proofs and equation references, each in its own commented part. Shared helpers (scrolling, opening
+  proofs, flashing) are at the top.
+- It's loaded by one `<script defer>` tag in `_includes/footer/custom.html`. Don't add inline scripts
+  there: put new behaviour in `site.js`.
+- Order matters, and the comment at the top of `site.js` explains it. Deferred scripts run after the page
+  is parsed, after MathJax and the theme's `main.min.js`. Its click handlers use the capture phase so they
+  run before the theme's smooth scrolling, and anything involving equations waits for
+  `MathJax.startup.promise`.
+
 ## Theme overrides
 
 The theme comes from the gem: `bundle info minimal-mistakes-jekyll --path` shows its files. Keep local
 copies of theme layouts and includes to a minimum. There are two overrides:
 
 - `_includes/post_pagination.html` replaces the theme's file of the same name (written against
-  4.28.1). `_layouts/single.html` renders it at the foot of every page.
+  4.28.1). The theme's `single` layout renders it at the foot of every page.
   - **Collection notes:** previous/next cards by `order`, showing the note titles, with no link at
     either end of a series. Styles are in the "Note pager" section of `assets/css/custom.css`.
   - **Posts:** the theme's original markup, kept word for word. When upgrading Minimal Mistakes,
@@ -290,6 +323,8 @@ copies of theme layouts and includes to a minimum. There are two overrides:
 - `_includes/page__meta.html` is the theme's 4.28.1 file with one added line (marked with a comment) that
   shows the status badge. The theme renders it under a note's title and under every list entry. When
   upgrading Minimal Mistakes, copy the gem's new file and add that line again.
+- `_layouts/content.html` isn't an override: it's the one layout for notes and posts, a thin wrapper
+  around the theme's `single` (see Citations). Don't add `note` or `post` layouts back.
 - Jekyll's `page.previous` / `page.next` for collection documents follow `sort_by: order`. Keep
   `order` unique within a collection.
 

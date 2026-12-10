@@ -2,6 +2,7 @@
 title: "References"
 description: "Every book and source cited in the notes and posts on this site."
 permalink: /references/
+mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 
 Every source cited in the notes and posts on this site. Each note and post also ends with a list of

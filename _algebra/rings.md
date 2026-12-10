@@ -1,5 +1,5 @@
 ---
-layout: note
+layout: content
 title: Rings
 permalink: /algebra/rings/
 toc: true

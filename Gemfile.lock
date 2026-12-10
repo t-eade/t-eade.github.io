@@ -184,6 +184,7 @@ DEPENDENCIES
   http_parser.rb (~> 0.6.0)
   jekyll (~> 4.4.1)
   jekyll-feed (~> 0.12)
+  jekyll-include-cache (~> 0.2)
   minimal-mistakes-jekyll (~> 4.28)
   rake (~> 13.0)
   tzinfo (>= 1, < 3)

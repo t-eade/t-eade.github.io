@@ -1,5 +1,5 @@
 ---
-layout: note
+layout: content
 title: Algebraic Geometry
 permalink: /geometry/algebraic-geometry/
 toc: true

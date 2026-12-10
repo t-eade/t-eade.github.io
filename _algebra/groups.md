@@ -1,5 +1,5 @@
 ---
-layout: note
+layout: content
 title: Groups
 permalink: /algebra/groups/
 toc: true

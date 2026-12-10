@@ -1,5 +1,5 @@
 /* ------------------------------------ */
-/* Box colours: edit here only */
+/* Colours: edit here only */
 /* ------------------------------------ */
 
 :root {
@@ -22,13 +22,21 @@
     --box-solution-summary: #d8d8d8;  /* "Solution" heading text */
     --box-flash:            #f2c46f;  /* outline when a box is linked to */
     --gloss-tip-bg:         #241f33;  /* glossary tooltip: solid, it floats over text */
+
+    /* Other colours */
+    --divider:          #51555d;  /* thin rules: References, footnotes, Recent changes, notation rows, pager borders */
+    --text:             #eaeaea;  /* the dark skin's text colour: note pager titles */
+    --text-muted:       #a8abb1;  /* note pager "Previous" / "Next" labels */
+    --caption:          #bbbbbb;  /* diagram captions */
+    --link:             #8cd2d5;  /* the dark skin's $link-color: \eqref numbers, footnote markers */
+    --link-hover:       #a9dddf;  /* the dark skin's $link-color-hover */
+    --pager-bg:         #1f242c;  /* note pager cards */
+    --gloss-tip-shadow: rgba(0, 0, 0, 0.45);  /* glossary tooltip shadow */
 }
 
 /* ------------------------------------ */
 /* Shared styling */
 /* ------------------------------------ */
-
-.page__content { max-width: 75ch; }
 
 .theorem,
 .proposition,
@@ -141,11 +149,6 @@
 /* Optional named theorem titles */
 /* ------------------------------------ */
 
-.box-title {
-    font-weight: bold;
-    margin-bottom: 0.75rem;
-}
-
 .exercise {
     background: color-mix(in srgb, var(--box-exercise) var(--box-tint), transparent);
     border-left: 5px solid var(--box-exercise);
@@ -178,7 +181,7 @@
 .diagram-figure figcaption {
     margin-top: 0.75rem;
     font-style: italic;
-    color: #bbbbbb;
+    color: var(--caption);
 }
 
 .diagram-small {
@@ -315,7 +318,7 @@
     background: var(--gloss-tip-bg);
     border-left: 4px solid var(--box-definition);
     border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 14px var(--gloss-tip-shadow);
     font-size: 0.85em;
     font-style: normal;
     font-weight: normal;
@@ -405,10 +408,10 @@
     min-width: 0;
     max-width: calc(50% - 0.5rem);
     padding: 0.75rem 1rem;
-    background: #1f242c;
-    border: 1px solid #51555d;
+    background: var(--pager-bg);
+    border: 1px solid var(--divider);
     border-radius: 8px;
-    color: #eaeaea;
+    color: var(--text);
     text-decoration: none;
     transition: border-color 0.15s ease-out;
 }
@@ -422,7 +425,7 @@
 .note-pager__link:hover,
 .note-pager__link:focus-visible {
     border-color: var(--box-definition);
-    color: #eaeaea;
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -435,7 +438,7 @@
     font-size: 0.75em;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #a8abb1;
+    color: var(--text-muted);
 }
 
 .note-pager__title {
@@ -475,7 +478,7 @@
     gap: 0.25rem 1.25rem;
     align-items: baseline;
     padding: 0.6rem 0;
-    border-bottom: 1px solid #51555d;
+    border-bottom: 1px solid var(--divider);
 }
 
 .notation-tex {
@@ -592,7 +595,7 @@ details.proof > summary:focus-visible {
     clear: both;
     margin-top: 2.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid #51555d;
+    border-top: 1px solid var(--divider);
 }
 
 .references__list {
@@ -612,16 +615,16 @@ details.proof > summary:focus-visible {
 /* Numbered equations (\label, \eqref) */
 /* ------------------------------------ */
 
-/* \eqref numbers: the theme's link colours instead of MathJax's blue (#0066cc, too dark here) */
+/* \eqref numbers: the theme's link colours instead of MathJax's own blue, which is too dark here */
 mjx-container a[data-mjx-href],
 mjx-container a[data-mjx-href] .MathJax_ref {
-    color: #8cd2d5;   /* dark skin $link-color */
+    color: var(--link);
     cursor: pointer;
 }
 
 mjx-container a[data-mjx-href]:hover,
 mjx-container a[data-mjx-href]:hover .MathJax_ref {
-    color: #a9dddf;   /* dark skin $link-color-hover */
+    color: var(--link-hover);
 }
 
 /* land a linked equation below the top edge, as other link targets do */
@@ -641,12 +644,12 @@ sup:has(> a.footnote) {
 }
 
 a.footnote {
-    color: #8cd2d5;   /* dark skin $link-color */
+    color: var(--link);
     padding: 0 0.15em;
 }
 
 a.footnote:hover {
-    color: #a9dddf;   /* dark skin $link-color-hover */
+    color: var(--link-hover);
 }
 
 a.footnote:focus-visible,
@@ -661,7 +664,7 @@ a.reversefootnote:focus-visible {
     clear: both;
     margin-top: 2.5rem;
     padding-top: 0.75rem;
-    border-top: 1px solid #51555d;
+    border-top: 1px solid var(--divider);
 }
 
 .footnotes li + li {
@@ -722,7 +725,7 @@ a.reversefootnote {
     clear: both;
     margin-top: 2.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid #51555d;
+    border-top: 1px solid var(--divider);
     color: var(--box-remark);
     font-size: 0.8em;
 }

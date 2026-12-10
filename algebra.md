@@ -5,6 +5,7 @@ layout: collection
 permalink: /algebra/
 collection: algebra
 entries_layout: list
+mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 For sections on this page, the main source for information will be Paolo Aluffi's {% include cite.html key="aluffi" style="title" %}. This has been my favourite book on algebra so
 far as it goes into significant technical detail for every topic covered. It also incorporates a more categorical point
