@@ -1,0 +1,17 @@
+<script>
+  // Minimal Mistakes scrolls to in-page links with JavaScript, which changes the
+  // URL without updating :target, so flash the box ourselves once scrolling stops.
+  (function () {
+    var boxes = ".theorem, .proposition, .lemma, .corollary, .definition, .example, .exercise";
+    document.addEventListener("scrollStop", function (event) {
+      var target = event.detail && event.detail.anchor;
+      if (!target || !target.classList) return;
+      // an empty <span id="..."> anchor: flash the paragraph it sits in
+      if (target.tagName === "SPAN" && target.parentElement) target = target.parentElement;
+      if (!target.matches(boxes) && target.tagName !== "P") return;
+      target.classList.remove("is-flashed");
+      void target.offsetWidth; // restart the animation if it is already set
+      target.classList.add("is-flashed");
+    });
+  })();
+</script>

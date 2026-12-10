@@ -14,5 +14,8 @@ main:
   - title: "Geometry"
     url: /geometry/
 
+  - title: "Exercises"
+    url: /exercises/
+
   - title: "Tags"
     url: /tags/

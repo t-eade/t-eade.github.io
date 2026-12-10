@@ -178,3 +178,70 @@
     height: auto;
     margin: 2rem auto;
 }
+
+/* ------------------------------------ */
+/* Automatic numbering */
+/* ------------------------------------ */
+
+.page__content {
+    counter-reset: section env exercise;
+}
+
+.page__content h2 {
+    counter-increment: section;
+    counter-reset: env exercise;
+}
+
+.theorem     { --env: "Theorem"; }
+.proposition { --env: "Proposition"; }
+.lemma       { --env: "Lemma"; }
+.corollary   { --env: "Corollary"; }
+.definition  { --env: "Definition"; }
+.example     { --env: "Example"; }
+
+.theorem, .proposition, .lemma, .corollary, .definition, .example {
+    counter-increment: env;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .definition, .example)::before {
+    content: var(--env) " " counter(section) "." counter(env);
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+/* optional name in brackets: <div class="definition" data-title="Category"> */
+:is(.theorem, .proposition, .lemma, .corollary, .definition, .example)[data-title]::before {
+    content: var(--env) " " counter(section) "." counter(env) " (" attr(data-title) ")";
+}
+
+.exercise {
+    counter-increment: exercise;
+}
+
+.exercise::before {
+    content: "Exercise " counter(section) "." counter(exercise);
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+/* ------------------------------------ */
+/* Link targets */
+/* ------------------------------------ */
+
+:target {
+    scroll-margin-top: 4rem;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .definition,
+    .example, .exercise):target,
+.is-flashed {
+    animation: target-flash 1.5s ease-out;
+    border-radius: 8px;
+}
+
+@keyframes target-flash {
+    from { box-shadow: 0 0 0 3px #f2c46f; }
+    to   { box-shadow: 0 0 0 3px transparent; }
+}

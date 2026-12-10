@@ -7,6 +7,9 @@ baseurl: ""
 theme: minimal-mistakes-jekyll
 minimal_mistakes_skin: dark
 
+locale: "en-GB"
+timezone: "Europe/London"
+
 author:
   name: "Thomas Eade"
 
@@ -42,6 +45,14 @@ defaults:
       layout: single
       author_profile: false
       mathjax: true
+  - scope:
+      path: ""
+      type: posts
+    values:
+        show_date: true
+        read_time: true
+        related: true
+        mathjax: true
 
 search: true
 search_full_content: true

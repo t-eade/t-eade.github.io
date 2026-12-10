@@ -1,11 +1,9 @@
 ---
-layout: single
+layout: posts
 title: "Power Set as a Ring"
 categories: [algebra]
 tags: [rings, ring-isomorphisms, boolean-rings, power-sets, examples, exercises]
 ---
-
-## Thursday, 10th of December 2026
 
 In this post, I will be going through my solution to exercise III.2.3 in [*Aluffi's book*](https://books.google.co.uk/books?id=deWkZWYbyHQC&source=gbs_navlinks_s). Paraphrasing, the question states: 
 

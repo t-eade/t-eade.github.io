@@ -48,9 +48,7 @@ detailed exposition on its origins in the first chapter.
 ### Definition
 First and foremost, we need to define what a category is.
 
-<div class="definition" id="def-category" markdown="1">
-
-**What is a Category?**
+<div class="definition" id="def-category" data-title="Category" markdown="1">
 
 A category $\cat{C}$ consists of a collection of *objects*, denoted $\obj(\cat{C})$ and for any two objects 
 $X,Y\in\cat C$ a set of *morphisms* $\Mor_{\cat C}(X,Y)$. For any $X,Y,Z\in\obj(\cat C)$, we must have an
@@ -104,7 +102,7 @@ $$
 \id_X=\id_X\circ f=f.
 $$
 
-For a given category $\cat C$, a morphism $f\in\Mor(X,Y)$ is said to be an *isomorphism* if there exists some morphism $g\in\Mor(Y,X)$
+<span id="def-isomorphism"></span>For a given category $\cat C$, a morphism $f\in\Mor(X,Y)$ is said to be an *isomorphism* if there exists some morphism $g\in\Mor(Y,X)$
 such that $g\circ f=\id_X$ and $f\circ g=\id_Y$. We allow 
 
 $$
@@ -113,9 +111,7 @@ $$
 
 to be the subset of isomorphisms on the object $X\in\cat C$ to itself, called the *automorphism group* of $X$.
 
-<div class="definition" id="def-subcategory" markdown="1">
-
-**Subcategories**
+<div class="definition" id="def-subcategory" data-title="Subcategory" markdown="1">
 
 A category $\cat{A}$ is a *subcategory* of some category $\cat B$ if $\obj(\cat A)$ is a subcollection of $\obj(\cat B)$ and for any $X,Y\in\cat A$ we have
 
@@ -135,7 +131,7 @@ $$
 
 ### Examples
 
-<div class="example" id="example-category-set" markdown="1">
+<div class="example" id="ex-cat-set" markdown="1">
 
 **$\cat{Set}$**
 
@@ -168,7 +164,7 @@ $$
 This is a nice, easy example to wrap your head around. In this category, the isomorphisms are precisely the bijections 
 between sets and the structure being preserved by these isomorphisms is the cardinality.
 
-<div class="example" id="example-category-grp" markdown="1">
+<div class="example" id="ex-cat-grp" markdown="1">
 
 **$\cat{Grp}$**
 
@@ -187,7 +183,7 @@ Associativity is inherited from associativity of composition of functions.
 We write $\Hom$ instead of $\Mor$ to emphasise that the morphisms are structure-preserving maps. We will do the same 
 for rings, modules, vector spaces and so on.
 
-Recall that a morphism $f:X\then Y$ in a category is an isomorphism if there is a morphism $g:Y\then X$ with $g\circ f=\id_X$ 
+Recall that a morphism $f:X\then Y$ in a category is an [isomorphism](#def-isomorphism) if there is a morphism $g:Y\then X$ with $g\circ f=\id_X$ 
 and $f\circ g=\id_Y$. In $\cat{Grp}$, the isomorphisms are exactly the bijective homomorphisms. Indeed, if $\phi:G\then H$
 is a bijective homomorphism, its inverse function is again a homomorphism: for $a,b\in H$, 
 
@@ -210,9 +206,7 @@ The group structure is already part of each object, but the *morphisms* are what
 of $\cat{Grp}$ precisely when it respects the group operations. This is a first hint that, in category theory, mathematical 
 structures are characterised by the way they map to one another.
 
-<div class="example" id="example-category-poset" markdown="1">
-
-**Posets**
+<div class="example" id="ex-cat-poset" data-title="Posets" markdown="1">
 
 Let $(S,\leq)$ be a partially ordered set. This means that $\leq$ represents a relation on $S$ that is
 
@@ -232,11 +226,11 @@ Notice that in this example, we never actually use the antisymmetry property. If
 
 We will give a few more important examples before moving on to exercises.
 
-<div class="example" id="example-category-list" markdown="1">
+<div class="example" id="ex-cat-list" markdown="1">
 
 **Some more examples**
 
- - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a full subcategory of $\cat{Grp}$.
+ - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a [full subcategory](#def-subcategory) of $\cat{Grp}$.
  - $\cat{Ring}$: Rings with ring homomorphisms. Also important is the category $\cat{CRing}$ of commutative rings, a full subcategory of $\cat{Ring}$.
  - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
  - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).
@@ -250,13 +244,13 @@ We will give a few more important examples before moving on to exercises.
 
 This section now rounds itself off with some exercises that I encourage you to complete before moving on.
 
-<div class="exercise" id="exercise-category-zposet" markdown="1">
+<div class="exercise" id="exr-z-poset" markdown="1">
 
 **$\Z$ as a poset**
 
-Show how we may consider $\Z$ with the typical $\leq$ relation as a [poset category](#example-category-poset).
+Show how we may consider $\Z$ with the typical $\leq$ relation as a [poset category](#ex-cat-poset).
 
-<details class="solution" id="solution-category-zposet" markdown="1">
+<details class="solution" id="sol-z-poset" markdown="1">
 
 <summary>Solution</summary>
 

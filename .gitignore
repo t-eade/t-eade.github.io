@@ -1,9 +1,29 @@
-_site
-.sass-cache
-.jekyll-cache
+# Jekyll build output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-vendor
-.idea
+
+# Bundler
+.bundle/
+vendor/
+
+# LaTeX build output (diagram sources in assets/diagrams/source)
 *.aux
 *.dvi
 *.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+assets/diagrams/source/**/*.pdf
+
+# Editor and local tool settings
+.idea/
+.vscode/
+.mcp.json
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

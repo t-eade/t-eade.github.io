@@ -1,10 +1,8 @@
 ---
-layout: single
+layout: posts
 title: "My First Post! 🥹"
 tags: [category-theory]
 ---
-
-## Monday, 7th of December 2026
 
 On my end, this marks the end of the first hurdle when creating this website. Making it work! I am so happy, the entity helping me set this up kept imploring that I would not be able to use the Euler math font. But here it is:
 
