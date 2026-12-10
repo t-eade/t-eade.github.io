@@ -3,34 +3,26 @@
 
 \section{Where CLAUDE.md and the code disagree}\crefalias{section}{appendix}\label{app:disagreements}
 
-This guide follows the code. These are the differences found while testing, as of \checkeddate.
+This guide follows the code. This appendix compares it with Claude's instructions for the repository,
+\Verb|.claude/CLAUDE.md| and the path-scoped rules in \Verb|.claude/rules/|, as of \checkeddate.
 
-\subsection{CLAUDE.md says one thing, the code does another}
+\subsection{Contradictions}
 
-\begin{enumerate}
-  \item \textbf{Remarks.} CLAUDE.md lists \Verb|remark| among the ``numbered boxes''. The CSS gives
-    remarks no number and no heading.
-  \item \textbf{\Verb|data-title| on exercises.} CLAUDE.md says \Verb|data-title| ``appears in brackets
-    after the number''. Exercises ignore it.
-  \item \textbf{Missing summaries.} CLAUDE.md says a page without \Verb|description| or \Verb|excerpt|
-    ``falls back to the site-wide description''. That's true for pages only: notes and posts use their
-    first paragraph.
-\end{enumerate}
+None found. Every path, command, rake task, class name and front matter rule in CLAUDE.md and the rule
+files was checked against the repository and agrees with it. The differences listed in earlier
+versions of this appendix (remark numbering, \Verb|data-title| on exercises, the summary fallback,
+tags on notes, the inline maths pitfalls, diagram commands, front matter YAML errors) are now stated
+correctly there.
 
-\subsection{True in CLAUDE.md, but incomplete}
+\subsection{Covered here but not in the instructions}
 
-\begin{enumerate}
-  \item \textbf{Tags} are described without saying they're for posts only; a tag on a note fails the
-    proof.
-  \item \textbf{Unfinished sections} in \Verb|<!-- -->| are published in the HTML source, and Liquid in
-    them still runs (a commented-out citation still appears in References).
-  \item \textbf{Maths in Markdown}: CLAUDE.md mentions only \Verb|\\{ \\}|. \Verb|*|, \Verb!|!,
-    \Verb|{{|, \Verb|\$| and \Verb!\|! also break inline maths (\cref{sec:maths-pitfalls}).
-  \item \textbf{Diagrams}: CLAUDE.md gives no command for compiling to SVG and nothing about the
-    dvisvgm pitfalls (\cref{sec:dvisvgm}).
-  \item \textbf{Front matter YAML errors} don't stop the build, which CLAUDE.md doesn't mention.
-  \item \textbf{MathJax delimiters}: \Verb|\(...\)| and \Verb|\[...\]| work as well as dollars.
-\end{enumerate}
+\begin{itemize}
+  \item \textbf{Links to solutions} scroll to the exercise but don't open the solution: only proofs
+    open automatically (\cref{sec:exercises}).
+  \item \textbf{Figure captions} sit beside the diagram, not below it (\cref{sec:diagrams}).
+  \item \textbf{\Verb|\(...\)| and \Verb|\[...\]|} don't work as maths delimiters, although the
+    MathJax configuration lists them: kramdown removes the backslashes (\cref{sec:maths}).
+\end{itemize}
 
 \subsection{Problems in the code found while testing}
 

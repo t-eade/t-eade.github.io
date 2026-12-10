@@ -61,6 +61,8 @@ Fix the label; across pages, link to the box (\cref{sec:equations}). \\
 Red text: ``You can't use 'macro parameter character \#' in math mode'' & A macro with \Verb|#1| but no
 \Verb|args| in \Verb|notation.yml|. & Add \Verb|args| (\cref{sec:notation}). \\
 Raw \Verb|$...$| on the page & \Verb|mathjax: false| on a page with maths. & Delete that line. \\
+TeX shown as plain text in brackets, such as ``(x\^{}2)'' & \Verb|\(...\)| or \Verb|\[...\]| used as delimiters. &
+Use \Verb|$...$| and \Verb|$$...$$| (\cref{sec:maths}). \\
 Asterisks or raw Markdown inside a box & \Verb|markdown="1"| missing. & Add it (\cref{sec:boxes}). \\
 A display inside a box shows inline & No blank line before \Verb|</div>|. & Add the blank line. \\
 Braces vanish, italics appear in maths, a paragraph becomes a table, part of a formula disappears, a

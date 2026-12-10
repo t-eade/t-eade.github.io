@@ -5,9 +5,11 @@ The site uses MathJax 4.1.3 with the Euler font, configured in \Verb|_includes/h
 \subsection{Delimiters}
 
 \begin{itemize}
-  \item \textbf{Inline:} \Verb|$...$| (or \Verb|\(...\)|).
-  \item \textbf{Display:} \Verb|$$...$$| on lines of their own, with a blank line before and after (or
-    \Verb|\[...\]|).
+  \item \textbf{Inline:} \Verb|$...$|.
+  \item \textbf{Display:} \Verb|$$...$$| on lines of their own, with a blank line before and after.
+  \item \textbf{Not} \Verb|\(...\)| or \Verb|\[...\]|: the MathJax configuration lists them, but
+    kramdown removes the backslashes first, so \Verb|\(x^2\)| reaches the page as plain ``(x\^{}2)''
+    (tested).
   \item \textbf{Multi-line displays} use \Verb|\begin{split} ... \end{split}| inside \Verb|$$|:
 \end{itemize}
 
