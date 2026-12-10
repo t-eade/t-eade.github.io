@@ -9,9 +9,34 @@ minimal_mistakes_skin: dark
 
 locale: "en-GB"
 timezone: "Europe/London"
+date_format: "%-d %B %Y"   # 10 December 2026
 
 author:
   name: "Thomas Eade"
+  bio: "Pure mathematician with a Master's degree, working through graduate algebra on the way to algebraic geometry."
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/t-eade"
+
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/t-eade"
+
+# footer reads "© <year> Thomas Eade."; the licence line is in _includes/footer/custom.html
+copyright: "Thomas Eade"
+
+# default preview image for shared links (pages can override with header.og_image)
+og_image: /assets/images/social-card.png
+og_image_alt: "Mathematical Journey: notes on algebra, geometry and category theory"
+
+# structured data on the home page
+social:
+  name: "Thomas Eade"
+  links:
+    - "https://github.com/t-eade"
 
 plugins:
   - jekyll-feed
@@ -23,7 +48,7 @@ kramdown:
   input: GFM
   math_engine: mathjax
 
-exclude: [assets/diagrams/source]
+exclude: [assets/diagrams/source, assets/images/source]
 
 collections:
   algebra:

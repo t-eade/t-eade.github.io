@@ -1,5 +1,6 @@
 ---
 title: "Exercises"
+description: "Worked solutions to textbook exercises, newest first."
 permalink: /exercises/
 ---
 

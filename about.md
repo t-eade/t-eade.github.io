@@ -1,6 +1,7 @@
 ---
 layout: single
 title: About
+description: "About me and this site: a Master's graduate in pure mathematics recording ideas, proofs and examples while working through graduate algebra."
 permalink: /about/
 ---
 

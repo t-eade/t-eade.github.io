@@ -1,5 +1,6 @@
 ---
 title: "Glossary"
+description: "Short definitions of the terms used across the site, with links to the full definitions."
 permalink: /glossary/
 ---
 

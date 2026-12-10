@@ -1,0 +1,19 @@
+% Site favicon: a bold Euler partial in the definition accent on the page colour.
+% Rebuild (from this folder):
+%   pdflatex favicon.tex
+%   inkscape favicon.pdf --export-type=svg --export-plain-svg --export-text-to-path --export-filename=../favicon.svg
+%   inkscape favicon.pdf --export-type=png --export-width=32  --export-filename=../favicon-32.png
+%   inkscape favicon.pdf --export-type=png --export-width=180 --export-filename=../apple-touch-icon.png
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{eulervm}
+\usepackage{amsmath}
+\definecolor{page}{HTML}{252A34}
+\definecolor{accent}{HTML}{B784FF}
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (10mm,10mm);
+  \fill[page, rounded corners=1.6mm] (0,0) rectangle (10mm,10mm);
+  \node[accent, scale=2.6] at (5mm,5.3mm) {$\boldsymbol\partial$};
+\end{tikzpicture}
+\end{document}

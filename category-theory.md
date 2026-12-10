@@ -1,5 +1,6 @@
 ---
 title: "Category Theory"
+description: "Notes on category theory, following Aluffi, Vakil and Riehl."
 layout: collection
 permalink: /category-theory/
 collection: category-theory

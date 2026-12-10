@@ -16,6 +16,7 @@ vendor/
 *.fdb_latexmk
 *.synctex.gz
 assets/diagrams/source/**/*.pdf
+assets/images/source/**/*.pdf
 
 # Editor and local tool settings
 .idea/

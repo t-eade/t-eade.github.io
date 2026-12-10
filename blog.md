@@ -1,6 +1,7 @@
 ---
 layout: single
 title: Blog
+description: "Chronological journal entries documenting my progress through algebra, geometry and topology."
 permalink: /blog/
 ---
 

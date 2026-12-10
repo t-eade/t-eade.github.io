@@ -1,6 +1,7 @@
 ---
 layout: single
 title: Mathematical Journey
+description: "A public notebook recording my study of algebra, topology, differential geometry and algebraic geometry."
 permalink: /
 ---
 

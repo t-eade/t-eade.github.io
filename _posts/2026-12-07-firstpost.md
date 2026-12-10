@@ -1,6 +1,7 @@
 ---
 layout: posts
 title: "My First Post! 🥹"
+description: "The first post: why this site exists and what I hope to write, starting with an introduction to category theory."
 tags: [category-theory]
 ---
 

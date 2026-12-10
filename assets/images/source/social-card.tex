@@ -1,0 +1,33 @@
+% Default social preview card (og_image in _config.yml), 1200 x 630 px.
+% Rebuild (from this folder):
+%   pdflatex social-card.tex
+%   inkscape social-card.pdf --export-type=png --export-width=1200 --export-height=630 --export-background=#252a34 --export-filename=../social-card.png
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{ccfonts}
+\usepackage[euler-digits]{eulervm}
+\usepackage{amsmath}
+\definecolor{page}{HTML}{252A34}
+\definecolor{accent}{HTML}{B784FF}
+\definecolor{blue}{HTML}{4F83FF}
+\definecolor{muted}{HTML}{A8ABB1}
+\definecolor{fg}{HTML}{EAEAEA}
+\begin{document}
+\begin{tikzpicture}
+  % 12cm x 6.3cm canvas, exported at 254 dpi = 1200 x 630 px
+  \fill[page] (0,0) rectangle (12,6.3);
+  \fill[accent] (0,0) rectangle (0.18,6.3);
+  \node[fg, anchor=west, inner sep=0, scale=2.35] at (1.0,3.9) {Mathematical Journey};
+  \node[muted, anchor=west, inner sep=0, scale=1.05] at (1.0,2.95) {Notes on algebra, geometry and category theory};
+  % a small commutative square
+  \begin{scope}[shift={(9.4,0.6)}, every node/.style={fg, scale=1.05}, line width=0.7pt]
+    \node (A) at (0,1.35) {$A$}; \node (B) at (1.5,1.35) {$B$};
+    \node (C) at (0,0) {$C$};   \node (D) at (1.5,0) {$D$};
+    \draw[->, accent] (A) -- node[above, scale=0.75] {$f$} (B);
+    \draw[->, blue]   (A) -- node[left,  scale=0.75] {$g$} (C);
+    \draw[->, blue]   (B) -- node[right, scale=0.75] {$h$} (D);
+    \draw[->, accent] (C) -- node[below, scale=0.75] {$k$} (D);
+  \end{scope}
+  \node[muted, anchor=west, inner sep=0, scale=0.8] at (1.0,0.9) {t-eade.github.io};
+\end{tikzpicture}
+\end{document}

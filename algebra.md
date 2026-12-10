@@ -1,5 +1,6 @@
 ---
 title: "Algebra"
+description: "Notes on algebra, following Paolo Aluffi's Algebra: Chapter 0."
 layout: collection
 permalink: /algebra/
 collection: algebra
