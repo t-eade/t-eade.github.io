@@ -146,7 +146,8 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
 - Notes (`layout: note`) and posts (`layout: post`) end with an automatic "References" section listing only
   the sources they cite, and citations link to it. The `_config.yml` defaults set these layouts for every
   collection and for posts, so a new collection needs a defaults entry too. On other pages, citations link
-  to `/references/`, which lists every source.
+  to `/references/`, which lists every source and is in the top navigation (between Notation and Tags,
+  with the other reference pages).
   - `_layouts/note.html` and `_layouts/post.html` are thin wrappers around the theme's `single` and `posts`
     layouts, not copies.
 - An unknown key renders "⚠ unknown source: …" and links to a missing `#ref-unknown-…` anchor. `jekyll build`
