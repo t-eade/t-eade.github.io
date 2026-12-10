@@ -1,0 +1,84 @@
+\part{Troubleshooting}\label{part:troubleshooting}
+
+\section{Messages and symptoms}\label{sec:troubleshooting}
+
+Every message below was produced on a copy of the site. ``Build'' means \Verb|jekyll build| (or the
+first half of \Verb|rake proof|); ``proof'' means the html-proofer check.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}L{0.38\linewidth}L{0.27\linewidth}L{0.29\linewidth}@{}}
+\toprule
+Message or symptom & Cause & Fix \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{The build stops}} \\[2pt]
+\Verb|Liquid Exception: Unknown status "draft" in _algebra/modules.md: use stub, in-progress or complete| &
+\Verb|status:| isn't one of the three values. & Use \Verb|stub|, \Verb|in-progress| or \Verb|complete|
+(\cref{sec:status}). \\
+\Verb|Liquid Exception: A change in _algebra/modules.md needs both a date and a note| & A
+\Verb|changes:| entry lacks \Verb|date| or \Verb|note|. & Add the missing field (\cref{sec:changes}). \\
+\Verb|Liquid Exception: The newest change in ... (2026-12-11) is later than its last_modified_at or date (2026-12-10): update last_modified_at| &
+A change is dated after \Verb|last_modified_at| (or a post's date). & Set \Verb|last_modified_at| to at
+least the change's date. \\
+\Verb|Liquid Exception: Could not locate the included file 'cite.htm' ...| & A typo in an include's
+name. & \Verb|cite.html|, \Verb|term.html|. \\
+\Verb|Liquid Exception: Liquid syntax error (line 12): Tag '{%' was not properly terminated ...| & An
+unclosed \Verb|{% ... %}|, or a stray \Verb|{%| in the text or maths. & Close the tag; don't write
+\Verb|{%| in TeX. \\
+\Verb|(<site>/_data/glossary.yml): did not find expected key while parsing a block mapping at line 50 column 3 (Psych::SyntaxError)| &
+Invalid YAML in a data file, typically an apostrophe in single quotes. & Write \Verb|''| for an
+apostrophe; check the line given (\cref{sec:glossary}). \\[4pt]
+\multicolumn{3}{@{}l}{\textbf{The build continues, but the output is wrong}} \\[2pt]
+\Verb|Error: YAML Exception reading <site>/_algebra/modules.md: ... mapping values are not allowed in this context| &
+An unquoted colon in a front matter value. The page is built without its front matter. & Quote the
+value (\cref{sec:yaml-mistakes}). \\
+\Verb|Error: YAML Exception reading ...: found a tab character that violates indentation| & A tab in the
+front matter. & Indent with spaces. \\
+\Verb|Sort warning: 'order' not defined in _algebra/modules.md| & No \Verb|order|, or the front matter
+was lost to a YAML error. & Add \Verb|order|; check for \Verb|Error:| lines. \\
+\Verb|Conflict: The following destination is shared by multiple files.| & Two pages have the same
+\Verb|permalink|; one replaces the other. & Give each a unique permalink. \\
+A new post is missing from the site, with no message. & Its date is in the future, it has
+\Verb|published: false|, or it's in \Verb|_drafts|. & Wait for the date, or fix the file name. \\[4pt]
+\multicolumn{3}{@{}l}{\textbf{The proof fails}} \\[2pt]
+\Verb|internally linking to #def-modul; the file exists, but the hash 'def-modul' does not| & A link
+to an id that doesn't exist on that page. & Fix the id or the link (\cref{sec:box-links}). \\
+\Verb|internally linking to /algebra/group/#def-group, which does not exist| & A link to a page that
+doesn't exist. & Fix the permalink. \\
+\Verb|internally linking to #ref-unknown-alufi; ...| & A citation with an unknown key. & Fix the key, or
+add the source (\cref{sec:citations}). \\
+\Verb|internally linking to /tags/#modules; the file exists, but the hash 'modules' does not| & A note
+has \Verb|tags|. & Remove them: tags are for posts (\cref{sec:tags}). \\
+\Verb|internally linking to /algebra/modules/#def-modules| at \Verb|./_site/glossary/index.html| & A
+wrong \Verb|link| in \Verb|glossary.yml| (or \Verb|notation.yml|). & Fix the link. \\
+\Verb|image /assets/diagrams/svg/posts/sym-diff.svg does not have an alt attribute| & An image without
+\Verb|alt|. & Add a plain description (\cref{sec:diagrams}). \\
+\Verb|internal image /assets/diagrams/svg/posts/symdiff.svg does not exist| & A wrong image path. & Fix
+the path. \\[4pt]
+\multicolumn{3}{@{}l}{\textbf{Only visible in the browser}} \\[2pt]
+(???) where an equation number should be & \Verb|\eqref| to a label that doesn't exist on this page. &
+Fix the label; across pages, link to the box (\cref{sec:equations}). \\
+Red text: ``You can't use 'macro parameter character \#' in math mode'' & A macro with \Verb|#1| but no
+\Verb|args| in \Verb|notation.yml|. & Add \Verb|args| (\cref{sec:notation}). \\
+Raw \Verb|$...$| on the page & \Verb|mathjax: false| on a page with maths. & Delete that line. \\
+Asterisks or raw Markdown inside a box & \Verb|markdown="1"| missing. & Add it (\cref{sec:boxes}). \\
+A display inside a box shows inline & No blank line before \Verb|</div>|. & Add the blank line. \\
+Braces vanish, italics appear in maths, a paragraph becomes a table, part of a formula disappears, a
+price turns into maths & Markdown or Liquid processed the inline maths. & \Cref{sec:maths-pitfalls}. \\
+An equation's line breaks are lost & A numbered environment not wrapped in \Verb|$$|. & Wrap it in
+\Verb|$$| on lines of their own. \\
+A word with no tooltip, and \Verb|<!-- glossary: missing key "..." -->| in the HTML & A glossary key
+that doesn't exist. & Fix the key or add the entry. \\
+An empty ``On this page'' box; \Verb|TypeError: Cannot read properties of undefined (reading 'content')|
+in the console & \Verb|toc: true| on a page with no headings. & Remove the \Verb|toc| lines until there's a
+\Verb|##|. \\
+A footnote's text in a post's summary on Tags or related posts & A footnote in the first paragraph. &
+Move it to a later paragraph. \\
+Box numbers carry on from the previous section (2.6 instead of 2.1) & The known CSS counter issue. &
+\Cref{sec:boxes}. \\
+A diagram sits off-centre with empty space beside it & dvisvgm's bounding box counted a clipped-away
+line. & Trim what's drawn (\cref{sec:dvisvgm}). \\
+A pager in the wrong order & Two notes share an \Verb|order|. & Make \Verb|order| unique. \\
+\bottomrule
+\end{longtable}
+\endgroup

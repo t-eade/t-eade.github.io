@@ -1,0 +1,76 @@
+\section{Status badges}\label{sec:status}
+
+\Verb|status:| shows how finished a note is, as a badge under its title and under its entry in every
+list: the collection index pages, Tags, Categories and related posts. No field means no badge.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Value & Badge & Colour & Use it when \\
+\midrule
+\Verb|stub| & ○ Stub & grey & a placeholder or a list of topics \\
+\Verb|in-progress| & ◐ In progress & amber & readable, with planned or commented-out sections \\
+\Verb|complete| & ● Complete & teal & finished \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item The value is matched ignoring case and surrounding spaces: \Verb|Stub| works (tested).
+  \item The text is always shown, so colour is never the only cue, and screen readers hear
+    ``Status: Stub''.
+  \item Posts don't get a status by convention, but it works on them.
+  \item The badge comes from \Verb|_includes/status-badge.html|, which the \Verb|page__meta.html|
+    override calls (\cref{sec:maintenance}).
+\end{itemize}
+
+See \cref{fig:note-header,fig:collection-list} for the badge under a title and in a list.
+
+\begin{pitfall}
+  Any other value stops the build:
+\begin{errout}
+Liquid Exception: Unknown status "draft" in _algebra/modules.md: use stub, in-progress or complete in .../minimal-mistakes-jekyll-4.28.1/_layouts/single.html
+\end{errout}
+  The page at fault is the one named inside the message; the file at the end is the layout that was
+  rendering it.
+\end{pitfall}
+
+\section{Recent changes and \texorpdfstring{\texttt{last\_modified\_at}}{last\_modified\_at}}\label{sec:changes}
+
+\Verb|changes:| lists content changes a reader would care about, shown as ``Recent changes'' at the end
+of a note or post. The example file \Verb|status-changes.yml| is a front matter fragment:
+
+\example{yaml}{status-changes.yml}
+
+\shot{recent-changes}{Recent changes, with ``Earlier changes'' opened.}{fig:recent-changes}
+
+\begin{itemize}
+  \item Each entry has a \Verb|date| (\Verb|YYYY-MM-DD|) and a \Verb|note|. Markdown works in the note.
+  \item They're sorted newest first whatever order you write them in. The latest three are shown and
+    the rest go under a collapsed ``Earlier changes (\emph{n})''.
+  \item Only record real content changes, not site or formatting work.
+  \item \Verb|last_modified_at| stays the one authoritative date: the theme shows it as ``Updated:''.
+    When you add a change, set \Verb|last_modified_at| to at least that date.
+\end{itemize}
+
+\begin{pitfall}
+  These stop the build, naming the page:
+  \begin{itemize}
+    \item A change without a \Verb|date| or without a \Verb|note|:
+\begin{errout}
+Liquid Exception: A change in _algebra/modules.md needs both a date and a note in <site>/_layouts/content.html
+\end{errout}
+    \item A change later than \Verb|last_modified_at|:
+\begin{errout}
+Liquid Exception: The newest change in _algebra/modules.md (2026-12-11) is later than its last_modified_at or date (2026-12-10): update last_modified_at in <site>/_layouts/content.html
+\end{errout}
+      On a post without \Verb|last_modified_at|, the post's date is the limit:
+\begin{errout}
+Liquid Exception: The newest change in _posts/2026-12-10-units-in-a-product-of-rings.md (2026-12-11) is later than its last_modified_at or date (2026-12-10): update last_modified_at in <site>/_layouts/content.html
+\end{errout}
+  \end{itemize}
+  Dates in other formats aren't checked: \Verb|10/12/2026| happened to show as 10 December 2026, but
+  stick to \Verb|YYYY-MM-DD|.
+\end{pitfall}
+
+These messages come from the \Verb|build_error| filter (\cref{sec:maintenance}).

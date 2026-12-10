@@ -1,0 +1,11 @@
+status: in-progress
+last_modified_at: 2026-12-10
+changes:
+  - date: 2026-12-10
+    note: Added the *first isomorphism theorem*
+  - date: 2026-12-08
+    note: Added ring homomorphisms
+  - date: 2026-12-05
+    note: Added ideals
+  - date: 2026-12-01
+    note: First version

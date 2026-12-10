@@ -1,0 +1,144 @@
+\section{Glossary terms}\label{sec:glossary}
+
+A glossary term is a word with a dotted underline that shows a short definition on hover, keyboard
+focus or tap, with a ``Full definition →'' link. The same entries make up \Verb|/glossary/|.
+
+\subsection{Using a term}
+
+\example{html+jinja}{glossary-use.md}
+
+\begin{itemize}
+  \item \Verb|key|: the entry's key in \Verb|_data/glossary.yml|.
+  \item \Verb|text|: optional, to change the word shown (a plural, say).
+  \item Keep the include inline, inside the sentence, on one line.
+\end{itemize}
+
+\shot{glossary-tip}{The tooltip, opened by a tap or click.}{fig:glossary-tip}
+
+How it behaves (the glossary part of \Verb|assets/js/site.js|):
+\begin{itemize}
+  \item The tooltip shows on hover and on keyboard focus. On touch screens, a tap opens it and a tap
+    elsewhere closes it.
+  \item Escape hides it until the pointer or focus leaves.
+  \item It's kept inside the screen edges, and flips above the word if there's no room below.
+\end{itemize}
+
+\subsection{Adding an entry}
+
+Entries live in \Verb|_data/glossary.yml|. The example file \Verb|glossary-entry.yml|:
+
+\example{yaml}{glossary-entry.yml}
+
+\begin{itemize}
+  \item \Verb|key|: lowercase and hyphenated.
+  \item \Verb|term|: the display name, in lowercase.
+  \item \Verb|short|: one sentence based on the page's own definition. It may use inline \Verb|$...$| and
+    the macros. Always single quotes, so backslashes stay literal; write \Verb|''| for an apostrophe.
+    Kramdown doesn't process this text, so write maths exactly as MathJax should see it (\Verb|\{| stays
+    \Verb|\{|), and Markdown such as \Verb|*italics*| shows literally.
+  \item \Verb|link|: a permalink plus a box id, or a \Verb|<span id>| anchor. Leave it empty if there's
+    nothing to link to; the tooltip then has no ``Full definition'' link.
+\end{itemize}
+
+\Verb|/glossary/| lists every entry alphabetically by \Verb|term|, each with the id
+\Verb|glossary-<key>|.
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{A missing key doesn't break the build.} The word shows unstyled, after an HTML comment:
+\begin{errout}
+<!-- glossary: missing key "modules" -->modules is an abelian group
+\end{errout}
+      After adding terms, search the built site for it: \Verb|grep -r "glossary: missing key" _site|.
+    \item \textbf{An apostrophe in single quotes} (\Verb|'it's'|) stops the build with a YAML error,
+      reported by line and column:
+\begin{errout}
+<site>/_data/glossary.yml): did not find expected key while parsing a block mapping at line 50 column 3 (Psych::SyntaxError)
+\end{errout}
+      Write \Verb|it''s|. The same applies to \Verb|notation.yml| and \Verb|references.yml|.
+    \item \textbf{A wrong \Verb|link|} fails the proof on the glossary page:
+\begin{errout}
+* At ./_site/glossary/index.html:331:
+
+  internally linking to /algebra/modules/#def-modules; the file exists, but the hash 'def-modules' does not
+\end{errout}
+  \end{itemize}
+\end{pitfall}
+
+\section{Citations and references}\label{sec:citations}
+
+Sources are listed once in \Verb|_data/references.yml| and cited with an include. Never hand-type a link
+to a book: add the source and cite it.
+
+\subsection{Citing}
+
+\example{html+jinja}{citations.md}
+
+\shot{citations}{The three citation styles.}{fig:citations}
+
+\begin{center}\small
+\begin{longtable}{@{}L{0.40\linewidth}L{0.54\linewidth}@{}}
+\toprule
+Include & Result \\
+\midrule
+\endhead
+\Verb|key="aluffi" loc="Definition III.1.1"| & (Aluffi 2009, Definition III.1.1): \Verb|short| and
+\Verb|year|, linked. \\
+\Verb|key="vakil" style="title"| & \emph{The Rising Sea}: the italic \Verb|short_title| (or
+\Verb|title|), linked. \\
+\Verb|key="riehl" text="..."| & Your own link text, in which Markdown works. \\
+\Verb|loc="..."| & Optional with any style: a location in grey. It's plain text: Markdown isn't
+processed in it. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+Keep the include on one line, inside the sentence.
+
+\subsection{The References section}
+
+On notes and posts (layout \Verb|content|), citations link to a References section that is added at
+the end of the page automatically. It lists only the sources the page cites, sorted by author, in the
+form ``Author. \emph{Title}. Edition. Series. Publisher, Year.'' with the title linked to the
+\Verb|url| (\cref{fig:references}). On other pages, citations link to \Verb|/references/|, which lists
+every source.
+
+\shot{references}{The automatic References section.}{fig:references}
+
+\subsection{Adding a source}
+
+The example file \Verb|reference-entry.yml| (the URL is a placeholder):
+
+\example{yaml}{reference-entry.yml}
+
+\begin{itemize}
+  \item \Verb|key|: what you write in \Verb|key="..."|.
+  \item \Verb|author|: as in the bibliography, ``Last, First''; several authors as
+    ``Last, First and First Last''.
+  \item \Verb|short|: as in citations: ``(Atiyah and Macdonald 1969)''.
+  \item \Verb|title|, \Verb|year|, \Verb|publisher|, \Verb|url|: required. \Verb|short_title|,
+    \Verb|series| and \Verb|edition| are optional.
+  \item Check the details against the publisher's or author's page, not memory.
+\end{itemize}
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{An unknown key} builds, and shows ``⚠ unknown source: alufi'' on the page, but fails the
+      proof:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:321:
+
+  internally linking to #ref-unknown-alufi; the file exists, but the hash 'ref-unknown-alufi' does not
+\end{errout}
+    \item \textbf{A citation inside \Verb|<!-- -->|} still counts: its source appears in References.
+      Use \Verb|{% comment %}| to hide it (\cref{sec:other}).
+    \item \textbf{A typo in the include's name} stops the build:
+\begin{errout}
+Liquid Exception: Could not locate the included file 'cite.htm' in any of ["<site>/_includes", ".../minimal-mistakes-jekyll-4.28.1/_includes"]. Ensure it exists in one of those directories and, if it is a symlink, does not point outside your site source.
+\end{errout}
+    \item \textbf{An unclosed tag} (\Verb|{% include cite.html key="aluffi" %.|) stops the build:
+\begin{errout}
+Liquid Exception: Liquid syntax error (line 12): Tag '{%' was not properly terminated with regexp: /\%\}/ in <site>/_algebra/modules.md
+\end{errout}
+  \end{itemize}
+\end{pitfall}

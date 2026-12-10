@@ -1,0 +1,99 @@
+\part{Reference tables}\label{part:tables}
+
+\section{Front matter fields}\label{sec:tab-front-matter}
+
+\begingroup\footnotesize
+\begin{longtable}{@{}L{0.17\linewidth}L{0.12\linewidth}L{0.22\linewidth}L{0.19\linewidth}L{0.18\linewidth}@{}}
+\caption{Every front matter field.}\label{tab:front-matter}\\
+\toprule
+Field & Applies to & Values & Default & Example \\
+\midrule
+\endfirsthead
+\toprule
+Field & Applies to & Values & Default & Example \\
+\midrule
+\endhead
+\Verb|title| & all & text; quote it if it has a colon & the site's name & \Verb|title: Modules| \\
+\Verb|permalink| & notes, pages & the URL, with a trailing slash & notes: \Verb|/algebra/modules.html|
+(file name) & \Verb|/algebra/modules/| \\
+\Verb|excerpt| & notes & one plain-text sentence, no maths & the first paragraph & \Verb|excerpt: "..."| \\
+\Verb|description| & posts, pages & one plain-text sentence, no maths & posts: first paragraph; pages:
+site description & \Verb|description: "..."| \\
+\Verb|order| & notes & an integer, unique in the collection & none (``Sort warning'') & \Verb|order: 3| \\
+\Verb|status| & notes (posts work) & \Verb|stub|, \Verb|in-progress|, \Verb|complete| & no badge &
+\Verb|status: stub| \\
+\Verb|last_modified_at| & notes, posts & \Verb|YYYY-MM-DD| & none (posts: the post's date) &
+\Verb|last_modified_at: 2026-12-10| \\
+\Verb|changes| & notes, posts & list of \Verb|date| and \Verb|note| & none & \cref{sec:changes} \\
+\Verb|toc| & any & \Verb|true| (only with a \Verb|##| heading) & off & \Verb|toc: true| \\
+\Verb|toc_sticky| & any & \Verb|true| & off & \Verb|toc_sticky: true| \\
+\Verb|mathjax| & any & \Verb|true|, \Verb|false| & \Verb|true| & \Verb|mathjax: false| \\
+\Verb|tags| & posts only & list, lowercase and hyphenated & none & \Verb|tags: [rings, exercises]| \\
+\Verb|categories| & posts only & list; becomes part of the URL & none & \Verb|categories: [algebra]| \\
+\Verb|layout| & any & \Verb|content| (notes, posts), \Verb|single|, \Verb|collection| & notes and posts:
+\Verb|content|; others: \Verb|single| & \Verb|layout: collection| \\
+\Verb|header.og_image| & any & image path & \Verb|/assets/images/social-card.png| & \cref{sec:other} \\
+\Verb|search| & any & \Verb|false| & indexed & \Verb|search: false| \\
+\Verb|published| & posts & \Verb|false| & published & \Verb|published: false| \\
+\Verb|collection|, \Verb|entries_layout| & collection index pages & collection name; \Verb|list| & --- &
+see \Verb|algebra.md| \\
+\Verb|show_date|, \Verb|read_time|, \Verb|related| & posts & \Verb|true| & \Verb|true| (defaults) & --- \\
+\Verb|author_profile| & any & \Verb|false| & \Verb|false| (defaults) & --- \\
+\Verb|prerequisites|, \Verb|see_also| & --- & \textbf{not implemented}: ignored & --- & --- \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Data files}\label{sec:tab-data}
+
+\begingroup\small
+\begin{longtable}{@{}L{0.24\linewidth}L{0.70\linewidth}@{}}
+\caption{The data files in \texttt{\_data/}.}\label{tab:data-files}\\
+\toprule
+File & Entry format \\
+\midrule
+\endhead
+\Verb|glossary.yml| & A list of \Verb|key|, \Verb|term|, \Verb|short| (single quotes), \Verb|link|.
+\Cref{sec:glossary}. \\
+\Verb|notation.yml| & \Verb|sections:| (\Verb|id|, \Verb|title|) and \Verb|entries:|, each with
+\Verb|section| and either \Verb|macro|, \Verb|tex|, optional \Verb|args|, \Verb|example|, or
+\Verb|convention|; plus \Verb|meaning| and optional \Verb|link|. \Cref{sec:notation}. \\
+\Verb|references.yml| & A list of \Verb|key|, \Verb|author|, \Verb|short|, \Verb|title|, optional
+\Verb|short_title|, \Verb|year|, optional \Verb|series| and \Verb|edition|, \Verb|publisher|, \Verb|url|.
+\Cref{sec:citations}. \\
+\Verb|navigation.yml| & \Verb|main:|, a list of \Verb|title| and \Verb|url|, in menu order.
+\Cref{sec:other}. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+All four use YAML: indent with spaces, quote values containing a colon, and in single-quoted values
+write \Verb|''| for an apostrophe. A syntax error stops the build.
+
+\section{CSS classes and attributes to use}\label{sec:tab-css}
+
+\begingroup\small
+\begin{longtable}{@{}L{0.34\linewidth}L{0.60\linewidth}@{}}
+\caption{Classes and attributes for writing pages.}\label{tab:css}\\
+\toprule
+Class or attribute & Use \\
+\midrule
+\endhead
+\Verb|theorem|, \Verb|proposition|, \Verb|lemma|, \Verb|corollary|, \Verb|definition|, \Verb|example| &
+Numbered boxes on a \Verb|<div>| (\cref{sec:boxes}). \\
+\Verb|exercise| & Numbered exercise box, own counter (\cref{sec:exercises}). \\
+\Verb|remark| & Unnumbered grey box with no heading. \\
+\Verb|proof| & On \Verb|<details>| (collapsible) or \Verb|<div>| (always open) (\cref{sec:proofs}). \\
+\Verb|solution| & On \Verb|<details>| inside an exercise. \\
+\Verb|data-title="..."| & Box name in brackets after the number (not on exercises). \\
+\Verb|markdown="1"| & On every box, proof and solution, so the Markdown inside is processed. \\
+\Verb|open| & On a proof or solution \Verb|<details>|, to show it open. \\
+\Verb|diagram-figure| & On the \Verb|<figure>| around a diagram (\cref{sec:diagrams}). \\
+\Verb|diagram-small|, \Verb|diagram-medium|, \Verb|diagram-large|, \Verb|diagram-full| & On the
+\Verb|<img>|: 15\%, 30\%, 75\% or 100\% of the column. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Every other class in \Verb|custom.css| (\Verb|gloss|, \Verb|cite|, \Verb|status-badge|, \Verb|note-pager|,
+\ldots) is generated by an include: don't write it by hand.

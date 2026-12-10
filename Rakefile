@@ -3,6 +3,7 @@
 #   bundle exec rake proof            build (production) and run the internal check: run this after content changes
 #   bundle exec rake proof:internal   internal check on an existing _site (CI runs this after its own build)
 #   bundle exec rake proof:external   internal + external links on an existing _site (weekly workflow)
+#   bundle exec rake guide            rebuild the user guide PDF (docs/user-guide/user-guide.pdf) with LuaLaTeX
 #
 # Windows needs libcurl for html-proofer to load, even for the internal check:
 #   ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl   (from an administrator terminal)
@@ -46,6 +47,11 @@ end
 task :build do
   ENV["JEKYLL_ENV"] = "production"
   sh "bundle exec jekyll build"
+end
+
+desc "Build the user guide PDF (docs/user-guide/user-guide.pdf) with latexmk and LuaLaTeX"
+task :guide do
+  Dir.chdir("docs/user-guide") { sh "latexmk" }
 end
 
 namespace :proof do

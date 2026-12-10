@@ -1,0 +1,57 @@
+\appendix
+\part*{Appendix}\phantomsection\addcontentsline{toc}{part}{Appendix}
+
+\section{Where CLAUDE.md and the code disagree}\crefalias{section}{appendix}\label{app:disagreements}
+
+This guide follows the code. These are the differences found while testing, as of \checkeddate.
+
+\subsection{CLAUDE.md says one thing, the code does another}
+
+\begin{enumerate}
+  \item \textbf{Remarks.} CLAUDE.md lists \Verb|remark| among the ``numbered boxes''. The CSS gives
+    remarks no number and no heading.
+  \item \textbf{\Verb|data-title| on exercises.} CLAUDE.md says \Verb|data-title| ``appears in brackets
+    after the number''. Exercises ignore it.
+  \item \textbf{Missing summaries.} CLAUDE.md says a page without \Verb|description| or \Verb|excerpt|
+    ``falls back to the site-wide description''. That's true for pages only: notes and posts use their
+    first paragraph.
+  \item \textbf{Box numbering.} CLAUDE.md says boxes are numbered section.number, which implies a
+    restart at each \Verb|##|. In Edge 158 the box counter carries on through the page
+    (\cref{sec:boxes}).
+\end{enumerate}
+
+\subsection{True in CLAUDE.md, but incomplete}
+
+\begin{enumerate}
+  \item \textbf{Tags} are described without saying they're for posts only; a tag on a note fails the
+    proof.
+  \item \textbf{Unfinished sections} in \Verb|<!-- -->| are published in the HTML source, and Liquid in
+    them still runs (a commented-out citation still appears in References).
+  \item \textbf{Maths in Markdown}: CLAUDE.md mentions only \Verb|\\{ \\}|. \Verb|*|, \Verb!|!,
+    \Verb|{{|, \Verb|\$| and \Verb!\|! also break inline maths (\cref{sec:maths-pitfalls}).
+  \item \textbf{Diagrams}: CLAUDE.md gives no command for compiling to SVG and nothing about the
+    dvisvgm pitfalls (\cref{sec:dvisvgm}).
+  \item \textbf{Front matter YAML errors} don't stop the build, which CLAUDE.md doesn't mention.
+  \item \textbf{MathJax delimiters}: \Verb|\(...\)| and \Verb|\[...\]| work as well as dollars.
+\end{enumerate}
+
+\subsection{Problems in the code found while testing}
+
+\begin{enumerate}
+  \item \textbf{Box counter doesn't restart} at each \Verb|##| (CSS \Verb|counter-reset| on
+    \Verb|.page__content h2|); \Verb|counter-set: env 0 exercise 0| fixed it in a test.
+  \item \textbf{Figure captions} appear beside the diagram, not below, because the theme lays figures
+    out as a row.
+  \item \textbf{Date formats}: \Verb|/blog/| and \Verb|/exercises/| use \Verb|"%d %B %Y"| (``07 December
+    2026'') instead of the site's \Verb|date_format| (``7 December 2026'').
+  \item \textbf{A stale comment}: \Verb|custom.css| says ``the footer script also opens them'' about
+    printing proofs; that script is now \Verb|assets/js/site.js|.
+  \item \textbf{The Notation page} (\Verb|notation.md|) uses \Verb|excerpt:| where other top-level pages
+    use \Verb|description:|.
+\end{enumerate}
+
+\subsection{Features in the request that don't exist}
+
+\begin{itemize}
+  \item \Verb|prerequisites:| and \Verb|see_also:| are not implemented. Jekyll ignores them.
+\end{itemize}

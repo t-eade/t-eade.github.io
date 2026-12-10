@@ -1,0 +1,42 @@
+\section*{About this guide}
+\phantomsection\addcontentsline{toc}{section}{About this guide}
+\markboth{About this guide}{}
+
+This guide is for writing new notes and posts on the site: what to put in the front matter, how to
+use every feature, what each mistake looks like and how to fix it. It assumes you know mathematics and
+LaTeX well and Jekyll less well.
+
+\subsection*{How it was checked}
+
+\begin{itemize}
+  \item It describes what the code does, not what any plan intended. It was written from the layouts,
+    includes, \Verb|_plugins/build_error.rb|, \Verb|assets/js/site.js|, \Verb|assets/css/custom.css|,
+    the \Verb|_data| files, \Verb|_config.yml|, the \Verb|Rakefile|, the workflows and
+    \Verb|.claude/CLAUDE.md|. Where those disagree, the guide follows the code, and
+    \cref{app:disagreements} lists the differences.
+  \item Every code block taken from a file (they're the ones introduced with ``the example file
+    \ldots'') is the exact file that was built on a copy of the site, where \Verb|bundle exec rake proof|
+    passed. The files live in \Verb|docs/user-guide/examples/|.
+  \item Every quoted error message was produced deliberately on a copy of the site and copied from
+    the output. Long file paths are shortened to \Verb|<site>|.
+  \item Screenshots were taken from that build with headless Microsoft Edge, at 1200 pixels wide, in
+    the site's dark theme. Where something can't be seen in a still picture (a smooth scroll, a
+    flash), the text describes it.
+\end{itemize}
+
+\subsection*{Conventions}
+
+\begin{itemize}
+  \item Commands are run from the repository root in Git Bash or PowerShell, unless the text says
+    otherwise.
+  \item A \emph{note} is a page in one of the three collections (\Verb|_algebra|, \Verb|_geometry|,
+    \Verb|_category-theory|). A \emph{post} is a dated blog entry in \Verb|_posts|. A \emph{page} is any
+    other page, such as the home page or the glossary.
+  \item ``The proof'' means \Verb|bundle exec rake proof|, which builds the site and checks every
+    internal link, anchor and image (\cref{sec:building}).
+\end{itemize}
+
+\begin{note}[Rebuilding this guide]
+Run \Verb|bundle exec rake guide|. The source is \Verb|docs/user-guide/|, which is excluded from the
+Jekyll build. Whenever a feature is added or changed, update the guide and rebuild the PDF.
+\end{note}

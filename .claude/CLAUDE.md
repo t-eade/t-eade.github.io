@@ -328,6 +328,14 @@ copies of theme layouts and includes to a minimum. There are two overrides:
 - Jekyll's `page.previous` / `page.next` for collection documents follow `sort_by: order`. Keep
   `order` unique within a collection.
 
+## User guide
+
+- The author's guide is a PDF built from LaTeX in `docs/user-guide/` (excluded from the Jekyll build):
+  `bundle exec rake guide` rebuilds `docs/user-guide/user-guide.pdf`, which is committed. Its code
+  examples are the files in `docs/user-guide/examples/`, and its screenshots are in `docs/user-guide/images/`.
+- **Whenever a feature is added or changed, update the user guide and rebuild the PDF.** Test any
+  changed example on a copy of the site, and quote error messages from a real build.
+
 ## Git
 
 - After content changes, run `bundle exec rake proof` before pushing. It builds the site and checks every internal

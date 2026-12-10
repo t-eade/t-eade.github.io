@@ -1,0 +1,102 @@
+\section{Diagrams}\label{sec:diagrams}
+
+Diagrams are drawn in TikZ and compiled to SVG, which the browser scales without blurring.
+
+\subsection{The source file}
+
+Sources go in \Verb|assets/diagrams/source/<section>/name.tex|, where \Verb|<section>| is
+\Verb|posts|, \Verb|category-theory| and so on. That folder is excluded from the site build. Use the
+\Verb|standalone| class, \Verb|eulervm| for the Euler maths font, white strokes and the accent colour
+\Verb|#4F83FF|. The example file \Verb|diagram-source.tex| is a complete, tested template:
+
+\example{latex}{diagram-source.tex}
+
+\subsection{Compiling to SVG}
+
+From the source folder, run \Verb|latex| (not \Verb|pdflatex|: dvisvgm reads the DVI file), then
+\Verb|dvisvgm --no-fonts|, which turns letters into outlines so no fonts need to load:
+
+\begin{shell}
+cd assets/diagrams/source/posts
+latex name.tex
+dvisvgm --no-fonts name.dvi
+mv name.svg ../../svg/posts/
+\end{shell}
+
+This reproduced the committed \Verb|sym-diff.svg| byte for byte (TeX Live 2026, dvisvgm 3.6). Commit
+the \Verb|.tex| and the \Verb|.svg|; the \Verb|.dvi|, \Verb|.aux| and \Verb|.log| files are ignored by git.
+
+\subsection{Embedding}
+
+\example{html+jinja}{diagram-embed.html}
+
+\begin{itemize}
+  \item \textbf{\Verb|src|} always goes through \Verb|relative_url|, like every internal asset link.
+  \item \textbf{\Verb|alt|} is required: a plain description of the diagram.
+  \item \textbf{\Verb|class|} sets the width, as a share of the text column: \Verb|diagram-small| (15\%),
+    \Verb|diagram-medium| (30\%), \Verb|diagram-large| (75\%) or \Verb|diagram-full| (100\%).
+  \item \textbf{\Verb|<figcaption>|} is optional, and maths works in it. The theme lays a figure out as a
+    row, so the caption appears to the \emph{right} of the image, not below it
+    (\cref{fig:diagram}). No existing page uses one.
+\end{itemize}
+
+\shot{diagram}{The embedded diagram at \texttt{diagram-medium}, with a caption.}{fig:diagram}
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{No \Verb|alt|} fails the proof:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:333:
+
+  image /assets/diagrams/svg/posts/sym-diff.svg does not have an alt attribute
+\end{errout}
+    \item \textbf{A wrong path} fails the proof:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:333:
+
+  internal image /assets/diagrams/svg/posts/symdiff.svg does not exist
+\end{errout}
+  \end{itemize}
+\end{pitfall}
+
+\subsection{dvisvgm pitfalls}\label{sec:dvisvgm}
+
+Two problems were reproduced with dvisvgm 3.6 (\cref{fig:dvisvgm}).
+
+\subsubsection{A clip inside a clip}
+
+dvisvgm writes a second \Verb|\clip| (in the same scope or a nested one) as an SVG
+\Verb|<clipPath>| that is itself clipped. Programs disagree about that:
+\begin{itemize}
+  \item \textbf{Edge} draws it correctly: the intersection of the two clips.
+  \item \textbf{Inkscape} 1.5 drops the outer clip.
+  \item \textbf{MuPDF} 1.28 ignores the clipping altogether.
+\end{itemize}
+Firefox and Safari weren't tested. To be safe, use \emph{one} clip path, as the existing diagrams do:
+\begin{itemize}
+  \item \Verb|intersect.tex| clips to the lens $A\cap B$ with a single path built from two arcs;
+  \item \Verb|int-distributivity.tex| clips to $B\triangle C$ (one \Verb|\clip| with \Verb|even odd rule|)
+    and draws each hatch line only as a chord of circle $A$, instead of clipping to $A$ as well.
+\end{itemize}
+
+\subsubsection{The bounding box}
+
+By default dvisvgm makes the SVG exactly as big as what's drawn. Its own measurement has a quirk: a
+clipped line whose bounding box lies \emph{entirely} outside the clip region's bounding box still counts,
+at full size. One hatch line far to the left of a clipped circle widened the SVG from 132\,pt to 208\,pt,
+leaving empty space that pushes the diagram off-centre on the page. Lines that cross the clip region's
+box are measured correctly, which is why the committed diagrams are tight.
+
+\begin{itemize}
+  \item \textbf{Fix:} only draw what can reach the clip region, for example by narrowing a
+    \Verb|\foreach| range. Check the \Verb|viewBox| in the SVG's first lines, or look for empty space
+    in the browser.
+  \item \textbf{\Verb|\useasboundingbox|} has no effect, because dvisvgm measures the drawing itself.
+  \item \textbf{\Verb|dvisvgm --no-fonts --bbox=papersize|} uses TikZ's box instead, and includes the
+    \Verb|border=5pt| of \Verb|standalone|. By default that border is ignored. Changing the option would
+    make new diagrams 10\,pt wider and taller than the existing ones.
+\end{itemize}
+
+\shot[\linewidth]{dvisvgm-pitfalls}{The two pitfalls. Top: the same nested-clip SVG in Edge, Inkscape and
+MuPDF. Bottom: the dashed line is the SVG's edge, with one hatch line wholly outside the clip (left) and
+with the range trimmed (right).}{fig:dvisvgm}

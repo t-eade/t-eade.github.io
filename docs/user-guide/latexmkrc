@@ -1,0 +1,5 @@
+# latexmk settings for the user guide: run `latexmk` in this folder, or `bundle exec rake guide`.
+$pdf_mode = 4;   # LuaLaTeX
+$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+@default_files = ('user-guide.tex');
+$clean_ext = 'bbl run.xml _minted';

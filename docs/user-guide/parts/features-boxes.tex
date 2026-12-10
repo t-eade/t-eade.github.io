@@ -1,0 +1,189 @@
+\section{Environment boxes}\label{sec:boxes}
+
+Boxes are the site's theorem environments: a coloured left border, a tinted background and an
+automatic heading such as ``Definition 1.1 (Ring homomorphism)''.
+
+\subsection{Syntax}
+
+A box is an HTML \Verb|<div>| with the box type as its class:
+
+\example{html+jinja}{box-definition.html}
+
+\begin{itemize}
+  \item \textbf{\Verb|class|}: one of the box types in \cref{tab:box-types}.
+  \item \textbf{\Verb|markdown="1"|}: always include it. It makes kramdown process the Markdown inside.
+  \item \textbf{Blank lines} after the opening tag and before \Verb|</div>|: keep them
+    (see the mistakes below).
+  \item \textbf{\Verb|id|}: optional, but needed to link to the box. Use the prefix for its type.
+  \item \textbf{\Verb|data-title|}: optional. It appears in brackets after the number.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Box types.}\label{tab:box-types}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Class & Heading & Numbered & Id prefix \\
+\midrule
+\Verb|theorem| & Theorem & yes, shared counter & \Verb|thm-| \\
+\Verb|proposition| & Proposition & yes, shared counter & \Verb|prop-| \\
+\Verb|lemma| & Lemma & yes, shared counter & \Verb|lem-| \\
+\Verb|corollary| & Corollary & yes, shared counter & \Verb|cor-| \\
+\Verb|definition| & Definition & yes, shared counter & \Verb|def-| \\
+\Verb|example| & Example & yes, shared counter & \Verb|ex-| \\
+\Verb|exercise| & Exercise & yes, its own counter & \Verb|exr-| \\
+\Verb|remark| & none & no & none set \\
+\Verb|proof| & ``Proof'' & no & --- \\
+\Verb|solution| & ``Solution'' & no & \Verb|sol-| \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\shot{definition}{The definition box above.}{fig:definition}
+
+The other types, from the example file \Verb|box-other.html|:
+
+\example{html+jinja}{box-other.html}
+
+\shot{other-boxes}{A lemma, corollary, example (with a title) and remark. These are the first boxes in
+section~1 after a definition and a theorem.}{fig:other-boxes}
+
+\subsection{Numbering}
+
+\begin{itemize}
+  \item The number is \emph{section.number}, where \emph{section} counts the page's \Verb|##| headings
+    (2 for the second \Verb|##|) and \emph{number} counts boxes.
+  \item Theorems, propositions, lemmas, corollaries, definitions and examples share one counter, so
+    a definition then a theorem are 1.1 and 1.2.
+  \item Exercises have their own counter: the first exercise in section~1 is Exercise 1.1 whatever
+    boxes come before it.
+  \item Boxes before the first \Verb|##| are numbered 0.1, 0.2, \ldots
+  \item Remarks, proofs and solutions are never numbered and never change other numbers.
+  \item Exercises ignore \Verb|data-title| (tested): their heading is always ``Exercise 1.1''.
+  \item The numbers are drawn by CSS, so they aren't in the HTML, and you can't link to ``Theorem 1.2''
+    by number. Link to the box's id instead.
+\end{itemize}
+
+\begin{note}[Known issue: numbers don't restart at each section]
+In current Edge (version 158), the box counter does \emph{not} restart at a new \Verb|##|. In the test
+page, the first box in section~2 was numbered \textbf{Proposition 2.6}, following five boxes in
+section~1, when it should be 2.1. The section part is right; only the box counter carries on. The
+existing notes don't show it, because all of Category Theory Basics' boxes are in one section.
+
+The cause is \Verb|counter-reset: env exercise| on \Verb|.page__content h2| in \Verb|custom.css|
+(``Automatic numbering''). Replacing it with \Verb|counter-set: env 0 exercise 0| gave the right
+number, Proposition 2.1, in the same test. This guide describes the intended numbering; until the CSS
+is fixed, expect the box counter to carry on through a page.
+\end{note}
+
+\subsection{Linking to a box}\label{sec:box-links}
+
+Link to a box by its id, on the same page or another:
+
+\example{html+jinja}{link-boxes.md}
+
+\begin{itemize}
+  \item Clicking a link to a box on the same page scrolls smoothly to it, stopping 20\,px below the
+    top, then flashes an amber outline around it (\Verb|--box-flash|). Opening a page with a box id in
+    the address does the same.
+  \item Theorems to examples and exercises flash; remarks, proofs and solutions don't.
+\end{itemize}
+
+To link to a definition in running text, with no box, put an empty \Verb|<span id>| at the start of
+its paragraph:
+
+\example{html+jinja}{span-anchor.md}
+
+A click on that link flashes the whole paragraph.
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{No \Verb|markdown="1"|}: the Markdown inside isn't processed, so \Verb|*left $R$-module*|
+      shows with its asterisks (maths still renders, because MathJax runs later):
+      \cref{fig:bad-no-markdown}.
+    \item \textbf{No blank line before \Verb|</div>|} after a \Verb|$$| display: the display becomes inline
+      maths. In the test, \Verb|$$ x^2 $$| as a box's last lines came out as \Verb|\(x^2\)| inside a
+      paragraph. Boxes of plain paragraphs and lists happened to survive without the blank lines,
+      but keep them.
+    \item \textbf{A link to a missing id} fails the proof:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:332:
+
+  internally linking to #def-modul; the file exists, but the hash 'def-modul' does not
+\end{errout}
+      and on another page:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:332:
+
+  internally linking to /algebra/group/#def-group, which does not exist
+\end{errout}
+    \item \textbf{Two boxes with the same id}: nothing warns you, and links go to the first. Keep ids
+      unique on a page.
+  \end{itemize}
+\end{pitfall}
+
+\shot{bad-no-markdown}{A definition without \texttt{markdown="1"}.}{fig:bad-no-markdown}
+
+\section{Proofs}\label{sec:proofs}
+
+Proofs are collapsible: a ``Proof'' line with a chevron that opens and closes it. Write the proof
+straight after its theorem. Leave \Verb|open| in for a short proof (shown open) and delete it for a long
+one (shown closed):
+
+\example{html+jinja}{box-theorem-proof.html}
+
+\shot{theorem-proof}{A theorem and its open proof.}{fig:theorem-proof}
+
+\begin{itemize}
+  \item \textbf{The summary line} is shown as written; ``Proof'' is the convention. The chevron, the
+    italic bold style and the ∎ at the end (only when open) come from the CSS: don't type them.
+  \item \textbf{Keep the blank lines} after \Verb|</summary>| and before \Verb|</details>|, and
+    \Verb|markdown="1"|.
+  \item \textbf{A closed proof} (no \Verb|open|) is shown collapsed:
+\end{itemize}
+
+\example{html+jinja}{box-closed-proof.html}
+
+\shot{closed-proof}{The proposition with its proof closed.}{fig:closed-proof}
+\shot{closed-proof-open}{The same proof opened. The equation inside is numbered (2.1).}{fig:closed-proof-open}
+
+\begin{itemize}
+  \item \textbf{Links into a closed proof open it.} Clicking a link to an id inside a closed proof, or
+    an \Verb|\eqref| to an equation in it, opens the proof first, then scrolls there. So does opening
+    a page with that id in the address, or using Back and Forward.
+  \item \textbf{Printing} opens every proof, then closes the ones that were closed afterwards.
+  \item \textbf{Proofs are unnumbered} and never change box numbers.
+  \item \textbf{The old form}, \Verb|<div class="proof" markdown="1">|, still works: always open, with
+    ``Proof'' and ∎ added by the CSS. Convert it to \Verb|<details>| when convenient.
+\end{itemize}
+
+\section{Exercises and solutions}\label{sec:exercises}
+
+An exercise is a box with its solution inside, as a collapsed \Verb|<details class="solution">|. From
+the example post:
+
+\begin{liquid}
+<div class="exercise" id="exr-units-product" markdown="1">
+
+Show that $(R\times S)^\times=R^\times\times S^\times$.
+
+<details class="solution" id="sol-units-product" markdown="1">
+<summary>Solution</summary>
+
+$(r,s)(r',s')=(1,1)$ holds exactly when $rr'=1$ and $ss'=1$.
+
+</details>
+
+</div>
+\end{liquid}
+
+\shot{exercise}{The exercise, with its solution closed.}{fig:exercise}
+\shot{exercise-open}{The solution opened.}{fig:exercise-open}
+
+\begin{itemize}
+  \item Exercises are numbered with their own counter and ignore \Verb|data-title|
+    (\cref{sec:boxes}).
+  \item Solutions start closed; add \Verb|open| to \Verb|<details>| to show one open.
+  \item Unlike proofs, a link to a solution (\Verb|#sol-units-product|) scrolls to it but leaves it
+    closed (tested).
+  \item Tag the post \Verb|exercises| so \Verb|/exercises/| lists it.
+\end{itemize}

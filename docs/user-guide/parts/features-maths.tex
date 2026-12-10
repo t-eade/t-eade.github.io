@@ -1,0 +1,201 @@
+\section{Writing maths}\label{sec:maths}
+
+The site uses MathJax 4.1.3 with the Euler font, configured in \Verb|_includes/head/custom.html|.
+
+\subsection{Delimiters}
+
+\begin{itemize}
+  \item \textbf{Inline:} \Verb|$...$| (or \Verb|\(...\)|).
+  \item \textbf{Display:} \Verb|$$...$$| on lines of their own, with a blank line before and after (or
+    \Verb|\[...\]|).
+  \item \textbf{Multi-line displays} use \Verb|\begin{split} ... \end{split}| inside \Verb|$$|:
+\end{itemize}
+
+\example{latex}{maths-multiline.md}
+
+\begin{itemize}
+  \item \textbf{Category names} are sans-serif, with the macro: \Verb|$\cat{Set}$|, \Verb|$\cat{Grp}$|.
+  \item \textbf{Use the macros} (\Verb|\Hom|, \Verb|\then|, \Verb|\inv|, \Verb|\Z|, \ldots) rather than
+    writing them out. \Cref{sec:notation} lists them and explains how to add one.
+\end{itemize}
+
+\subsection{What Markdown and Liquid do to maths}\label{sec:maths-pitfalls}
+
+Before MathJax sees your TeX, the page passes through Liquid and kramdown (Markdown). Display maths in
+\Verb|$$| blocks on their own lines comes through untouched. Inline \Verb|$...$| does not: kramdown
+doesn't recognise single dollars as maths, so it treats the TeX as ordinary text. These were all
+tested:
+
+\begin{center}\small
+\begin{longtable}{@{}L{0.27\linewidth}L{0.33\linewidth}L{0.32\linewidth}@{}}
+\toprule
+You write & What reaches the browser & Write instead \\
+\midrule
+\endhead
+\Verb|$\{0,1\}$| & \Verb|${0,1}$|: kramdown removes the backslashes, so the braces vanish &
+\Verb|$\\{0,1\\}$|, or \Verb|$$\{0,1\}$$| inline \\
+\Verb|$a*b$ and $c*d$| & italics between the two stars: the maths breaks &
+\Verb|\ast|: \Verb|$a\ast b$| \\
+\Verb!$|x|$! on a line & the paragraph becomes a \emph{table} &
+\Verb|$\lvert x\rvert$| \\
+\Verb!$\|v\|$! & \Verb!$|v|$! & \Verb|$\lVert v\rVert$| \\
+\Verb|$a \\ b$| & \Verb|$a \ b$| & avoid \Verb|\\| inline \\
+\Verb|$\binom{n}{{k}}$| & \Verb|$\binom{n}$|: Liquid reads \Verb|{{k}}| as a variable &
+a space: \Verb|{ {k} }| \\
+\Verb|\$5 and \$6| & \Verb|$5 and $6|, which MathJax typesets as maths & \Verb|\\$5| \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+Inline \Verb|$$...$$| is a useful escape hatch: kramdown recognises it as maths, leaves the contents
+alone, and outputs inline maths (\Verb|\(...\)|), so \Verb|$$\{0,1\}$$| works mid-sentence.
+
+The example file \Verb|maths-pitfalls.md| shows the safe forms:
+
+\example{latex}{maths-pitfalls.md}
+
+\shot{maths-pitfalls}{The safe forms, rendered.}{fig:maths-pitfalls}
+\shot{bad-maths}{The unsafe forms, rendered. The binomial lost its second argument, \texttt{\$a*b\$ and
+\$c*d\$} turned into italics, \texttt{\$|x|\$} became a table, and the prices became maths.}{fig:bad-maths}
+
+\begin{note}[\texttt{\{\{} and \texttt{\{\%} anywhere]
+Liquid runs on the whole file, maths included. Any \Verb|{{ ... }}| is replaced by a variable (usually
+empty), and any \Verb|{% ... %}| must be a valid Liquid tag. Put a space between double braces in TeX:
+\Verb|{ {k} }|.
+\end{note}
+
+\section{Numbered equations and \texorpdfstring{\texttt{\textbackslash eqref}}{eqref}}\label{sec:equations}
+
+\subsection{Syntax}
+
+Always wrap a numbered environment in \Verb|$$|, on lines of its own. Label it with \Verb|\label{eq:...}|
+(lowercase, hyphenated, \Verb|eq:| prefix) and refer to it with \Verb|$\eqref{...}$|:
+
+\example{latex}{equations.md}
+
+\shot{equations}{The displays above, in section~2 after an equation numbered (2.1) inside a closed
+proof.}{fig:equations}
+
+\begin{itemize}
+  \item \textbf{Numbered:} \Verb|equation|, \Verb|align| (each row, unless it has \Verb|\nonumber|) and
+    \Verb|gather|.
+  \item \textbf{Unnumbered:} \Verb|equation*|, \Verb|align*|, \Verb|split| and plain \Verb|$$...$$|. A
+    \Verb|\label| there is ignored.
+  \item \textbf{\Verb|\tag{...}|} sets a manual tag, as with \Verb|(*)| above.
+\end{itemize}
+
+\subsection{Numbering}
+
+\begin{itemize}
+  \item Numbers follow the \Verb|##| sections, like boxes: (2.1), (2.2), \ldots, restarting at each
+    \Verb|##|. Equation numbering does restart correctly (it's done by MathJax, not CSS).
+  \item Equations before the first \Verb|##|, or on a page with none, are (0.1), (0.2), \ldots
+  \item Equations inside closed proofs are numbered in page order like any other.
+  \item The numbering is a MathJax pre-filter plus \Verb|tagformat| in
+    \Verb|_includes/head/custom.html|.
+\end{itemize}
+
+\subsection{Clicking a reference}
+
+Clicking an \Verb|\eqref| scrolls smoothly to the equation, opens a closed proof around it first, and
+flashes the whole display. Opening a page with an equation's address (\Verb|#mjx-eqn:eq:square|) scrolls
+to it and flashes it once MathJax has finished. This is the equation-references part of
+\Verb|assets/js/site.js|.
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{An environment without \Verb|$$|}: kramdown wraps it in a paragraph and turns
+      \Verb|\\| into \Verb|\| (and the \Verb|*| of \Verb|equation*| into italics). MathJax still
+      renders it, but the line breaks are lost: \Verb|a = b \\ c| showed as ``$a=b\;c$''.
+    \item \textbf{An undefined label}: \Verb|$\eqref{eq:nowhere}$| shows \textbf{(???)}
+      (\cref{fig:bad-equation}). The build and the proof can't see this, so check the page in a
+      browser. Clicking (???) does nothing.
+    \item \textbf{\Verb|\eqref| to another page}: labels only exist on their own page, so it shows
+      (???). Link to the box or section instead. A hand-typed link to \Verb|#mjx-eqn:...| on another
+      page fails the proof, because MathJax creates that id in the browser.
+  \end{itemize}
+\end{pitfall}
+
+\shot{bad-equation}{An \texttt{equation} without \texttt{\$\$} (the line break is lost), and a
+reference to an undefined label.}{fig:bad-equation}
+
+\section{Footnotes}\label{sec:footnotes}
+
+Footnotes use kramdown's syntax: \Verb|[^name]| in the sentence, and the note on a line of its own
+after the paragraph or box. Use a short, descriptive name rather than a number:
+
+\example{latex}{footnote.md}
+
+\shot{footnote-ref}{The footnote marker.}{fig:footnote-ref}
+\shot{footnote-list}{The footnote at the end of the page, with its back-link arrow.}{fig:footnote-list}
+
+\begin{itemize}
+  \item Footnotes are numbered in order of first use and listed at the end of the page, before the
+    References section. Maths is allowed in them.
+  \item There is no hover preview: the marker links to the note, and ↩ links back.
+\end{itemize}
+
+\begin{pitfall}
+  A footnote in a post's \emph{first paragraph} leaks into every list of posts: the summary became
+  ``A first paragraph with a footnote.1 The footnote. ↩'' in the test. Put it in a later paragraph.
+\end{pitfall}
+
+\section{Notation and macros}\label{sec:notation}
+
+All MathJax macros are defined in one file, \Verb|_data/notation.yml|. It generates both the macros
+(looped into \Verb|_includes/head/custom.html|) and the \Verb|/notation/| page, so never add a macro to
+the head include by hand.
+
+\subsection{Entries}
+
+The file has a \Verb|sections:| list (ids \Verb|categories|, \Verb|algebra|, \Verb|geometry|,
+\Verb|general|) and an \Verb|entries:| list. The example file \Verb|notation-entries.yml| adds a plain
+macro, a macro with an argument, and a convention, appended to \Verb|entries:|:
+
+\example{yaml}{notation-entries.yml}
+
+\begin{center}\small
+\begin{longtable}{@{}L{0.17\linewidth}L{0.77\linewidth}@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\endhead
+\Verb|section| & Required: one of the section ids. \\
+\Verb|macro| & The name without a backslash: \Verb|Ann| defines \Verb|\Ann|. \\
+\Verb|tex| & What the macro expands to, in single quotes with single backslashes, exactly as in a
+note: \Verb|'\operatorname{Ann}'|. Write \Verb|''| for an apostrophe. Use \Verb|#1|, \Verb|#2| for
+arguments. \\
+\Verb|args| & The number of arguments, for macros that take them. \\
+\Verb|example| & The usage shown on \Verb|/notation/|, both rendered and as TeX. Defaults to
+\Verb|\macro|. A symbol that isn't a macro can give \Verb|example| alone. \\
+\Verb|meaning| & One line; may use inline \Verb|$...$| and the macros. \\
+\Verb|link| & Optional: a permalink plus a box id, where the site defines it. When a note gains a box
+for something already listed, fill this in. \\
+\Verb|convention| & For a standing convention with no symbol: use it in place of \Verb|macro|,
+\Verb|tex| and \Verb|example|. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\shot{notation-entries}{The two new macros on \texttt{/notation/}. Symbols are sorted by macro name
+within each section.}{fig:notation-entries}
+
+\begin{itemize}
+  \item The page shows each symbol (rendered), its TeX and meaning, and ``Defined here →'' when there's
+    a \Verb|link|. Each entry's id is \Verb|notation-<macro>|, for example \Verb|/notation/#notation-Ann|.
+  \item \Verb|\inv| is \Verb|'^{-1}'| without a backslash on purpose: that's what the old hand-written
+    configuration gave MathJax.
+  \item After changing macros, build and check that every page's maths still renders.
+\end{itemize}
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{\Verb|#1| without \Verb|args|}: MathJax shows a red error in place of the maths,
+      ``You can't use 'macro parameter character \#' in math mode''. The build and proof pass.
+    \item \textbf{Double quotes and double backslashes} (\Verb|"\\operatorname{Hom}"|): don't. Use single
+      quotes and write the TeX as in a note.
+    \item \textbf{A YAML syntax error} in a data file stops the build; see \cref{sec:glossary}.
+  \end{itemize}
+\end{pitfall}
+
+\shot[0.6\linewidth]{bad-macro}{A macro with \texttt{\#1} but no \texttt{args}.}{fig:bad-macro}

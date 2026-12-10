@@ -17,6 +17,11 @@ vendor/
 *.synctex.gz
 assets/diagrams/source/**/*.pdf
 assets/images/source/**/*.pdf
+# user guide build files (docs/user-guide); the PDF itself is committed
+docs/user-guide/*.toc
+docs/user-guide/*.out
+docs/user-guide/*.minted
+docs/user-guide/_minted/
 
 # Editor and local tool settings
 .idea/

@@ -1,0 +1,216 @@
+\part{Feature reference}\label{part:features}
+
+Each section covers what a feature is for, its syntax and options, a tested example, what it looks
+like, common mistakes, and the message each mistake produces.
+
+\section{Front matter}\label{sec:front-matter}
+
+The front matter is the YAML block between the two \Verb|---| lines at the top of a file. It sets the
+title, URL, summary and the options below. \Cref{tab:front-matter} lists every field.
+
+\subsection{Notes, posts and pages}
+
+\begin{itemize}
+  \item \textbf{Notes} (collections) need \Verb|title|, \Verb|permalink|, \Verb|excerpt| and
+    \Verb|order|, and usually \Verb|status| and \Verb|last_modified_at|.
+  \item \textbf{Posts} need \Verb|title| and \Verb|description|. Their date comes from the file name.
+  \item \textbf{Pages} (top-level \Verb|*.md| files and \Verb|_pages/|) need \Verb|title|,
+    \Verb|description| and \Verb|permalink|. A new top-level page also needs an entry in
+    \Verb|_data/navigation.yml| to appear in the menu (\cref{sec:other}).
+\end{itemize}
+
+\subsection{The summary: \texttt{excerpt} and \texttt{description}}
+
+Every page needs a one-sentence summary, used for search results, link previews (the
+\Verb|<meta name="description">| tag) and, for notes, the collection listings. Write it in plain text
+with no \Verb|$...$| maths, and base it on what the page actually says.
+
+\begin{itemize}
+  \item \textbf{Notes} use \Verb|excerpt:|. It is the meta description and the summary on the
+    collection's index page.
+  \item \textbf{Posts and pages} use \Verb|description:|, which becomes the meta description.
+\end{itemize}
+
+What happens without one was tested:
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Without a summary \ldots & Meta description & Summary in lists \\
+\midrule
+a note & its first paragraph & its first paragraph \\
+a post & its first paragraph & its first paragraph (always) \\
+a page & the site-wide description & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A post's \Verb|description| is never shown in lists of posts: they always show its first paragraph.
+
+\subsection{Table of contents}
+
+\Verb|toc: true| adds an ``On this page'' box listing the page's headings, and \Verb|toc_sticky: true|
+keeps it beside the text as you scroll. The automatic References heading is included
+(\cref{fig:toc}).
+
+\begin{pitfall}
+  \Verb|toc: true| on a page with no \Verb|##| heading shows an empty ``On this page'' box, and the
+  theme's script stops with \Verb|TypeError: Cannot read properties of undefined (reading 'content')|
+  in the browser console (\cref{fig:bad-empty-toc}). Add the two \Verb|toc| lines only once the page
+  has a heading.
+\end{pitfall}
+
+\shot[0.55\linewidth]{toc}{The table of contents with \texttt{toc: true} and \texttt{toc\_sticky: true}.}{fig:toc}
+\shot[0.8\linewidth]{bad-empty-toc}{\texttt{toc: true} on a page with no headings.}{fig:bad-empty-toc}
+
+\subsection{MathJax on or off}
+
+MathJax loads on every page by default (\Verb|mathjax: true| in the defaults). Pages with no maths set
+\Verb|mathjax: false|, so readers don't download it: the home page, About, Blog, Exercises,
+References, the three collection index pages, Tags, Categories and 404. Notes and posts keep it on.
+
+\begin{pitfall}
+  With \Verb|mathjax: false| any maths on the page shows as raw TeX, \Verb|$R$| and all
+  (\cref{fig:bad-maths-off}). Delete the line if the page gains maths.
+\end{pitfall}
+
+\shot{bad-maths-off}{A definition on a page with \texttt{mathjax: false}.}{fig:bad-maths-off}
+
+\subsection{YAML mistakes}\label{sec:yaml-mistakes}
+
+\begin{pitfall}[A YAML mistake doesn't stop the build]
+  If the front matter isn't valid YAML, Jekyll prints an error, then builds the page anyway with
+  \emph{none} of its front matter: no title (it shows the site's name), no layout options, and the
+  wrong URL (\Verb|/algebra/modules.html| instead of \Verb|/algebra/modules/|). The proof still
+  passes. Read the build output for lines starting \Verb|Error:|.
+
+  An unquoted colon in a value (\Verb|title: Modules: the basics|):
+\begin{errout}
+Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): mapping values are not allowed in this context at line 2 column 15
+Sort warning: 'order' not defined in _algebra/modules.md
+\end{errout}
+  A tab character:
+\begin{errout}
+Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): found a tab character that violates indentation while scanning a plain scalar at line 7 column 8
+\end{errout}
+  \textbf{Fix:} quote values that contain a colon (\Verb|title: "Modules: the basics"|) and indent
+  with spaces only.
+\end{pitfall}
+
+\section{Collections, order and the pager}\label{sec:collections}
+
+The three collections are \Verb|algebra|, \Verb|geometry| and \Verb|category-theory|, in the folders
+\Verb|_algebra/|, \Verb|_geometry/| and \Verb|_category-theory/|. Each is sorted by \Verb|order|
+(\Verb|sort_by: order| in \Verb|_config.yml|), and its index page (\Verb|algebra.md| and so on,
+\Verb|layout: collection|) lists the notes in that order, each with its title, status badge and
+excerpt (\cref{fig:collection-list}).
+
+At the foot of every note, previous/next cards link to its neighbours in \Verb|order|, showing their
+titles. The first note has no ``Previous'' card and the last has no ``Next'' (\cref{fig:note-pager}).
+This is the \Verb|_includes/post_pagination.html| override; posts keep the theme's own
+Previous/Next buttons, in date order.
+
+\shot[0.7\linewidth]{collection-list}{Notes on the \texttt{/algebra/} index page.}{fig:collection-list}
+\shot{note-pager}{The pager at the foot of the Modules note.}{fig:note-pager}
+
+\begin{pitfall}
+  \begin{itemize}
+    \item \textbf{Two notes with the same \Verb|order|:} nothing warns you. In the test, Modules and
+      Rings both had \Verb|order: 2|, and the pager went Groups $\to$ Modules $\to$ Rings, an order
+      chosen by Jekyll. Keep \Verb|order| unique within a collection.
+    \item \textbf{No \Verb|order| at all:} the build prints \Verb|Sort warning: 'order' not defined in| and
+      the file name. Add the field.
+    \item \textbf{Two files with the same \Verb|permalink|:} the build prints a yellow
+      \Verb|Conflict: The following destination is shared by multiple files.| and one page silently
+      replaces the other, so links to the lost page's boxes then fail the proof.
+  \end{itemize}
+\end{pitfall}
+
+A new collection needs three things: an entry under \Verb|collections:| and a defaults entry setting
+\Verb|layout: content| in \Verb|_config.yml|, an index page with \Verb|layout: collection|, and a
+navigation entry.
+
+\section{Tags, categories and the listing pages}\label{sec:tags}
+
+Tags and categories are for \textbf{posts only}.
+
+\begin{itemize}
+  \item \Verb|tags: [rings, units, exercises]|: lowercase and hyphenated. \Verb|/tags/| lists posts by
+    tag, and each tag at the end of a post links there.
+  \item \Verb|categories: [algebra]|: listed on \Verb|/categories/|, and part of the post's URL
+    (\cref{sec:qs-post}).
+  \item \Verb|/exercises/| lists the posts tagged \Verb|exercises|, newest first, and \Verb|/blog/|
+    lists every post.
+  \item Posts also get ``You may also enjoy'', the theme's related posts, at the end.
+\end{itemize}
+
+\begin{pitfall}[Tagging a note breaks the proof]
+  The theme shows a note's tags as links to \Verb|/tags/#tag|, but the Tags page only lists posts,
+  so the anchor doesn't exist:
+\begin{errout}
+* At ./_site/algebra/modules/index.html:360:
+
+  internally linking to /tags/#modules; the file exists, but the hash 'modules' does not
+\end{errout}
+  \textbf{Fix:} don't add \Verb|tags| (or \Verb|categories|) to notes.
+\end{pitfall}
+
+\section{Other page features}\label{sec:other}
+
+\subsection{Navigation}
+
+The menu is \Verb|_data/navigation.yml|. Add an entry for each new top-level page:
+
+\begin{yamlcode}
+main:
+  - title: "Exercises"
+    url: /exercises/
+\end{yamlcode}
+
+\subsection{Preview image}
+
+Link previews use \Verb|/assets/images/social-card.png| (\Verb|og_image| in \Verb|_config.yml|). A page
+can use its own image, which was tested to set \Verb|<meta property="og:image">|:
+
+\begin{yamlcode}
+header:
+  og_image: /assets/images/my-card.png
+\end{yamlcode}
+
+\subsection{Search}
+
+The search box in the menu indexes the full text of every page. \Verb|search: false| in a page's front
+matter leaves it out of the index (tested).
+
+\subsection{Dates}
+
+\begin{itemize}
+  \item Dates are written \Verb|YYYY-MM-DD| and shown as ``10 December 2026'' (\Verb|date_format| in
+    \Verb|_config.yml|).
+  \item The theme shows \Verb|last_modified_at| as ``Updated:'' at the end of a note. On a post
+    without \Verb|last_modified_at|, ``Updated:'' shows the post's date.
+  \item \Verb|/blog/| and \Verb|/exercises/| format dates themselves, with a leading zero
+    (``07 December 2026''), unlike the rest of the site.
+\end{itemize}
+
+\subsection{Unfinished sections, drafts and unpublished posts}
+
+\begin{itemize}
+  \item Unfinished sections stay in the file inside \Verb|<!-- ... -->|, as in the example file
+    \Verb|unfinished.md|. Don't delete them.
+\end{itemize}
+\example{html+jinja}{unfinished.md}
+\begin{pitfall}[HTML comments are published]
+  \begin{itemize}
+    \item The comment is copied into the page's HTML: anyone can read it with View Source.
+    \item Liquid inside it still runs. A citation in a comment still adds its source to the page's
+      References section, and an include with a mistake still stops the build.
+    \item To hide something completely, Liquid included, use
+      \Verb|{% comment %} ... {% endcomment %}| instead.
+  \end{itemize}
+\end{pitfall}
+\begin{itemize}
+  \item A post with \Verb|published: false| isn't built (tested).
+  \item Posts in a \Verb|_drafts/| folder aren't built either (tested). Jekyll's
+    \Verb|bundle exec jekyll serve --drafts| previews them; that option wasn't tested here.
+\end{itemize}

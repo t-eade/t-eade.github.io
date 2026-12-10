@@ -1,0 +1,4 @@
+- key: ideal
+  term: ideal
+  short: 'An additive subgroup $I\subseteq R$ with $rI\subseteq I$ and $Ir\subseteq I$ for all $r\in R$; it''s two-sided.'
+  link: /algebra/modules/#def-module

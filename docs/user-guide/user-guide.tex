@@ -1,0 +1,137 @@
+% Mathematical Journey: the author's guide.
+%
+% Build:   bundle exec rake guide      (from the repository root)
+%    or:   latexmk                     (from this folder; settings in latexmkrc)
+% Needs:   TeX Live with LuaLaTeX, latexmk and minted 3 (its latexminted helper and
+%          Python come with TeX Live on Windows; nothing else to install).
+%
+% Every code example shown from examples/ is the exact file that was tested on a
+% copy of the site; screenshots in images/ were taken from that build. Update both
+% whenever a feature changes (see .claude/CLAUDE.md).
+
+\documentclass[11pt,a4paper]{article}
+
+% ---- Page and fonts --------------------------------------------------------
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\directlua{luaotfload.add_fallback("guidefallback", {"DejaVuSans:mode=harf;", "DejaVuSansMono:mode=harf;"})}
+\setmainfont{Libertinus Serif}[RawFeature={fallback=guidefallback}]
+\setsansfont{Libertinus Sans}[RawFeature={fallback=guidefallback}]
+\setmathfont{Libertinus Math}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase, RawFeature={fallback=guidefallback}]
+\usepackage{microtype}
+\frenchspacing
+
+% ---- Layout helpers --------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{4F83FF}
+\definecolor{codebg}{HTML}{F4F5F7}
+\definecolor{errbg}{HTML}{FBEDED}
+\definecolor{noteframe}{HTML}{4F83FF}
+\definecolor{warnframe}{HTML}{D08A00}
+
+% Sections: continuous numbering across parts; each part starts a new page.
+\titleformat{\part}[display]{\sffamily\bfseries\Huge\centering}{\large Part \thepart}{6pt}{}
+\titlespacing*{\part}{0pt}{40pt}{30pt}
+\titleformat{\section}{\sffamily\bfseries\Large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries}{}{0em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\let\origpart\part
+\renewcommand\part{\clearpage\origpart}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\sffamily\FirstMark{2e-left}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\sectionmark[1]{\markboth{\thesection\quad #1}{}}
+
+% ---- Code ------------------------------------------------------------------
+% minted: exact characters (Liquid, LaTeX, YAML, Unicode), highlighting, long lines wrap.
+\usepackage{minted}
+\setminted{breaklines, breakafter={/}, fontsize=\small, bgcolor=codebg, bgcolorpadding=5pt, tabsize=2}
+\setmintedinline{bgcolor={}}
+\fvinlineset{breaklines, breakanywhere}
+% \example{lexer}{file}: a tested example file from examples/
+\newcommand\example[2]{\par\medskip\inputminted{#1}{examples/#2}\medskip}
+% error messages and command output
+\newminted[errout]{text}{bgcolor=errbg, fontsize=\footnotesize}
+\newminted[shell]{text}{fontsize=\small}
+\newminted[liquid]{html+jinja}{}
+\newminted[yamlcode]{yaml}{}
+\newminted[texcode]{latex}{}
+
+% ---- Notes, warnings, screenshots ------------------------------------------
+\newtcolorbox{note}[1][Note]{enhanced, breakable, colback=white, colframe=noteframe,
+  boxrule=0.6pt, leftrule=3pt, arc=1pt, fonttitle=\sffamily\bfseries\small,
+  coltitle=noteframe, colbacktitle=white, title=#1, attach title to upper={\ \ }}
+\newtcolorbox{pitfall}[1][Common mistakes]{enhanced, breakable, colback=white, colframe=warnframe,
+  boxrule=0.6pt, leftrule=3pt, arc=1pt, fonttitle=\sffamily\bfseries\small,
+  coltitle=warnframe, colbacktitle=white, title=#1, attach title to upper={\par}}
+% \shot[width]{image}{caption}{label}
+\newcommand\shot[4][0.82\linewidth]{%
+  \begin{figure}[H]\centering\includegraphics[width=#1]{images/#2}\caption{#3}\label{#4}\end{figure}}
+
+\usepackage[colorlinks, linkcolor=accent!80!black, urlcolor=accent!80!black,
+  citecolor=accent!80!black, bookmarksnumbered, pdftitle={Mathematical Journey: the author's guide},
+  pdfauthor={Thomas Eade}]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\crefname{part}{Part}{Parts}
+
+\newcommand\checkeddate{10 December 2026}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{50mm}
+  {\sffamily\bfseries\Huge Mathematical Journey\par}
+  \vspace{8mm}
+  {\sffamily\LARGE The author's guide\par}
+  \vspace{12mm}
+  {\large Everything you need to write notes and posts for the site,\\
+  from front matter to diagrams, and to build, check and publish them.\par}
+  \vfill
+  {\small Checked against the site's code on \checkeddate.\\
+  Every example in this guide was built on a copy of the site, and every error message was
+  triggered there and copied from the output.\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{parts/introduction}
+\input{parts/quick-start}
+\input{parts/features-pages}
+\input{parts/features-boxes}
+\input{parts/features-maths}
+\input{parts/features-sources}
+\input{parts/features-diagrams}
+\input{parts/features-status}
+\input{parts/building}
+\input{parts/reference-tables}
+\input{parts/troubleshooting}
+\input{parts/cheat-sheet}
+\input{parts/appendix}
+
+\end{document}
