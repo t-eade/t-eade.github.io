@@ -1,0 +1,195 @@
+# Notation and conventions: the single source for the MathJax macros
+# (_includes/head/custom.html) and the /notation/ page (notation.md).
+#
+# Each entry has a `section` (one of the ids below) and either:
+#   - a symbol:  `macro` + `tex` make \macro a MathJax macro (`args: n` if it takes arguments);
+#                `example` is shown rendered and as the TeX you type (defaults to \macro);
+#                a symbol that is not a macro can give `example` alone.
+#   - a convention: `convention` text, no symbol.
+# `meaning` is one line and may use inline $...$ and the macros.
+# `link` is optional: a page permalink plus a box id.
+#
+# Write TeX in single quotes with single backslashes, exactly as in a note
+# ('\operatorname{Hom}', not "\\operatorname{Hom}"). Write '' for an apostrophe.
+
+sections:
+  - {id: categories, title: Categories}
+  - {id: algebra,    title: Algebra}
+  - {id: geometry,   title: Geometry}
+  - {id: general,    title: General}
+
+entries:
+
+  # ---- Categories ------------------------------------------------------------
+
+  - section: categories
+    macro: cat
+    tex: '\mathsf'
+    example: '\cat{C},\ \cat{Set}'
+    meaning: 'Sans-serif letters and names denote categories.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  - section: categories
+    macro: obj
+    tex: '\operatorname{obj}'
+    example: '\obj(\cat C)'
+    meaning: 'The collection of objects of $\cat C$.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  - section: categories
+    macro: Mor
+    tex: '\operatorname{Mor}'
+    example: '\Mor_{\cat C}(X,Y)'
+    meaning: 'The morphisms from $X$ to $Y$ in $\cat C$; the subscript is dropped when the category is clear.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  - section: categories
+    macro: Hom
+    tex: '\operatorname{Hom}'
+    example: '\Hom(G,H)'
+    meaning: 'Morphisms that are structure-preserving maps, such as group homomorphisms.'
+    link: /category-theory/category-theory-basics/#ex-cat-grp
+
+  - section: categories
+    macro: End
+    tex: '\operatorname{End}'
+    example: '\End(X)'
+    meaning: 'The endomorphisms of $X$, that is $\Mor(X,X)$.'
+    link:
+
+  - section: categories
+    macro: Aut
+    tex: '\operatorname{Aut}'
+    example: '\Aut(X)'
+    meaning: 'The automorphisms of $X$: the isomorphisms in $\End(X)$.'
+    link: /category-theory/category-theory-basics/#def-isomorphism
+
+  - section: categories
+    macro: id
+    tex: '\mathbb 1'
+    example: '\id_X'
+    meaning: 'The identity morphism on $X$.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  - section: categories
+    macro: then
+    tex: '\rightarrow'
+    example: 'f:X\then Y'
+    meaning: '$f$ is a morphism (or map) from $X$ to $Y$.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  - section: categories
+    convention: 'Categories are locally small: each $\Mor(X,Y)$ is a set, not a proper class.'
+    link: /category-theory/category-theory-basics/#def-category
+
+  # ---- Algebra ---------------------------------------------------------------
+
+  - section: algebra
+    macro: inv
+    tex: '^{-1}'
+    example: 'g\inv'
+    meaning: 'The inverse of $g$.'
+    link:
+
+  - section: algebra
+    macro: GL
+    tex: '\operatorname{GL}'
+    example: '\GL_n(k)'
+    meaning: 'The general linear group: invertible $n\times n$ matrices over $k$.'
+    link:
+
+  - section: algebra
+    macro: SL
+    tex: '\operatorname{SL}'
+    example: '\SL_n(k)'
+    meaning: 'The special linear group: $n\times n$ matrices over $k$ with determinant $1$.'
+    link:
+
+  - section: algebra
+    macro: Gal
+    tex: '\operatorname{Gal}'
+    example: '\Gal(L/K)'
+    meaning: 'The Galois group of the field extension $L/K$.'
+    link:
+
+  - section: algebra
+    macro: Ext
+    tex: '\operatorname{Ext}'
+    example: '\Ext^n_R(M,N)'
+    meaning: 'The Ext functors, the right derived functors of $\Hom_R(M,-)$.'
+    link:
+
+  - section: algebra
+    macro: Tor
+    tex: '\operatorname{Tor}'
+    example: '\Tor_n^R(M,N)'
+    meaning: 'The Tor functors, the left derived functors of $M\otimes_R-$.'
+    link:
+
+  - section: algebra
+    macro: Sym
+    tex: '\operatorname{Sym}'
+    example: '\Sym(X),\ \Sym^n V'
+    meaning: 'The symmetric group of permutations of a set $X$; or the symmetric algebra $\Sym V$ of a module $V$, with $n$th symmetric power $\Sym^n V$.'
+    link:
+
+  - section: algebra
+    convention: 'Rings are unital, and ring homomorphisms send $1$ to $1$.'
+    link:
+
+  # ---- Geometry --------------------------------------------------------------
+
+  - section: geometry
+    macro: Spec
+    tex: '\operatorname{Spec}'
+    example: '\Spec A'
+    meaning: 'The prime spectrum of a ring $A$.'
+    link:
+
+  - section: geometry
+    macro: Proj
+    tex: '\operatorname{Proj}'
+    example: '\Proj S'
+    meaning: 'Proj of a graded ring $S$.'
+    link:
+
+  - section: geometry
+    macro: Pic
+    tex: '\operatorname{Pic}'
+    example: '\Pic X'
+    meaning: 'The Picard group of $X$: isomorphism classes of line bundles under tensor product.'
+    link:
+
+  - section: geometry
+    macro: Div
+    tex: '\operatorname{Div}'
+    example: '\Div X'
+    meaning: 'The group of Weil divisors of $X$ (formal sums of prime divisors); or, depending on context, the group of Cartier divisors.'
+    link:
+
+  - section: geometry
+    macro: Gr
+    tex: '\operatorname{Gr}'
+    example: '\Gr(k,n)'
+    meaning: 'The Grassmannian of $k$-dimensional subspaces of an $n$-dimensional vector space.'
+    link:
+
+  # ---- General ---------------------------------------------------------------
+
+  - section: general
+    macro: Z
+    tex: '\mathbb{Z}'
+    meaning: 'The integers.'
+    link:
+
+  - section: general
+    macro: R
+    tex: '\mathbb{R}'
+    meaning: 'The real numbers.'
+    link:
+
+  - section: general
+    macro: C
+    tex: '\mathbb{C}'
+    meaning: 'The complex numbers.'
+    link:

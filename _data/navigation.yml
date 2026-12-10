@@ -20,5 +20,8 @@ main:
   - title: "Glossary"
     url: /glossary/
 
+  - title: "Notation"
+    url: /notation/
+
   - title: "Tags"
     url: /tags/

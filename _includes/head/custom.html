@@ -4,30 +4,13 @@
         tex: {
             inlineMath: [['$', '$'], ['\\(', '\\)']],
             displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            // Generated from _data/notation.yml: add or change macros there.
+            // jsonify escapes quotes and backslashes; replacing "</" stops a value closing this script.
             macros: {
-                GL: "\\operatorname{GL}",
-                SL: "\\operatorname{SL}",
-                Hom: "\\operatorname{Hom}",
-                End: "\\operatorname{End}",
-                Ext: "\\operatorname{Ext}",
-                Tor: "\\operatorname{Tor}",
-                Gal: "\\operatorname{Gal}",
-                Aut: "\\operatorname{Aut}",
-                Spec: "\\operatorname{Spec}",
-                Proj: "\\operatorname{Proj}",
-                Pic: "\\operatorname{Pic}",
-                Div: "\\operatorname{Div}",
-                Sym: "\\operatorname{Sym}",
-                Gr: "\\operatorname{Gr}",
-                obj: "\\operatorname{obj}",
-                Mor: "\\operatorname{Mor}",
-                id: "\\mathbb 1",
-                cat: "\\mathsf",
-                then: "\\rightarrow",
-                inv: "\^{-1}",
-                Z: "\\mathbb{Z}",
-                R: "\\mathbb{R}",
-                C: "\\mathbb{C}",
+                {%- assign notation_macros = site.data.notation.entries | where_exp: "e", "e.macro" %}
+                {%- for m in notation_macros %}
+                {{ m.macro | jsonify }}: {% if m.args %}[{{ m.tex | jsonify | replace: "</", "<\/" }}, {{ m.args }}]{% else %}{{ m.tex | jsonify | replace: "</", "<\/" }}{% endif %}{% unless forloop.last %},{% endunless %}
+                {%- endfor %}
             },
             processEscapes: true,
             tags: 'ams'

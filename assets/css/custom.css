@@ -459,3 +459,40 @@
         margin-left: 0;
     }
 }
+
+/* ------------------------------------ */
+/* Notation page (/notation/) */
+/* ------------------------------------ */
+
+.notation-list {
+    margin: 0 0 1.5rem;
+}
+
+/* wide screens: symbol | TeX | meaning */
+.notation-entry {
+    display: grid;
+    grid-template-columns: 9rem 13rem minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #51555d;
+}
+
+.notation-tex {
+    overflow-wrap: anywhere;
+}
+
+.notation-conventions li {
+    margin-bottom: 0.5rem;
+}
+
+/* phones: symbol and TeX on one line, meaning underneath */
+@media (max-width: 600px) {
+    .notation-entry {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .notation-meaning {
+        grid-column: 1 / -1;
+    }
+}
