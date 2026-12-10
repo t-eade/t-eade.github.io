@@ -15,3 +15,76 @@
     });
   })();
 </script>
+
+<script>
+  // Glossary tooltips (_includes/term.html). CSS shows them on hover and focus;
+  // this adds tapping on touch screens, Escape to dismiss, and keeping each
+  // tooltip inside the screen edges.
+  (function () {
+    var EDGE = 16; // px to keep between a tooltip and the screen edge
+    var glosses = document.querySelectorAll(".gloss");
+    if (!glosses.length) return;
+
+    function place(gloss) {
+      var tip = gloss.querySelector(".gloss-tip");
+      if (!tip) return;
+      gloss.classList.remove("is-above");
+      tip.style.setProperty("--gloss-shift", "0px");
+      var rect = tip.getBoundingClientRect();
+      var width = document.documentElement.clientWidth;
+      var shift = 0;
+      if (rect.right > width - EDGE) shift = width - EDGE - rect.right;
+      if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+      tip.style.setProperty("--gloss-shift", shift + "px");
+      // flip above the term if it would run off the bottom and there is room above
+      if (rect.bottom > window.innerHeight - EDGE &&
+          gloss.getBoundingClientRect().top > rect.height + 2 * EDGE) {
+        gloss.classList.add("is-above");
+      }
+    }
+
+    function closeAll(except) {
+      document.querySelectorAll(".gloss.is-open").forEach(function (gloss) {
+        if (gloss !== except) gloss.classList.remove("is-open");
+      });
+    }
+
+    glosses.forEach(function (gloss) {
+      var term = gloss.querySelector(".gloss-term");
+      gloss.addEventListener("mouseenter", function () { place(gloss); });
+      gloss.addEventListener("focusin", function () { place(gloss); });
+      gloss.addEventListener("mouseleave", function () {
+        gloss.classList.remove("is-dismissed");
+      });
+      gloss.addEventListener("focusout", function (event) {
+        if (!gloss.contains(event.relatedTarget)) {
+          gloss.classList.remove("is-dismissed", "is-open");
+        }
+      });
+      term.addEventListener("click", function () {
+        var open = !gloss.classList.contains("is-open");
+        closeAll(gloss);
+        gloss.classList.remove("is-dismissed");
+        gloss.classList.toggle("is-open", open);
+        if (open) place(gloss);
+        else term.blur(); // otherwise focus would keep it showing
+      });
+    });
+
+    // tapping or clicking anywhere else closes open tooltips
+    document.addEventListener("click", function (event) {
+      if (!(event.target.closest && event.target.closest(".gloss"))) closeAll();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      glosses.forEach(function (gloss) {
+        if (gloss.classList.contains("is-open") || gloss.matches(":hover") ||
+            gloss.matches(":focus-within")) {
+          gloss.classList.remove("is-open");
+          gloss.classList.add("is-dismissed");
+        }
+      });
+    });
+  })();
+</script>

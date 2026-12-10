@@ -1,0 +1,15 @@
+{%- comment -%}
+  Glossary term with a hover/focus/tap tooltip.
+  Usage: include term.html with key="isomorphism", and optionally text="isomorphisms" to change the displayed word.
+  Entries live in _data/glossary.yml. Output stays on one line so kramdown keeps the paragraph intact.
+  markdown="0" stops kramdown touching the definition text, so MathJax sees it exactly as written.
+{%- endcomment -%}
+{%- assign gloss_entry = site.data.glossary | where: "key", include.key | first -%}
+{%- if gloss_entry -%}
+{%- assign gloss_text = include.text | default: gloss_entry.term -%}
+{%- capture gloss_n %}{% increment gloss_counter %}{% endcapture -%}
+{%- assign gloss_id = "gloss-" | append: gloss_entry.key | append: "-" | append: gloss_n -%}
+<span class="gloss"><button type="button" class="gloss-term" aria-describedby="{{ gloss_id }}">{{ gloss_text }}</button><span class="gloss-tip"><span class="gloss-def" id="{{ gloss_id }}" markdown="0">{{ gloss_entry.short | escape }}</span>{% if gloss_entry.link and gloss_entry.link != "" %}<a class="gloss-link" href="{{ gloss_entry.link | relative_url }}">Full definition →</a>{% endif %}</span></span>
+{%- else -%}
+<!-- glossary: missing key "{{ include.key }}" -->{{ include.text | default: include.key }}
+{%- endif -%}

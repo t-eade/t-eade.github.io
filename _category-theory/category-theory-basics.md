@@ -161,7 +161,7 @@ $$
 
 </div>
 
-This is a nice, easy example to wrap your head around. In this category, the isomorphisms are precisely the bijections 
+This is a nice, easy example to wrap your head around. In this category, the {% include term.html key="isomorphism" text="isomorphisms" %} are precisely the bijections 
 between sets and the structure being preserved by these isomorphisms is the cardinality.
 
 <div class="example" id="ex-cat-grp" markdown="1">
@@ -230,7 +230,7 @@ We will give a few more important examples before moving on to exercises.
 
 **Some more examples**
 
- - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a [full subcategory](#def-subcategory) of $\cat{Grp}$.
+ - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a {% include term.html key="full-subcategory" %} of $\cat{Grp}$.
  - $\cat{Ring}$: Rings with ring homomorphisms. Also important is the category $\cat{CRing}$ of commutative rings, a full subcategory of $\cat{Ring}$.
  - $\cat{Vect}_k$: Vector spaces over a field $k$, where the morphisms between spaces are linear maps. The isomorphisms are the invertible linear maps.
  - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).

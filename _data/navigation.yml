@@ -17,5 +17,8 @@ main:
   - title: "Exercises"
     url: /exercises/
 
+  - title: "Glossary"
+    url: /glossary/
+
   - title: "Tags"
     url: /tags/

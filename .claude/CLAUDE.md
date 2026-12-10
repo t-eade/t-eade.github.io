@@ -78,6 +78,27 @@ Content, with blank lines after the opening tag and before the closing tag.
 - Solutions go inside the exercise as `<details class="solution" id="sol-..." markdown="1">` with a
   `<summary>Solution</summary>`.
 
+## Glossary
+
+- Entries live in `_data/glossary.yml` and are listed alphabetically on `/glossary/` (`glossary.md`).
+  Each entry has:
+  - `key`: lowercase and hyphenated, e.g. `full-subcategory`
+  - `term`: the display name, in lowercase
+  - `short`: one sentence, may use inline `$...$` and the MathJax macros
+  - `link`: a permalink plus a box id
+- Always put `short` in single quotes so backslashes stay literal (write `''` for an apostrophe).
+  Write maths exactly as MathJax should see it: kramdown doesn't process this text, so `\{` stays `\{`.
+- Base `short` on the page's own definition. Link to the box's id
+  (`/category-theory/category-theory-basics/#def-category`), or to a `<span id>` anchor for a
+  definition in running text. Leave `link` empty if there is nothing to link to.
+- Mark a term in any note or post with
+  `{% include term.html key="isomorphism" %}`, adding `text="isomorphisms"` to change the displayed word.
+  Keep it inline, inside the sentence.
+- A missing key doesn't break the build: the word shows unstyled with a
+  `<!-- glossary: missing key "..." -->` comment, so grep `_site` for that after adding terms.
+- The tooltip CSS (`.gloss*`) is at the end of `assets/css/custom.css`. Its script is the second
+  `<script>` in `_includes/footer/custom.html`.
+
 ## Diagrams
 
 - TikZ sources go in `assets/diagrams/source/<section>/name.tex` (`standalone` class, `eulervm`, white

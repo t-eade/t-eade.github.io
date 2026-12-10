@@ -245,3 +245,116 @@
     from { box-shadow: 0 0 0 3px #f2c46f; }
     to   { box-shadow: 0 0 0 3px transparent; }
 }
+
+/* ------------------------------------ */
+/* Glossary tooltips */
+/* ------------------------------------ */
+
+.gloss {
+    position: relative;
+}
+
+/* the term: a button styled as running text */
+.gloss-term {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: help;
+    text-decoration: underline dotted #b784ff;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.gloss-term:focus-visible {
+    outline: 2px solid #b784ff;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Hidden with visibility and scale(0), not display: none, so MathJax can
+   typeset it on load and a hidden tooltip never widens the page on phones. */
+.gloss-tip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    display: block;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.85rem;
+    background: #241f33;
+    border-left: 4px solid #b784ff;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    font-size: 0.85em;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: top left;
+}
+
+/* invisible bridge over the gap, so the mouse can reach the link */
+.gloss-tip::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.4rem;
+    height: 0.4rem;
+}
+
+.gloss.is-above .gloss-tip {
+    top: auto;
+    bottom: 100%;
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+}
+
+.gloss.is-above .gloss-tip::before {
+    top: auto;
+    bottom: -0.4rem;
+}
+
+.gloss-link {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.9em;
+}
+
+.gloss:focus-within .gloss-tip,
+.gloss.is-open .gloss-tip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(var(--gloss-shift, 0px));
+    transition: opacity 0.12s ease-out;
+}
+
+@media (hover: hover) {
+    .gloss:hover .gloss-tip {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(var(--gloss-shift, 0px));
+        transition: opacity 0.12s ease-out;
+    }
+}
+
+/* Escape hides the tooltip until the pointer or focus leaves */
+.gloss.is-dismissed .gloss-tip {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* the /glossary/ page */
+.glossary dd {
+    margin: 0 0 1rem 0;
+}

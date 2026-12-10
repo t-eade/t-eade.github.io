@@ -1,0 +1,43 @@
+# Glossary entries for {% include term.html key="..." %} and the /glossary/ page.
+# Keep `short` in single quotes so MathJax backslashes stay literal (write '' for an apostrophe).
+# `link` is a permalink plus a box id; leave it empty if there is no box to link to.
+
+- key: category
+  term: category
+  short: 'A collection of objects with, for each pair of objects $X,Y$, a set $\Mor(X,Y)$ of morphisms, an associative composition and an identity morphism on each object.'
+  link: /category-theory/category-theory-basics/#def-category
+
+- key: subcategory
+  term: subcategory
+  short: 'A category $\cat A$ whose objects are among those of $\cat B$, with $\Mor_{\cat A}(X,Y)\subseteq\Mor_{\cat B}(X,Y)$ and composition and identities inherited from $\cat B$.'
+  link: /category-theory/category-theory-basics/#def-subcategory
+
+- key: full-subcategory
+  term: full subcategory
+  short: 'A subcategory $\cat A$ of $\cat B$ with $\Mor_{\cat A}(X,Y)=\Mor_{\cat B}(X,Y)$ for all $X,Y\in\cat A$.'
+  link: /category-theory/category-theory-basics/#def-subcategory
+
+- key: isomorphism
+  term: isomorphism
+  short: 'A morphism $f:X\then Y$ for which some $g:Y\then X$ has $g\circ f=\id_X$ and $f\circ g=\id_Y$.'
+  link: /category-theory/category-theory-basics/#def-isomorphism
+
+- key: endomorphism
+  term: endomorphism
+  short: 'A morphism from an object to itself; these form $\End(X)=\Mor(X,X)$.'
+  link:
+
+- key: automorphism
+  term: automorphism
+  short: 'An isomorphism from an object to itself; these form $\Aut(X)\subseteq\End(X)$.'
+  link:
+
+- key: poset
+  term: poset
+  short: 'A set with a reflexive, transitive and antisymmetric relation $\leq$, which is a category with one morphism $a\then b$ exactly when $a\leq b$.'
+  link: /category-theory/category-theory-basics/#ex-cat-poset
+
+- key: preorder
+  term: preorder
+  short: 'A reflexive, transitive relation on a set: a poset without antisymmetry.'
+  link: /category-theory/category-theory-basics/#ex-cat-poset
