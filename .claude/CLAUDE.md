@@ -183,6 +183,8 @@ copies of theme layouts and includes to a minimum. The one override is:
 
 ## Git
 
+- After content changes, run `bundle exec rake proof` before pushing. It builds the site and checks every internal
+  link, `#anchor` and image, and CI runs the same check, so a failure there stops the deploy.
 - Commit messages: one plain sentence in the past tense, sentence case, no prefix or full stop
   (for example, "Added posets as a categorical example").
 - Don't commit `../_site`, `.jekyll-cache/` or LaTeX build output (`*.aux`, `*.dvi`, `*.log`).

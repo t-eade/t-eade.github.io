@@ -1,0 +1,37 @@
+name: Check external links
+
+# Weekly check of links to other sites (books, Wikipedia, CDNs). It is separate
+# from deployment, so a site that is down or rate-limits us can never block a
+# deploy: a failure only marks this run red and GitHub emails you.
+# GitHub pauses scheduled workflows after 60 days without commits; re-enable
+# it from the Actions tab if that happens.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check internal and external links
+        run: bundle exec rake proof:external

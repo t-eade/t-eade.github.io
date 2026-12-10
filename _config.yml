@@ -48,7 +48,7 @@ kramdown:
   input: GFM
   math_engine: mathjax
 
-exclude: [assets/diagrams/source, assets/images/source]
+exclude: [assets/diagrams/source, assets/images/source, Rakefile]
 
 collections:
   algebra:

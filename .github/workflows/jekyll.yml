@@ -33,6 +33,10 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      # A broken internal link, #anchor or image fails the build, so nothing is deployed.
+      - name: Check internal links and images
+        run: bundle exec rake proof:internal
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
