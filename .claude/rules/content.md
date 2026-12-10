@@ -89,6 +89,8 @@ Content, with blank lines after the opening tag and before the closing tag.
 
 - `$...$` inline; `$$...$$` on lines of their own with a blank line before and after; multi-line
   displays use `\begin{split} ... \end{split}` inside `$$`.
+- Don't use `\(...\)` or `\[...\]`: the MathJax config lists them, but kramdown removes the
+  backslashes, so they reach the page as plain text in brackets.
 - Kramdown and Liquid process inline maths first. In `$...$` write `\\{ \\}` for braces (or use inline
   `$$\{…\}$$`), `\ast` not `*`, `\lvert x\rvert` / `\lVert v\rVert` not `|`, `{ {k} }` not `{{k}}`.
   Write a literal dollar as `\\$`. Display `$$` blocks are safe.
