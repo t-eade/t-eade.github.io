@@ -44,6 +44,12 @@ order: 2
 - Tags are lowercase and hyphenated (`ring-isomorphisms`, `category-theory`).
 - Tag a post `exercises` if it works through a textbook exercise: `../exercises.md` lists posts by that tag.
 - Unfinished sections stay in the file inside `<!-- ... -->` comments. Don't delete them.
+- Every page and post needs a one-sentence summary in its front matter, for search results and link
+  previews:
+  - **Pages and posts:** a `description:` line under the title.
+  - **Collection notes:** an `excerpt:`, which also appears in the collection listings.
+  - **Writing it:** use plain text, with no `$...$` maths, and base it on what the page actually
+    says. Without one, the page falls back to the site-wide description.
 
 ## Maths
 
@@ -142,6 +148,24 @@ class="diagram-medium">
 
 - Size classes: `diagram-small`, `diagram-medium`, `diagram-large`, `diagram-full`. Always write `alt` text.
 - Use `relative_url` for every internal asset link.
+
+## Site metadata
+
+- **Author, footer and dates:** set in `../_config.yml`.
+  - `author` (name, bio, links) is metadata only, because `author_profile: false` hides the sidebar.
+  - `footer.links` gives the footer's GitHub link; the Feed link is added by the theme.
+  - `copyright` is the footer name.
+  - `date_format: "%-d %B %Y"` gives British dates.
+- **Licence:** my notes are CC BY 4.0, and book material belongs to its authors. That line is the
+  `<p>` at the top of `../_includes/footer/custom.html`, above the scripts.
+- **The repository is public:** never add an email address or other private details.
+- **Images:** the favicon (Euler ∂) and the default preview card (`og_image`, 1200×630) live in
+  `../assets/images/`.
+  - They're drawn in LaTeX: the sources are in `../assets/images/source/`, with rebuild commands
+    (pdflatex, then Inkscape) in each file's header comment.
+  - Commit the `.tex` sources and the exported SVG/PNG files, not the PDFs.
+  - A page can use its own preview image with `header.og_image`.
+- **Favicon links:** they're at the end of `../_includes/head/custom.html`, outside the MathJax block.
 
 ## Theme overrides
 
