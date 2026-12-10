@@ -51,7 +51,7 @@ section~1 after a definition and a theorem.}{fig:other-boxes}
 
 \begin{itemize}
   \item The number is \emph{section.number}, where \emph{section} counts the page's \Verb|##| headings
-    (2 for the second \Verb|##|) and \emph{number} counts boxes.
+    (2 for the second \Verb|##|) and \emph{number} counts boxes, restarting at each \Verb|##|.
   \item Theorems, propositions, lemmas, corollaries, definitions and examples share one counter, so
     a definition then a theorem are 1.1 and 1.2.
   \item Exercises have their own counter: the first exercise in section~1 is Exercise 1.1 whatever
@@ -62,18 +62,6 @@ section~1 after a definition and a theorem.}{fig:other-boxes}
   \item The numbers are drawn by CSS, so they aren't in the HTML, and you can't link to ``Theorem 1.2''
     by number. Link to the box's id instead.
 \end{itemize}
-
-\begin{note}[Known issue: numbers don't restart at each section]
-In current Edge (version 158), the box counter does \emph{not} restart at a new \Verb|##|. In the test
-page, the first box in section~2 was numbered \textbf{Proposition 2.6}, following five boxes in
-section~1, when it should be 2.1. The section part is right; only the box counter carries on. The
-existing notes don't show it, because all of Category Theory Basics' boxes are in one section.
-
-The cause is \Verb|counter-reset: env exercise| on \Verb|.page__content h2| in \Verb|custom.css|
-(``Automatic numbering''). Replacing it with \Verb|counter-set: env 0 exercise 0| gave the right
-number, Proposition 2.1, in the same test. This guide describes the intended numbering; until the CSS
-is fixed, expect the box counter to carry on through a page.
-\end{note}
 
 \subsection{Linking to a box}\label{sec:box-links}
 

@@ -218,7 +218,9 @@
 
 .page__content h2 {
     counter-increment: section;
-    counter-reset: env exercise;
+    /* counter-set, not counter-reset: a reset here would start new counters scoped to the h2,
+       so the boxes after it (its siblings) kept counting on from the previous section */
+    counter-set: env 0 exercise 0;
 }
 
 .theorem     { --env: "Theorem"; }

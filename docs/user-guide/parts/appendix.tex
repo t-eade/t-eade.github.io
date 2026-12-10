@@ -15,9 +15,6 @@ This guide follows the code. These are the differences found while testing, as o
   \item \textbf{Missing summaries.} CLAUDE.md says a page without \Verb|description| or \Verb|excerpt|
     ``falls back to the site-wide description''. That's true for pages only: notes and posts use their
     first paragraph.
-  \item \textbf{Box numbering.} CLAUDE.md says boxes are numbered section.number, which implies a
-    restart at each \Verb|##|. In Edge 158 the box counter carries on through the page
-    (\cref{sec:boxes}).
 \end{enumerate}
 
 \subsection{True in CLAUDE.md, but incomplete}
@@ -38,8 +35,6 @@ This guide follows the code. These are the differences found while testing, as o
 \subsection{Problems in the code found while testing}
 
 \begin{enumerate}
-  \item \textbf{Box counter doesn't restart} at each \Verb|##| (CSS \Verb|counter-reset| on
-    \Verb|.page__content h2|); \Verb|counter-set: env 0 exercise 0| fixed it in a test.
   \item \textbf{Figure captions} appear beside the diagram, not below, because the theme lays figures
     out as a row.
   \item \textbf{Date formats}: \Verb|/blog/| and \Verb|/exercises/| use \Verb|"%d %B %Y"| (``07 December
