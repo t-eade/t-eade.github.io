@@ -11,6 +11,9 @@ paths:
 
 # Writing notes, posts and pages
 
+To start a note or post, run `ruby _scripts/new.rb` (see `--help`) instead of writing front matter by
+hand; then replace every `PLACEHOLDER:`, which production builds reject.
+
 The user guide (`docs/user-guide/user-guide.pdf`) has every feature with tested examples and the real
 error messages. This file is what's needed to write correctly.
 

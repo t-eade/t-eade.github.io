@@ -5,6 +5,13 @@
 \begingroup\small
 \begin{multicols}{2}
 
+\subsubsection*{New note or post}
+\begin{shell}
+ruby _scripts/new.rb note algebra "Rings and Ideals"
+ruby _scripts/new.rb post "Title" --tag rings
+\end{shell}
+Then replace every \Verb|PLACEHOLDER:|; the proof fails until you do.
+
 \subsubsection*{Note front matter}
 \begin{yamlcode}
 title: Modules
@@ -157,9 +164,10 @@ outside it.
 
 \subsubsection*{Commands}
 \begin{shell}
-bundle exec jekyll serve   # preview
-bundle exec rake proof     # before pushing
-bundle exec rake guide     # this PDF
+ruby _scripts/new.rb --help # new page
+bundle exec jekyll serve    # preview
+bundle exec rake proof      # before pushing
+bundle exec rake guide      # this PDF
 \end{shell}
 
 \end{multicols}

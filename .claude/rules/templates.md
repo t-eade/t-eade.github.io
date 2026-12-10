@@ -25,7 +25,8 @@ copies of theme files to these two, both written against 4.28.1:
   status badge. On upgrading, copy the gem's new file and add that line again.
 
 `_layouts/content.html` isn't an override: it's the one layout for notes and posts, a thin wrapper
-around the theme's `single` that adds References and Recent changes. Don't add `note` or `post` layouts
+around the theme's `single` that adds References and Recent changes, and stops production builds
+on `PLACEHOLDER:` text from `_scripts/new.rb`. Don't add `note` or `post` layouts
 back. Jekyll's `page.previous`/`page.next` for collection documents follow `sort_by: order`.
 
 ## MathJax: retest on every version change

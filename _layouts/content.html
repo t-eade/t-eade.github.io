@@ -6,7 +6,16 @@ layout: single
   collection): the theme's single layout, plus a References section listing the
   sources the page cites (_includes/references-section.html) and Recent changes
   (_includes/recent-changes.html). The status badge comes from the page__meta.html override.
+
+  Production builds (bundle exec rake proof, the deploy workflow) stop while a page still has
+  "PLACEHOLDER:" text from _scripts/new.rb; jekyll serve (development) shows the page as it is.
 {%- endcomment -%}
+{%- if jekyll.environment == "production" -%}
+  {%- assign placeholder_check = page.title | append: " " | append: page.excerpt | append: " " | append: page.description | append: " " | append: content -%}
+  {%- if placeholder_check contains "PLACEHOLDER:" -%}
+    {{- "Placeholder text left in " | append: page.path | append: ': fill in or delete every "PLACEHOLDER:"' | build_error -}}
+  {%- endif -%}
+{%- endif -%}
 {{ content }}
 {% include references-section.html html=content %}
 {% include recent-changes.html changes=page.changes last_modified_at=page.last_modified_at date=page.date path=page.path %}

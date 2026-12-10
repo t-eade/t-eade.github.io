@@ -1,0 +1,6 @@
+Created _algebra/rings-and-ideals.md (order 3, live at /algebra/rings-and-ideals/ once published).
+
+Next:
+  1. Replace every "PLACEHOLDER:": the excerpt, the introduction and the two sections.
+  2. Write the note, and preview it with: bundle exec jekyll serve
+  3. Run: bundle exec rake proof

@@ -2,49 +2,50 @@
 
 \section{Write a new note}\label{sec:qs-note}
 
-A note is a page in one of the three collections. This walks through adding \emph{Modules} to the
-algebra notes, from an empty file to the live page.
+A note is a page in one of the three collections. This walks through adding \emph{Rings and Ideals}
+to the algebra notes, from nothing to the live page. Don't write front matter by hand: the
+\Verb|new.rb| command writes it (\cref{sec:new-command}).
 
 \begin{enumerate}[1.]
-  \item \textbf{Choose the collection.} \Verb|_algebra/| (listed on \Verb|/algebra/|),
-    \Verb|_geometry/| (\Verb|/geometry/|) or \Verb|_category-theory/| (\Verb|/category-theory/|).
-    Each collection's index page lists its notes in \Verb|order|.
-  \item \textbf{Create the file.} Use a short, lowercase, hyphenated name: \Verb|_algebra/modules.md|.
-  \item \textbf{Write the front matter.} Copy the example below and change it. In full:
-    \begin{itemize}
-      \item \Verb|title| and \Verb|permalink| (the URL, with a trailing slash);
-      \item \Verb|excerpt|, a one-sentence summary in plain text, with no \Verb|$...$|;
-      \item \Verb|status|, usually \Verb|stub| to begin with (\cref{sec:status});
-      \item \Verb|last_modified_at|, today's date;
-      \item \Verb|order|, one more than the highest \Verb|order| already in the collection. Check the
-        others: two notes with the same \Verb|order| put the pager in an unpredictable order, with no
-        warning (\cref{sec:collections}).
-    \end{itemize}
-  \item \textbf{Write the content} in sections that start with \Verb|##|. Box numbers and equation
-    numbers follow these sections (\cref{sec:boxes,sec:equations}).
-  \item \textbf{Add a table of contents} once there's at least one \Verb|##| heading: add
-    \Verb|toc: true| and \Verb|toc_sticky: true| to the front matter (\cref{sec:front-matter}).
+  \item \textbf{Choose the collection}: \Verb|algebra|, \Verb|geometry| or \Verb|category-theory|.
+    Each collection's index page (\Verb|/algebra/| and so on) lists its notes in \Verb|order|.
+  \item \textbf{Create the note} from the repository root, in PowerShell or Git Bash:
+\begin{shell}
+ruby _scripts/new.rb note algebra "Rings and Ideals"
+\end{shell}
+    It creates \Verb|_algebra/rings-and-ideals.md| with the permalink \Verb|/algebra/rings-and-ideals/|,
+    the next free \Verb|order|, \Verb|status: stub|, today's \Verb|last_modified_at|, a table of
+    contents, and a skeleton with two \Verb|##| sections. It prints:
+    \example{text}{new-note-output.txt}
+  \item \textbf{Replace every \Verb|PLACEHOLDER:|}: the \Verb|excerpt| (one plain-text sentence, no
+    \Verb|$...$|), the introduction and the sections. Rename or add sections as you need: box and
+    equation numbers follow them (\cref{sec:boxes,sec:equations}).
   \item \textbf{New terms, symbols or sources?} Add them to the data files: glossary
     (\cref{sec:glossary}), notation (\cref{sec:notation}) or references (\cref{sec:citations}).
   \item \textbf{Preview it} with \Verb|bundle exec jekyll serve| and open
-    \Verb|http://localhost:4000/algebra/modules/| (\cref{sec:building}).
-  \item \textbf{Run the proof:} \Verb|bundle exec rake proof|. It must end with
-    \Verb|HTML-Proofer finished successfully.|
+    \Verb|http://localhost:4000/algebra/rings-and-ideals/| (\cref{sec:building}). The preview shows
+    the page even while placeholders are left.
+  \item \textbf{Run the proof:} \Verb|bundle exec rake proof|. It stops while any
+    \Verb|PLACEHOLDER:| is left, and otherwise must end with \Verb|HTML-Proofer finished successfully.|
   \item \textbf{Check in the browser} what the proof can't: the maths renders, no \Verb|\eqref|
     shows (???), tooltips open.
   \item \textbf{Commit and push.} The commit message is one plain sentence in the past tense, such as
-    ``Added the first notes on modules''. Pushing to \Verb|main| deploys: watch the run in the
-    repository's Actions tab, and when it's green the note is live at
-    \Verb|https://t-eade.github.io/algebra/modules/|.
+    ``Added the first notes on rings and ideals''. Pushing to \Verb|main| deploys: watch the run in
+    the repository's Actions tab, and when it's green the note is live at
+    \Verb|https://t-eade.github.io/algebra/rings-and-ideals/|.
 \end{enumerate}
 
-The example file \Verb|note-new.md| is a complete new note:
+The generated file, as the command writes it:
+
+\example{html+jinja}{new-note-generated.md}
+
+The example file \Verb|note-new.md| shows a note once it has content:
 
 \example{html+jinja}{note-new.md}
 
 \begin{note}[What the defaults add]
 You don't need \Verb|layout: content|: the \Verb|_config.yml| defaults set it for every collection.
-The existing notes write it anyway, and that's harmless. The layout adds the References section and
+The existing notes and the \Verb|new.rb| command write it anyway, and that's harmless. The layout adds the References section and
 Recent changes at the end of the page (\cref{sec:citations,sec:changes}).
 \end{note}
 
@@ -55,15 +56,21 @@ Recent changes at the end of the page (\cref{sec:citations,sec:changes}).
 A post is a dated blog entry. This walks through a post that solves an exercise.
 
 \begin{enumerate}[1.]
-  \item \textbf{Create the file} as \Verb|_posts/YYYY-MM-DD-slug.md|, for example
-    \Verb|_posts/2026-12-10-units-in-a-product-of-rings.md|. The date in the name is the post's
-    date.
+  \item \textbf{Create the post}, giving any categories and tags with \Verb|--category| and
+    \Verb|--tag|, once per name:
+\begin{shell}
+ruby _scripts/new.rb post "Units in a Product of Rings" --category algebra --tag rings --tag exercises
+\end{shell}
+    It creates \Verb|_posts/2026-12-10-units-in-a-product-of-rings.md|, dated today (the date in the
+    file name is the post's date), and lists the tags and categories already in use, so you reuse
+    them rather than inventing near-duplicates:
+    \example{text}{new-post-output.txt}
     \begin{pitfall}[Future dates]
       A post dated after today is not built at all, and nothing in the build output says so. It
-      appears on the day of its date, at the next build.
+      appears on the day of its date, at the next build. The command always uses today's date.
     \end{pitfall}
-  \item \textbf{Write the front matter:} \Verb|title|, a plain-text \Verb|description|, and
-    optionally \Verb|categories| and \Verb|tags|.
+  \item \textbf{Replace every \Verb|PLACEHOLDER:|}: the plain-text \Verb|description|, the first
+    paragraph and the heading. To change categories or tags later, edit the front matter.
     \begin{itemize}
       \item \textbf{Categories} become part of the URL: with \Verb|categories: [algebra]| the post is
         at \Verb|/algebra/2026/12/10/units-in-a-product-of-rings.html|, and without them at
@@ -74,10 +81,14 @@ A post is a dated blog entry. This walks through a post that solves an exercise.
   \item \textbf{Write the first paragraph carefully.} It becomes the summary in every list of posts
     (Tags, Categories, ``You may also enjoy''). Don't put a footnote in it: the footnote's text is
     pulled into those summaries (\cref{sec:footnotes}).
-  \item \textbf{Preview, run the proof, commit and push,} as for a note (steps 7--10 above).
+  \item \textbf{Preview, run the proof, commit and push,} as for a note (steps 5--8 above).
 \end{enumerate}
 
-The example file \Verb|post-new.md| is a complete post with an exercise and solution:
+The generated file:
+
+\example{html+jinja}{new-post-generated.md}
+
+The example file \Verb|post-new.md| is a finished post with an exercise and solution:
 
 \example{html+jinja}{post-new.md}
 

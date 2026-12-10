@@ -1,0 +1,8 @@
+Created _posts/2026-12-10-units-in-a-product-of-rings.md.
+Existing categories: algebra
+Existing tags: boolean-rings, category-theory, examples, exercises, power-sets, ring-isomorphisms, rings
+
+Next:
+  1. Replace every "PLACEHOLDER:": the description, the first paragraph and the heading.
+  2. Write the post, and preview it with: bundle exec jekyll serve
+  3. Run: bundle exec rake proof

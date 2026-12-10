@@ -3,6 +3,92 @@
 Each section covers what a feature is for, its syntax and options, a tested example, what it looks
 like, common mistakes, and the message each mistake produces.
 
+\section{Creating a note or post}\label{sec:new-command}
+
+\Verb|_scripts/new.rb| creates a new note or post with the right front matter and a skeleton, so you
+never write front matter by hand. It's plain Ruby: run it from the repository root, in PowerShell or
+Git Bash.
+
+\begin{shell}
+ruby _scripts/new.rb note <collection> "<title>" [--order N]
+ruby _scripts/new.rb post "<title>" [--category NAME]... [--tag NAME]...
+ruby _scripts/new.rb --help
+\end{shell}
+
+\subsection{Notes}
+
+\begin{itemize}
+  \item The collection is \Verb|algebra|, \Verb|geometry| or \Verb|category-theory| (read from
+    \Verb|_config.yml|).
+  \item The file name and permalink come from the title: lowercase, with apostrophes dropped and
+    everything else that isn't a letter or digit turned into a hyphen. \Verb|"Groups' Actions"| in
+    \Verb|geometry| becomes \Verb|_geometry/groups-actions.md| at \Verb|/geometry/groups-actions/|.
+  \item \Verb|order| is one more than the highest in the collection. \Verb|--order N| sets it; if
+    \Verb|N| is taken, the command lists the notes whose \Verb|order| you'd raise to make room, and
+    changes none of them:
+\begin{errout}
+Order 2 is already taken. To insert this note, raise these notes' order by 1 (not changed):
+  _geometry/differential-geometry.md: Differential Geometry (order 2 -> 3)
+\end{errout}
+  \item The front matter matches the existing notes: \Verb|layout|, \Verb|title| (always in double
+    quotes, so colons and apostrophes are safe), \Verb|permalink|, \Verb|toc|, \Verb|toc_sticky|,
+    \Verb|excerpt|, \Verb|status: stub|, \Verb|last_modified_at| (today) and \Verb|order|.
+\end{itemize}
+
+\subsection{Posts}
+
+\begin{itemize}
+  \item The file is \Verb|_posts/YYYY-MM-DD-slug.md| with today's date.
+  \item \Verb|--category| and \Verb|--tag| take one lowercase, hyphenated name each; repeat them for
+    more. (Don't separate names with commas: PowerShell treats a comma as an array.) The command
+    prints the tags and categories already in use and points out any new ones:
+\begin{errout}
+New tags (check they aren't near-duplicates): ring
+\end{errout}
+\end{itemize}
+
+\subsection{Placeholders and the production check}
+
+Every part you have to write starts with \Verb|PLACEHOLDER:|. While one is left, a production build
+(\Verb|bundle exec rake proof|, and the deploy workflow) stops, naming the page:
+\begin{errout}
+Liquid Exception: Placeholder text left in _algebra/rings-and-ideals.md: fill in or delete every "PLACEHOLDER:" in <site>/_layouts/content.html
+\end{errout}
+\Verb|bundle exec jekyll serve| doesn't run the check, so the preview shows the page as you write. The
+check is in \Verb|_layouts/content.html| and covers the title, \Verb|excerpt|, \Verb|description| and
+the page's content, including HTML comments, so it applies to every note and post, not only new ones.
+Don't write \Verb|PLACEHOLDER:| in a page for any other reason.
+
+\subsection{What it refuses}
+
+The command writes nothing and exits with a message for each of these (the second line of each is
+always \Verb|Run ruby _scripts/new.rb --help for usage.|):
+
+\begin{center}\small
+\begin{longtable}{@{}L{0.30\linewidth}L{0.64\linewidth}@{}}
+\toprule
+Input & Message \\
+\midrule
+\endhead
+\Verb|note topology "Covering Spaces"| & \Verb|Error: unknown collection "topology". Use one of: algebra, geometry, category-theory.| \\
+\Verb|note algebra| (no title) & \Verb|Error: the title is missing or empty.| \\
+A title whose file exists & \Verb|Error: _algebra/rings-and-ideals.md already exists. Nothing was written.| \\
+A title whose permalink is used by another file & \Verb|Error: the permalink /algebra/modules/ is already used by _algebra/old-modules.md. Choose a different title.| \\
+Quotes broken by the shell & \Verb|Error: too many words after the title ("Transformations"). Put the whole title in one pair of double quotes.| \\
+\Verb|--order 0| & \Verb|Error: --order needs a whole number of 1 or more, e.g. --order 2.| \\
+\Verb|--tag| on a note & \Verb|Error: --category and --tag are for posts only (tags on a note fail the proof).| \\
+\Verb|--tag "Ring Theory"| & \Verb|Error: Tag "Ring Theory" must be lowercase letters and digits, joined by hyphens (e.g. ring-isomorphisms).| \\
+An unknown option & \Verb|Error: unknown option --draft.| \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{pitfall}[Double quotes inside a title]
+Windows PowerShell 5.1 splits a title that contains a double quote, such as
+\Verb|"Why \"Natural\" Transformations"|, and the command stops with the ``too many words'' message.
+Create the page with a simpler title, then edit \Verb|title:|. Apostrophes are fine in both shells.
+\end{pitfall}
+
 \section{Front matter}\label{sec:front-matter}
 
 The front matter is the YAML block between the two \Verb|---| lines at the top of a file. It sets the
