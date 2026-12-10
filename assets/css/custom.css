@@ -496,3 +496,78 @@
         grid-column: 1 / -1;
     }
 }
+
+/* ------------------------------------ */
+/* Collapsible proofs: <details class="proof"> */
+/* ------------------------------------ */
+
+/* The summary replaces the ::before "Proof" label that div.proof uses */
+details.proof::before {
+    content: none;
+}
+
+/* Only show the ∎ when the proof is open */
+details.proof:not([open])::after {
+    content: none;
+}
+
+details.proof > summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    font-style: italic;
+    font-weight: bold;
+}
+
+details.proof > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.proof[open] > summary {
+    margin-bottom: 0.75rem;
+}
+
+/* chevron: points right when closed, down when open */
+details.proof > summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0.6em 0.12em 0.1em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease-out;
+}
+
+details.proof[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+details.proof > summary:focus-visible {
+    outline: 2px solid var(--box-definition);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    details.proof > summary::before {
+        transition: none;
+    }
+}
+
+/* Printing: show every proof expanded (the footer script also opens them) */
+@media print {
+    details.proof::details-content {
+        content-visibility: visible;
+        display: block;
+    }
+
+    details.proof:not([open])::after {
+        content: "∎";
+    }
+
+    details.proof > summary::before {
+        display: none;
+    }
+}

@@ -184,14 +184,20 @@ We write $\Hom$ instead of $\Mor$ to emphasise that the morphisms are structure-
 for rings, modules, vector spaces and so on.
 
 Recall that a morphism $f:X\then Y$ in a category is an [isomorphism](#def-isomorphism) if there is a morphism $g:Y\then X$ with $g\circ f=\id_X$ 
-and $f\circ g=\id_Y$. In $\cat{Grp}$, the isomorphisms are exactly the bijective homomorphisms. Indeed, if $\phi:G\then H$
-is a bijective homomorphism, its inverse function is again a homomorphism: for $a,b\in H$, 
+and $f\circ g=\id_Y$. In $\cat{Grp}$, the isomorphisms are exactly the bijective homomorphisms.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+If $\phi:G\then H$ is a bijective homomorphism, its inverse function is again a homomorphism: for $a,b\in H$,
 
 $$
 \begin{split}
     \phi\inv(ab)&=\phi\inv(\phi(\phi\inv(a))\cdot\phi(\phi\inv(b)))\\&=\phi\inv(\phi(\phi\inv(a)\phi\inv(b)))\\&=\phi\inv(a)\phi\inv(b).
 \end{split}
 $$
+
+</details>
 
 This is a special feature of algebraic structures. We will see later that a bijective morphism need not be an isomorphism.
 

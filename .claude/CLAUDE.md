@@ -96,6 +96,28 @@ Content, with blank lines after the opening tag and before the closing tag.
 - Solutions go inside the exercise as `<details class="solution" id="sol-..." markdown="1">` with a
   `<summary>Solution</summary>`.
 
+### Proofs
+
+Proofs are collapsible. Leave `open` in for short proofs and delete it for long ones, which then start closed:
+
+```html
+<details class="proof" open markdown="1">
+<summary>Proof</summary>
+
+The proof, in normal markdown and maths. Keep the blank lines after </summary> and before </details>.
+
+</details>
+```
+
+- The "Proof" label, the ∎ (shown only when open), the chevron and printing all come from `custom.css`. Don't
+  write "Proof" or ∎ in the text.
+- The older `<div class="proof" markdown="1">` form still works and is always expanded. Convert proofs when convenient.
+- Proofs are unnumbered and never affect box numbering.
+- A link to an id or equation inside a closed proof opens it automatically. That's the third script in
+  `../_includes/footer/custom.html`.
+- To label an equation, use a numbered environment: `\begin{equation} … \label{eq:name} \end{equation}`. With
+  `tags: 'ams'`, a `\label` in plain `$$…$$` is ignored. Refer to it with `$\eqref{eq:name}$`.
+
 ### Box colours
 
 - Every box colour is set once, in the `:root` block under "Box colours: edit here only" at the top
