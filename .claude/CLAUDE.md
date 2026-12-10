@@ -118,6 +118,20 @@ class="diagram-medium">
 - Size classes: `diagram-small`, `diagram-medium`, `diagram-large`, `diagram-full`. Always write `alt` text.
 - Use `relative_url` for every internal asset link.
 
+## Theme overrides
+
+The theme comes from the gem: `bundle info minimal-mistakes-jekyll --path` shows its files. Keep local
+copies of theme layouts and includes to a minimum. The one override is:
+
+- `_includes/post_pagination.html` replaces the theme's file of the same name (written against
+  4.28.1). `_layouts/single.html` renders it at the foot of every page.
+  - **Collection notes:** previous/next cards by `order`, showing the note titles, with no link at
+    either end of a series. Styles are in the "Note pager" section of `assets/css/custom.css`.
+  - **Posts:** the theme's original markup, kept word for word. When upgrading Minimal Mistakes,
+    compare that branch with the gem's new `_includes/post_pagination.html`.
+- Jekyll's `page.previous` / `page.next` for collection documents follow `sort_by: order`. Keep
+  `order` unique within a collection.
+
 ## Git
 
 - Commit messages: one plain sentence in the past tense, sentence case, no prefix or full stop
