@@ -358,3 +358,78 @@
 .glossary dd {
     margin: 0 0 1rem 0;
 }
+
+/* ------------------------------------ */
+/* Note pager (previous / next note in a collection) */
+/* ------------------------------------ */
+
+.note-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+    clear: both;
+}
+
+.note-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: calc(50% - 0.5rem);
+    padding: 0.75rem 1rem;
+    background: #1f242c;
+    border: 1px solid #51555d;
+    border-radius: 8px;
+    color: #eaeaea;
+    text-decoration: none;
+    transition: border-color 0.15s ease-out;
+}
+
+/* keep "Next" on the right when there is no "Previous" */
+.note-pager__link--next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.note-pager__link:hover,
+.note-pager__link:focus-visible {
+    border-color: #b784ff;
+    color: #eaeaea;
+    text-decoration: none;
+}
+
+.note-pager__link:focus-visible {
+    outline: 2px solid #b784ff;
+    outline-offset: 2px;
+}
+
+.note-pager__label {
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #a8abb1;
+}
+
+.note-pager__title {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* phones: stack the cards at full width, previous above next */
+@media (max-width: 600px) {
+    .note-pager {
+        flex-direction: column;
+    }
+
+    .note-pager__link {
+        flex: none;
+        max-width: none;
+        width: 100%;
+    }
+
+    .note-pager__link--next {
+        margin-left: 0;
+    }
+}

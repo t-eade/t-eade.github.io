@@ -1,0 +1,45 @@
+{%- comment -%}
+  Overrides the Minimal Mistakes include of the same name (gem 4.28.1), which
+  _layouts/single.html renders at the foot of every page.
+
+  Collection notes (algebra, geometry, category-theory): previous/next links in
+  `sort_by: order` with the note titles, and no link at the ends of a series.
+  Styles: "Note pager" section of assets/css/custom.css.
+
+  Everything else (posts): the theme's original markup, unchanged below. If the
+  theme is upgraded, compare that branch with the gem's _includes/post_pagination.html.
+{%- endcomment -%}
+{% if page.collection and page.collection != "posts" %}
+  {% if page.previous or page.next %}
+  <nav class="note-pager" aria-label="Notes in this series">
+    {% if page.previous %}
+    <a class="note-pager__link note-pager__link--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+      <span class="note-pager__label">← Previous</span>
+      <span class="note-pager__title">{{ page.previous.title | escape }}</span>
+    </a>
+    {% endif %}
+    {% if page.next %}
+    <a class="note-pager__link note-pager__link--next" href="{{ page.next.url | relative_url }}" rel="next">
+      <span class="note-pager__label">Next →</span>
+      <span class="note-pager__title">{{ page.next.title | escape }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% else %}
+{% assign locale = include.locale | default: site.locale %}
+{% if page.previous or page.next %}
+  <nav class="pagination" aria-label="Post pagination">
+    {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html | strip}}">{{ site.data.ui-text[locale].pagination_previous | default: "Previous" }}</a>
+    {% else %}
+      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[locale].pagination_previous | default: "Previous" }}</a>
+    {% endif %}
+    {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html | strip}}">{{ site.data.ui-text[locale].pagination_next | default: "Next" }}</a>
+    {% else %}
+      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[locale].pagination_next | default: "Next" }}</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endif %}
