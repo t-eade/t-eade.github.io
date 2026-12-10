@@ -14,14 +14,14 @@ theory and topology. It deploys to GitHub Pages through `../.github/workflows/je
 - Keep my voice. Fix errors and unclear wording, but don't rewrite my prose into a different style or
   add enthusiasm I didn't write.
 - Italicise a term where it is defined (`*morphism*`) and book titles (`*Algebra: Chapter 0*`).
-- Cite sources by author and link the book: Aluffi (*Algebra: Chapter 0*), Vakil (*The Rising Sea*),
-  Riehl (*Category Theory in Context*). Reuse the links already on the site.
+- Cite sources by author, with the citation include rather than a hand-typed link: Aluffi
+  (*Algebra: Chapter 0*), Vakil (*The Rising Sea*), Riehl (*Category Theory in Context*). See Citations below.
 
 ## Content layout
 
 | What | Where | Notes |
 |------|-------|-------|
-| Blog posts | `_posts/YYYY-MM-DD-slug.md` | `layout: posts`, `tags:`, optional `categories:` |
+| Blog posts | `_posts/YYYY-MM-DD-slug.md` | `layout: post`, `tags:`, optional `categories:` |
 | Topic notes | `../_algebra`, `_geometry/`, `_category-theory/` | collections sorted by `order` |
 | Top-level pages | root `*.md`, `../_pages` | collection index pages use `layout: collection` |
 | Navigation | `../_data/navigation.yml` | add an entry for each new top-level page |
@@ -30,7 +30,7 @@ Front matter for a collection page:
 
 ```yaml
 ---
-layout: single
+layout: note
 title: Rings
 permalink: /algebra/rings/
 toc: true
@@ -130,6 +130,28 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
   meet WCAG AA over the page background `#252a34`.
 - A new box type gets its own accent variable in `:root` and the same `color-mix` background.
 - The glossary tooltip background (`--gloss-tip-bg`) stays solid, because it floats over text.
+
+## Citations
+
+- Sources live in `_data/references.yml`, one entry each: `key`, `author` ("Last, First"), `short` (used in
+  citations), `title`, optional `short_title`, `year`, optional `series` and `edition`, `publisher`, `url`.
+  Check the details against the publisher's or author's page, not memory.
+- Cite inline, on one line inside the sentence:
+  - `{% include cite.html key="aluffi" loc="Exercise III.2.3" %}` gives (Aluffi 2009, Exercise III.2.3).
+    `loc` is optional free text.
+  - `{% include cite.html key="vakil" style="title" %}` gives the linked italic title (`short_title` if set).
+  - `{% include cite.html key="riehl" text="Riehl's book" %}` uses my own wording (markdown allowed);
+    `loc` works here too.
+- Never hand-type a book link: add the source to `references.yml` and cite it.
+- Notes (`layout: note`) and posts (`layout: post`) end with an automatic "References" section listing only
+  the sources they cite, and citations link to it. The `_config.yml` defaults set these layouts for every
+  collection and for posts, so a new collection needs a defaults entry too. On other pages, citations link
+  to `/references/`, which lists every source.
+  - `_layouts/note.html` and `_layouts/post.html` are thin wrappers around the theme's `single` and `posts`
+    layouts, not copies.
+- An unknown key renders "⚠ unknown source: …" and links to a missing `#ref-unknown-…` anchor. `jekyll build`
+  still succeeds, but `bundle exec rake proof` (and CI) fails, naming the page.
+- Styles are in the "Citations and references" section at the end of `assets/css/custom.css`.
 
 ## Glossary
 

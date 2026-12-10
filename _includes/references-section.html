@@ -1,0 +1,21 @@
+{%- comment -%}
+  The "References" section at the end of a note or post (layouts note and post).
+  Lists only the sources the page cites, found by their data-cite markers in the
+  rendered page (include.html). Renders nothing if the page cites nothing.
+{%- endcomment -%}
+{%- assign refs_cited = "" | split: "" -%}
+{%- assign refs_sorted = site.data.references | sort_natural: "author" -%}
+{%- for ref in refs_sorted -%}
+  {%- capture refs_marker %}data-cite="{{ ref.key }}"{% endcapture -%}
+  {%- if include.html contains refs_marker -%}{%- assign refs_cited = refs_cited | push: ref -%}{%- endif -%}
+{%- endfor -%}
+{%- if refs_cited.size > 0 %}
+<section class="references" aria-labelledby="references">
+  <h2 id="references">References</h2>
+  <ul class="references__list">
+    {%- for ref in refs_cited %}
+    <li id="ref-{{ ref.key }}">{% include reference-entry.html ref=ref %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

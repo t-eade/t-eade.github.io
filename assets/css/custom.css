@@ -571,3 +571,39 @@ details.proof > summary:focus-visible {
         display: none;
     }
 }
+
+/* ------------------------------------ */
+/* Citations and references (_includes/cite.html, references-section.html) */
+/* ------------------------------------ */
+
+/* Inline citations: brackets and locations in quiet grey, the link keeps the theme's colour */
+.cite--paren,
+.cite__loc {
+    color: var(--box-remark);
+}
+
+.cite--unknown {
+    color: var(--box-flash);
+    font-weight: bold;
+}
+
+/* The References section at the end of a note or post */
+.references {
+    clear: both;
+    margin-top: 2.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #51555d;
+}
+
+.references__list {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+    font-size: 0.9em;
+}
+
+.references__list li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;   /* hanging indent */
+    margin-bottom: 0.5em;
+}

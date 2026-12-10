@@ -1,0 +1,25 @@
+{%- comment -%}
+  Inline citation of a source in _data/references.yml.
+    key="aluffi" loc="Exercise III.2.3"   ->  (Aluffi 2009, Exercise III.2.3)
+    key="vakil" style="title"             ->  the italic (short) title, linked
+    key="riehl" text="Riehl's book"       ->  your own link text (markdown allowed)
+  Links to the page's References section on notes and posts (layouts note and post),
+  otherwise to /references/. data-cite marks which sources the References section lists.
+  An unknown key shows a warning and links to a missing #ref-unknown-... anchor, so
+  bundle exec rake proof (and CI) fails and names the page.
+  Output stays on one line so kramdown keeps the paragraph intact.
+{%- endcomment -%}
+{%- assign cite_entry = site.data.references | where: "key", include.key | first -%}
+{%- if page.layout == "note" or page.layout == "post" -%}{%- assign cite_base = "" -%}{%- else -%}{%- assign cite_base = "/references/" | relative_url -%}{%- endif -%}
+{%- if cite_entry -%}
+{%- assign cite_href = cite_base | append: "#ref-" | append: cite_entry.key -%}
+{%- if include.text -%}
+<a class="cite" href="{{ cite_href }}" data-cite="{{ cite_entry.key }}">{{ include.text }}</a>{% if include.loc %}<span class="cite__loc"> ({{ include.loc | escape }})</span>{% endif %}
+{%- elsif include.style == "title" -%}
+<a class="cite" href="{{ cite_href }}" data-cite="{{ cite_entry.key }}"><em>{{ cite_entry.short_title | default: cite_entry.title | escape }}</em></a>{% if include.loc %}<span class="cite__loc"> ({{ include.loc | escape }})</span>{% endif %}
+{%- else -%}
+<span class="cite cite--paren">(<a href="{{ cite_href }}" data-cite="{{ cite_entry.key }}">{{ cite_entry.short | escape }} {{ cite_entry.year }}</a>{% if include.loc %}, {{ include.loc | escape }}{% endif %})</span>
+{%- endif -%}
+{%- else -%}
+<!-- citation: unknown key "{{ include.key }}" --><a class="cite cite--unknown" href="{{ cite_base }}#ref-unknown-{{ include.key | slugify }}">⚠ unknown source: {{ include.key | escape }}</a>
+{%- endif -%}

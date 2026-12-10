@@ -1,0 +1,9 @@
+---
+layout: posts
+---
+{%- comment -%}
+  Blog posts: the theme's posts layout (as before), plus a References section listing
+  the sources the post cites (see _includes/references-section.html).
+{%- endcomment -%}
+{{ content }}
+{% include references-section.html html=content %}

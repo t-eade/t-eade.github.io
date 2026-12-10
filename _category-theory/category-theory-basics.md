@@ -1,5 +1,5 @@
 ---
-layout: single
+layout: note
 title: Category Theory Basics
 permalink: /category-theory/category-theory-basics/
 toc: true
@@ -38,10 +38,10 @@ this introduction, here is the short version:
 > a set of morphisms between them, together with an associative way of composing morphisms and an identity morphism for
 > each object. Often the morphisms are structure-preserving functions, but they need not be.
 
-Throughout this page, I will mainly draw on three sources. Paolo Aluffi's [*Algebra: Chapter 0*](https://books.google.co.uk/books?id=deWkZWYbyHQC&source=gbs_navlinks_s) 
-gives a brief introduction to the category theory needed for algebra. Ravi Vakil's [*The Rising Sea*](https://www.jstor.org/stable/jj.30669912)
+Throughout this page, I will mainly draw on three sources. Paolo Aluffi's {% include cite.html key="aluffi" style="title" %} 
+gives a brief introduction to the category theory needed for algebra. Ravi Vakil's {% include cite.html key="vakil" style="title" %}
 goes further, since category theory plays a much larger role in algebraic geometry. Finally, Emily Riehl's 
-[*Category Theory in Context*](https://emilyriehl.github.io/books/) is dedicated to category theory and has a much more 
+{% include cite.html key="riehl" style="title" %} is dedicated to category theory and has a much more 
 detailed exposition on its origins in the first chapter.
 
 ## Categories
@@ -76,7 +76,7 @@ for all $f\in\Mor_{\cat C}(X,A)$ and $g\in\Mor_{\cat C}(A,Y)$.
 </div>
 
 As Vakil notes in his book, what we have defined is actually called a *locally small category* and the more general 
-definition allows for $\Mor(X,Y)$ to be a *class* or collection instead of a set. See [Riehl's book](https://emilyriehl.github.io/books/) 
+definition allows for $\Mor(X,Y)$ to be a *class* or collection instead of a set. See {% include cite.html key="riehl" text="Riehl's book" %} 
 for more details.
 
 We typically denote a morphism $f\in\Mor_{\cat C}(X,Y)$ with 

@@ -1,0 +1,39 @@
+# Sources cited on the site, via _includes/cite.html. Each is listed once here and on /references/.
+#
+#   key          what you write in {% include cite.html key="..." %}
+#   author       as shown in the bibliography ("Last, First"; several authors: "Last, First and First Last")
+#   short        as shown in citations, e.g. (Aluffi 2009)
+#   title        full title
+#   short_title  optional: shorter title for style="title" citations
+#   year, series (optional), edition (optional), publisher, url
+#
+# Checked December 2026: aluffi against Google Books (the AMS pages refused automated requests);
+# vakil against Princeton University Press, with the subtitle from Vakil's homepage;
+# riehl against Riehl's books page (2016 first edition; a second edition is expected in 2027).
+
+- key: aluffi
+  author: "Aluffi, Paolo"
+  short: "Aluffi"
+  title: "Algebra: Chapter 0"
+  year: 2009
+  series: "Graduate Studies in Mathematics, vol. 104"
+  publisher: "American Mathematical Society"
+  url: "https://books.google.co.uk/books?id=deWkZWYbyHQC&source=gbs_navlinks_s"
+
+- key: vakil
+  author: "Vakil, Ravi"
+  short: "Vakil"
+  title: "The Rising Sea: Foundations of Algebraic Geometry"
+  short_title: "The Rising Sea"
+  year: 2025
+  publisher: "Princeton University Press"
+  url: "https://www.jstor.org/stable/jj.30669912"
+
+- key: riehl
+  author: "Riehl, Emily"
+  short: "Riehl"
+  title: "Category Theory in Context"
+  year: 2016
+  series: "Aurora: Dover Modern Math Originals"
+  publisher: "Dover Publications"
+  url: "https://emilyriehl.github.io/books/"

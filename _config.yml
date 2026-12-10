@@ -74,10 +74,26 @@ defaults:
       path: ""
       type: posts
     values:
+        layout: post   # posts layout + References section
         show_date: true
         read_time: true
         related: true
         mathjax: true
+  - scope:
+      path: ""
+      type: algebra
+    values:
+      layout: note   # single layout + References section
+  - scope:
+      path: ""
+      type: geometry
+    values:
+      layout: note
+  - scope:
+      path: ""
+      type: category-theory
+    values:
+      layout: note
 
 search: true
 search_full_content: true

@@ -1,0 +1,2 @@
+{%- assign r = include.ref -%}
+{{ r.author | escape }}. <a href="{{ r.url | escape }}"><em>{{ r.title | escape }}</em></a>.{% if r.edition %} {{ r.edition | escape }}.{% endif %}{% if r.series %} {{ r.series | escape }}.{% endif %} {{ r.publisher | escape }}, {{ r.year }}.
