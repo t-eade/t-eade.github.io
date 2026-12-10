@@ -1,4 +1,30 @@
 /* ------------------------------------ */
+/* Box colours: edit here only */
+/* ------------------------------------ */
+
+:root {
+    /* Strength of every box background tint: raise for stronger, lower for
+       fainter. Text stays above WCAG AA up to about 25%. */
+    --box-tint: 8%;
+
+    /* One accent per box type: the left border, and the tint of the background */
+    --box-theorem:     #4f83ff;
+    --box-proposition: #37c8ab;
+    --box-lemma:       #54d2ff;
+    --box-corollary:   #9ccfff;
+    --box-definition:  #b784ff;
+    --box-example:     #f2c46f;
+    --box-remark:      #999999;
+    --box-proof:       #666666;
+    --box-exercise:    #d16b6b;
+    --box-solution:    #666666;
+
+    --box-solution-summary: #d8d8d8;  /* "Solution" heading text */
+    --box-flash:            #f2c46f;  /* outline when a box is linked to */
+    --gloss-tip-bg:         #241f33;  /* glossary tooltip: solid, it floats over text */
+}
+
+/* ------------------------------------ */
 /* Shared styling */
 /* ------------------------------------ */
 
@@ -34,29 +60,29 @@
 /* ------------------------------------ */
 
 .theorem {
-    background: #1d2330;
-    border-left: 5px solid #4f83ff;
+    background: color-mix(in srgb, var(--box-theorem) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-theorem);
 }
 
 /* ------------------------------------ */
 
 .proposition {
-    background: #16282d;
-    border-left: 5px solid #37c8ab;
+    background: color-mix(in srgb, var(--box-proposition) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-proposition);
 }
 
 /* ------------------------------------ */
 
 .lemma {
-    background: #15252c;
-    border-left: 5px solid #54d2ff;
+    background: color-mix(in srgb, var(--box-lemma) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-lemma);
 }
 
 /* ------------------------------------ */
 
 .corollary {
-    background: #1a2432;
-    border-left: 5px solid #9ccfff;
+    background: color-mix(in srgb, var(--box-corollary) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-corollary);
 }
 
 /* ------------------------------------ */
@@ -64,8 +90,8 @@
 /* ------------------------------------ */
 
 .definition {
-    background: #241f33;
-    border-left: 5px solid #b784ff;
+    background: color-mix(in srgb, var(--box-definition) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-definition);
 }
 
 /* ------------------------------------ */
@@ -73,8 +99,8 @@
 /* ------------------------------------ */
 
 .example {
-    background: #3a2c12;
-    border-left: 5px solid #f2c46f;
+    background: color-mix(in srgb, var(--box-example) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-example);
 }
 
 /* ------------------------------------ */
@@ -82,8 +108,8 @@
 /* ------------------------------------ */
 
 .remark {
-    background: #272727;
-    border-left: 5px solid #999999;
+    background: color-mix(in srgb, var(--box-remark) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-remark);
 }
 
 /* ------------------------------------ */
@@ -91,8 +117,8 @@
 /* ------------------------------------ */
 
 .proof {
-    background: #181818;
-    border-left: 4px solid #666666;
+    background: color-mix(in srgb, var(--box-proof) var(--box-tint), transparent);
+    border-left: 4px solid var(--box-proof);
 }
 
 .proof::before {
@@ -121,23 +147,23 @@
 }
 
 .exercise {
-    background: #301b1b;
-    border-left: 5px solid #d16b6b;
+    background: color-mix(in srgb, var(--box-exercise) var(--box-tint), transparent);
+    border-left: 5px solid var(--box-exercise);
     padding: 1rem 1.25rem;
     border-radius: 8px;
     margin: 1.5rem 0;
 }
 
 .solution {
-    background: #181818;
-    border-left: 4px solid #666666;
+    background: color-mix(in srgb, var(--box-solution) var(--box-tint), transparent);
+    border-left: 4px solid var(--box-solution);
     padding: 0.75rem 1rem;
 }
 
 .solution summary {
     cursor: pointer;
     font-weight: bold;
-    color: #d8d8d8;
+    color: var(--box-solution-summary);
 }
 
 .solution[open] summary {
@@ -242,7 +268,7 @@
 }
 
 @keyframes target-flash {
-    from { box-shadow: 0 0 0 3px #f2c46f; }
+    from { box-shadow: 0 0 0 3px var(--box-flash); }
     to   { box-shadow: 0 0 0 3px transparent; }
 }
 
@@ -263,13 +289,13 @@
     margin: 0;
     padding: 0;
     cursor: help;
-    text-decoration: underline dotted #b784ff;
+    text-decoration: underline dotted var(--box-definition);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
 }
 
 .gloss-term:focus-visible {
-    outline: 2px solid #b784ff;
+    outline: 2px solid var(--box-definition);
     outline-offset: 2px;
     border-radius: 2px;
 }
@@ -286,8 +312,8 @@
     max-width: min(22rem, calc(100vw - 2rem));
     margin-top: 0.4rem;
     padding: 0.6rem 0.85rem;
-    background: #241f33;
-    border-left: 4px solid #b784ff;
+    background: var(--gloss-tip-bg);
+    border-left: 4px solid var(--box-definition);
     border-radius: 8px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     font-size: 0.85em;
@@ -395,13 +421,13 @@
 
 .note-pager__link:hover,
 .note-pager__link:focus-visible {
-    border-color: #b784ff;
+    border-color: var(--box-definition);
     color: #eaeaea;
     text-decoration: none;
 }
 
 .note-pager__link:focus-visible {
-    outline: 2px solid #b784ff;
+    outline: 2px solid var(--box-definition);
     outline-offset: 2px;
 }
 
