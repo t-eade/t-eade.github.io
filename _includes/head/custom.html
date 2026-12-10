@@ -1,5 +1,9 @@
 {% if page.mathjax %}
 <script>
+    // Equation numbers follow the ## sections, like the boxes: (2.1), (2.2), ...
+    // A pre-filter notes each formula's section and restarts MathJax's counter at a
+    // new one, keeping every label so \eqref still works across sections.
+    var eqSection = null;
     window.MathJax = {
         tex: {
             inlineMath: [['$', '$'], ['\\(', '\\)']],
@@ -13,9 +17,42 @@
                 {%- endfor %}
             },
             processEscapes: true,
-            tags: 'ams'
+            tags: 'ams',
+            packages: { '[+]': ['tagformat'] },
+            tagformat: {
+                number: function (n) { return eqSection === null ? String(n) : eqSection + '.' + n; }
+            }
         },
-        output: { fontExtensions: ['mathjax-euler'] }
+        loader: { load: ['[tex]/tagformat'] },
+        output: { fontExtensions: ['mathjax-euler'] },
+        startup: {
+            ready: function () {
+                MathJax.startup.defaultReady();
+                var content = document.querySelector('.page__content');
+                var headings = content ? Array.prototype.slice.call(content.querySelectorAll('h2')) : [];
+                // the same count as the CSS counter: ## headings before the node
+                function sectionOf(node) {
+                    if (!content || !node || !content.contains(node)) return null;
+                    var section = 0;
+                    headings.forEach(function (h) {
+                        if (h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) section++;
+                    });
+                    return section;
+                }
+                var tex = MathJax.startup.document.inputJax.find(function (jax) { return jax.name === 'TeX'; });
+                var last;
+                tex.preFilters.add(function (args) {
+                    eqSection = sectionOf(args.math.start.node);
+                    if (eqSection !== last) {
+                        last = eqSection;
+                        var tags = args.data.tags, labels = tags.allLabels, ids = tags.allIds;
+                        tags.reset(0);
+                        tags.allLabels = labels;
+                        tags.allIds = ids;
+                    }
+                });
+            }
+        }
     };
 </script>
 

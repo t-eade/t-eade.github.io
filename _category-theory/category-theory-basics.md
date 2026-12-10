@@ -153,13 +153,18 @@ $$
 \end{split}
 $$
 
-is a morphism in $\Mor_{\cat{Set}}(X,Z)$. Associativity of $\circ$ is easy to verify as for any functions $f,g,h$, 
+is a morphism in $\Mor_{\cat{Set}}(X,Z)$. Associativity of $\circ$ is easy to verify as for any functions $f,g,h$,[^assoc-set] 
 
 $$
+\begin{equation}
 (h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x).
+\label{eq:assoc-set}
+\end{equation}
 $$
 
 </div>
+
+[^assoc-set]: Here $f\in\Mor_{\cat{Set}}(W,X)$, $g\in\Mor_{\cat{Set}}(X,Y)$ and $h\in\Mor_{\cat{Set}}(Y,Z)$, and the equation holds for every $x\in W$.
 
 This is a nice, easy example to wrap your head around. In this category, the {% include term.html key="isomorphism" text="isomorphisms" %} are precisely the bijections 
 between sets and the structure being preserved by these isomorphisms is the cardinality.
@@ -178,7 +183,7 @@ $$
 
 Composition is the usual composition of functions. This is well-defined because a composite of homomorphisms is again 
 a homomorphism, and the identity function $\id_G$ (for group $G$) is a homomorphism, so it serves as the identity morphism.
-Associativity is inherited from associativity of composition of functions.
+Associativity is inherited from associativity of composition of functions $\eqref{eq:assoc-set}$.
 
 We write $\Hom$ instead of $\Mor$ to emphasise that the morphisms are structure-preserving maps. We will do the same 
 for rings, modules, vector spaces and so on.

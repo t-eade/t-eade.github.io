@@ -74,6 +74,48 @@ order: 2
 - Multi-line displays use `\begin{split} ... \end{split}`.
 - Kramdown eats some backslashes: write literal braces as `\\{ \\}`.
 
+### Numbered equations
+
+Always wrap the environment in `$$ … $$`: on its own, kramdown mangles it (`\\` becomes `<br />`, the `*` of
+`equation*` becomes italics).
+
+```
+$$
+\begin{equation}
+(h\circ(g\circ f))(x)=((h\circ g)\circ f)(x).
+\label{eq:assoc-set}
+\end{equation}
+$$
+
+Associativity is inherited from composition of functions $\eqref{eq:assoc-set}$.
+```
+
+- **Numbered:** `equation`, `align`, `gather` (each row of `align`, unless it has `\nonumber`).
+- **Unnumbered:** `equation*`, `align*`, `split` and plain `$$…$$`. A `\label` there is ignored.
+  `\tag{…}` sets a manual tag.
+- Labels use the `eq:` prefix, lowercase and hyphenated.
+- Numbers follow the `##` sections like the boxes: (2.1), (2.2), restarting at each `##`. Before the first
+  `##` (and on pages with none) they're (0.1), (0.2). Equations in closed proofs are numbered in page order.
+  - The section numbering is the `startup.ready` pre-filter plus `tagformat` in `../_includes/head/custom.html`.
+    It uses MathJax's public tags API, so retest it when changing the pinned MathJax version.
+- Clicking an `\eqref` smooth-scrolls to the equation, opens a closed proof around it and flashes it.
+  That's the fourth script in `../_includes/footer/custom.html`. Styles are under "Numbered equations" in
+  `custom.css`.
+- **What doesn't work:**
+  - `\eqref` only finds labels on the same page. Elsewhere it shows (???): link to the box or section
+    instead. A hand-typed link to `#mjx-eqn:…` on another page fails the link check, because MathJax
+    creates that id in the browser.
+  - The build and link check can't see an undefined label (it renders (???)), so check `\eqref`s in the
+    browser.
+
+### Footnotes
+
+- Kramdown footnotes: `text.[^name]` in the sentence, and `[^name]: The note, maths allowed.` on its own line
+  (after the paragraph or box). Use a short, descriptive name rather than a number. They're numbered in order
+  and listed at the end of the page, before References.
+- Styles are under "Footnotes" in `custom.css`. There's no hover preview.
+- Don't put a footnote in a post's first paragraph: it becomes the excerpt shown in post listings.
+
 ## Environment boxes
 
 Numbered boxes are styled and auto-numbered (section.number) in `../assets/css/custom.css`.
@@ -115,8 +157,8 @@ The proof, in normal markdown and maths. Keep the blank lines after </summary> a
 - Proofs are unnumbered and never affect box numbering.
 - A link to an id or equation inside a closed proof opens it automatically. That's the third script in
   `../_includes/footer/custom.html`.
-- To label an equation, use a numbered environment: `\begin{equation} … \label{eq:name} \end{equation}`. With
-  `tags: 'ams'`, a `\label` in plain `$$…$$` is ignored. Refer to it with `$\eqref{eq:name}$`.
+- Equations inside a proof can be labelled and referenced like any other (see Numbered equations): a click on
+  the reference opens the proof.
 
 ### Box colours
 

@@ -607,3 +607,70 @@ details.proof > summary:focus-visible {
     text-indent: -1.5em;   /* hanging indent */
     margin-bottom: 0.5em;
 }
+
+/* ------------------------------------ */
+/* Numbered equations (\label, \eqref) */
+/* ------------------------------------ */
+
+/* \eqref numbers: the theme's link colours instead of MathJax's blue (#0066cc, too dark here) */
+mjx-container a[data-mjx-href],
+mjx-container a[data-mjx-href] .MathJax_ref {
+    color: #8cd2d5;   /* dark skin $link-color */
+    cursor: pointer;
+}
+
+mjx-container a[data-mjx-href]:hover,
+mjx-container a[data-mjx-href]:hover .MathJax_ref {
+    color: #a9dddf;   /* dark skin $link-color-hover */
+}
+
+/* land a linked equation below the top edge, as other link targets do */
+mjx-container [id^="mjx-eqn"] {
+    scroll-margin-top: 4rem;
+}
+
+/* ------------------------------------ */
+/* Footnotes (kramdown [^1]) */
+/* ------------------------------------ */
+
+/* markers: readable superscripts in the link colour */
+sup[role="doc-noteref"],
+sup:has(> a.footnote) {
+    font-size: 0.8em;
+    line-height: 0;
+}
+
+a.footnote {
+    color: #8cd2d5;   /* dark skin $link-color */
+    padding: 0 0.15em;
+}
+
+a.footnote:hover {
+    color: #a9dddf;   /* dark skin $link-color-hover */
+}
+
+a.footnote:focus-visible,
+a.reversefootnote:focus-visible {
+    outline: 2px solid var(--box-definition);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* the list at the end of the page: a thin divider, the theme's small grey text */
+.footnotes {
+    clear: both;
+    margin-top: 2.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #51555d;
+}
+
+.footnotes li + li {
+    margin-top: 0.4em;
+}
+
+/* back-links: a plain arrow, not a coloured emoji on phones */
+a.reversefootnote {
+    font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+    font-variant-emoji: text;
+    padding: 0 0.2em;
+}

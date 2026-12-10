@@ -153,3 +153,67 @@
     });
   })();
 </script>
+
+<script>
+  // Equation references (\eqref): MathJax makes them links that jump instantly and
+  // that Minimal Mistakes' smooth scrolling doesn't see (data-mjx-href, no href).
+  // Scroll to them the theme's way instead, open a closed proof around the target,
+  // flash the equation, and ignore (???) links to labels that don't exist.
+  (function () {
+    var SCROLL = { offset: 20, speed: 400, speedAsDuration: true, durationMax: 500 }; // as in the theme
+    var scroller; // created on first use: the theme's script loads after this one
+
+    function flash(el) {
+      el.classList.remove("is-flashed");
+      void el.offsetWidth; // restart the animation if it is already set
+      el.classList.add("is-flashed");
+    }
+
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest("mjx-container a[data-mjx-href]");
+      if (!link) return;
+      event.preventDefault();
+      event.stopPropagation(); // keep MathJax's own jump from running
+      var href = link.getAttribute("data-mjx-href");
+      if (!href || href.charAt(0) !== "#" || href.length < 2) return; // (???): undefined label
+      var id = href.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var target = document.getElementById(id);
+      if (!target) return;
+      for (var d = target.closest("details.proof"); d; d = d.parentElement && d.parentElement.closest("details.proof")) {
+        d.open = true;
+      }
+      if (!scroller && window.SmoothScroll) scroller = new SmoothScroll();
+      if (scroller) {
+        scroller.animateScroll(target, link, SCROLL); // updates the URL, then fires scrollStop
+      } else {
+        history.pushState(null, "", "#" + encodeURIComponent(id));
+        target.scrollIntoView();
+        flash(target.closest("mjx-container") || target);
+      }
+    }, true);
+
+    // flash the whole displayed equation once smooth scrolling stops on it
+    document.addEventListener("scrollStop", function (event) {
+      var target = event.detail && event.detail.anchor;
+      var equation = target && target.closest && target.closest("mjx-container");
+      if (equation) flash(equation);
+    });
+
+    // Page load with an equation #hash: the browser looks for the id before MathJax
+    // has made it, so scroll there (and flash) once typesetting has finished.
+    function scrollToHashEquation() {
+      if (location.hash.indexOf("#mjx-eqn") !== 0) return;
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var target = document.getElementById(id);
+      var equation = target && target.closest("mjx-container");
+      if (!equation) return;
+      target.scrollIntoView(); // scroll-margin-top in custom.css keeps it off the top edge
+      flash(equation);
+    }
+    window.addEventListener("load", function () {
+      if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(scrollToHashEquation);
+    });
+  })();
+</script>
