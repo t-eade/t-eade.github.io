@@ -5,6 +5,7 @@ permalink: /geometry/differential-geometry/
 toc: true
 toc_sticky: true
 excerpt: "A page where I revisit areas I covered in my dissertation."
+status: stub
 last_modified_at: 2026-12-09
 order: 2
 ---

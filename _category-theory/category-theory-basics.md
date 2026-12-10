@@ -5,7 +5,11 @@ permalink: /category-theory/category-theory-basics/
 toc: true
 toc_sticky: true
 excerpt: "Definitions, examples and constructions, following Aluffi, Vakil and Riehl."
+status: in-progress
 last_modified_at: 2026-12-10
+changes:
+  - date: 2026-12-09
+    note: Added posets and the subcategory definition
 order: 1
 ---
 

@@ -36,7 +36,11 @@ permalink: /algebra/rings/
 toc: true
 toc_sticky: true
 excerpt: "One-sentence summary."
+status: stub                   # optional: stub | in-progress | complete
 last_modified_at: YYYY-MM-DD   # update whenever the page changes
+changes:                       # optional, see "Status and changes"
+  - date: YYYY-MM-DD
+    note: Added the first isomorphism theorem
 order: 2
 ---
 ```
@@ -50,6 +54,24 @@ order: 2
   - **Collection notes:** an `excerpt:`, which also appears in the collection listings.
   - **Writing it:** use plain text, with no `$...$` maths, and base it on what the page actually
     says. Without one, the page falls back to the site-wide description.
+
+### Status and changes
+
+- **`status:`** is `stub`, `in-progress` or `complete`. It shows as a badge under the page title, and
+  under the page's entry in every list (the collection index pages, tags, related posts). No field means
+  no badge.
+  - **Choosing:** `stub` is a placeholder or a list of topics; `in-progress` is readable but still has
+    planned or commented-out sections; `complete` is finished.
+  - **Posts** don't get a status by default.
+  - Any other value stops the build with `ERROR-unknown-status-<value>-in-<page>`.
+- **`changes:`** is an optional list of `date` and `note` pairs, shown as "Recent changes" at the end of
+  the page. They're newest first, with the latest three shown and the rest collapsed.
+  - Only record real content changes a reader would care about, not site or formatting work.
+  - `last_modified_at` stays the one authoritative date (the theme shows it as "Updated:"). When you add
+    a change, set `last_modified_at` to at least that date. The build stops if the newest change is later
+    than `last_modified_at` (or a post's date), or if a change lacks a `date` or `note`.
+- The includes are `_includes/status-badge.html` and `_includes/recent-changes.html`. Styles are in the
+  "Status badges" and "Recent changes" sections of `assets/css/custom.css`.
 
 ## Maths
 
@@ -257,7 +279,7 @@ class="diagram-medium">
 ## Theme overrides
 
 The theme comes from the gem: `bundle info minimal-mistakes-jekyll --path` shows its files. Keep local
-copies of theme layouts and includes to a minimum. The one override is:
+copies of theme layouts and includes to a minimum. There are two overrides:
 
 - `_includes/post_pagination.html` replaces the theme's file of the same name (written against
   4.28.1). `_layouts/single.html` renders it at the foot of every page.
@@ -265,6 +287,9 @@ copies of theme layouts and includes to a minimum. The one override is:
     either end of a series. Styles are in the "Note pager" section of `assets/css/custom.css`.
   - **Posts:** the theme's original markup, kept word for word. When upgrading Minimal Mistakes,
     compare that branch with the gem's new `_includes/post_pagination.html`.
+- `_includes/page__meta.html` is the theme's 4.28.1 file with one added line (marked with a comment) that
+  shows the status badge. The theme renders it under a note's title and under every list entry. When
+  upgrading Minimal Mistakes, copy the gem's new file and add that line again.
 - Jekyll's `page.previous` / `page.next` for collection documents follow `sort_by: order`. Keep
   `order` unique within a collection.
 

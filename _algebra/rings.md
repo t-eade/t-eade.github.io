@@ -5,6 +5,7 @@ permalink: /algebra/rings/
 toc: true
 toc_sticky: true
 excerpt: "Ring definitions, polynomial rings, ring homomorphisms, the category of rings, products of rings, ideals, quotient rings and canonical decomposition."
+status: stub
 last_modified_at: 2026-12-09
 order: 2
 ---

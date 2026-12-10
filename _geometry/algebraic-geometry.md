@@ -5,6 +5,7 @@ permalink: /geometry/algebraic-geometry/
 toc: true
 toc_sticky: true
 excerpt: "The beginning of my struggles through understanding varieties and schemes."
+status: stub
 last_modified_at: 2026-12-09
 order: 1
 ---

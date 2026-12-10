@@ -674,3 +674,81 @@ a.reversefootnote {
     font-variant-emoji: text;
     padding: 0 0.2em;
 }
+
+/* ------------------------------------ */
+/* Status badges (_includes/status-badge.html, status: in front matter) */
+/* ------------------------------------ */
+
+.page__status {
+    margin: 0.4em 0 1em;
+    font-size: 0.75em;
+    line-height: 1.6;
+}
+
+/* in a list of notes, between the title and the summary */
+.archive__item .page__status {
+    margin: 0.25em 0 0.5em;
+    font-size: 0.7em;
+}
+
+.status-badge {
+    --status: var(--box-remark);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.1em 0.65em;
+    border: 1px solid var(--status);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--status) var(--box-tint), transparent);
+    color: var(--status);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.status-badge--in-progress { --status: var(--box-example); }
+.status-badge--complete    { --status: var(--box-proposition); }
+
+.status-badge__mark {
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+/* ------------------------------------ */
+/* Recent changes (_includes/recent-changes.html, changes: in front matter) */
+/* ------------------------------------ */
+
+.recent-changes {
+    clear: both;
+    margin-top: 2.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #51555d;
+    color: var(--box-remark);
+    font-size: 0.8em;
+}
+
+.recent-changes p.recent-changes__title {   /* beats the theme's .page__content p */
+    margin: 0 0 0.3em;
+    font-weight: bold;
+}
+
+.recent-changes ul.recent-changes__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.recent-changes .recent-changes__list li {
+    margin: 0 0 0.2em;
+}
+
+.recent-changes__more > summary {
+    cursor: pointer;
+    margin: 0.3em 0;
+}
+
+.recent-changes__more > summary:focus-visible {
+    outline: 2px solid var(--box-definition);
+    outline-offset: 2px;
+    border-radius: 2px;
+}

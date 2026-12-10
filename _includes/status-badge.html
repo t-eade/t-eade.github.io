@@ -1,0 +1,21 @@
+{%- comment -%}
+  Status badge from a page's front matter: status: stub | in-progress | complete.
+    {% include status-badge.html status=page.status path=page.path %}
+  Shown under a note's title and under each list entry (the page__meta.html override),
+  and under a post's title (_layouts/post.html). The text is always shown, so the
+  colour is never the only cue.
+  An unknown value stops the build: Liquid can't print a warning, so it includes a
+  file that doesn't exist, whose name gives the value and the page.
+{%- endcomment -%}
+{%- if include.status -%}
+{%- assign status_value = include.status | append: "" | strip | downcase -%}
+{%- case status_value -%}
+{%- when "stub" -%}{%- assign status_label = "Stub" -%}{%- assign status_mark = "○" -%}
+{%- when "in-progress" -%}{%- assign status_label = "In progress" -%}{%- assign status_mark = "◐" -%}
+{%- when "complete" -%}{%- assign status_label = "Complete" -%}{%- assign status_mark = "●" -%}
+{%- else -%}
+{%- capture status_problem %}ERROR-unknown-status-{{ include.status | slugify }}-in-{{ include.path | slugify }}--use-stub-in-progress-or-complete{% endcapture -%}
+{%- include {{ status_problem }} -%}
+{%- endcase -%}
+<span class="status-badge status-badge--{{ status_value }}"><span class="sr-only">Status: </span><span class="status-badge__mark" aria-hidden="true">{{ status_mark }}</span>{{ status_label }}</span>
+{%- endif -%}

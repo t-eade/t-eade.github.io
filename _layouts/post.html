@@ -2,8 +2,11 @@
 layout: posts
 ---
 {%- comment -%}
-  Blog posts: the theme's posts layout (as before), plus a References section listing
-  the sources the post cites (see _includes/references-section.html).
+  Blog posts: the theme's posts layout (as before), plus a status badge under the title,
+  a References section listing the sources the post cites (_includes/references-section.html)
+  and Recent changes (_includes/recent-changes.html).
 {%- endcomment -%}
+{% if page.status %}<p class="page__status">{% include status-badge.html status=page.status path=page.path %}</p>{% endif %}
 {{ content }}
 {% include references-section.html html=content %}
+{% include recent-changes.html changes=page.changes last_modified_at=page.last_modified_at date=page.date path=page.path %}

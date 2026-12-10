@@ -5,6 +5,7 @@ permalink: /algebra/groups/
 toc: true
 toc_sticky: true
 excerpt: "Group definitions, group homomorphisms, the associated category, abelian groups, free groups, subgroups, quotient groups, Lagrange's theorem and group actions."
+status: stub
 last_modified_at: 2026-12-09
 order: 1
 ---

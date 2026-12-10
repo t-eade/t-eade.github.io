@@ -3,7 +3,9 @@ layout: single
 ---
 {%- comment -%}
   Collection notes: the theme's single layout, plus a References section listing
-  the sources the note cites (see _includes/references-section.html).
+  the sources the note cites (_includes/references-section.html) and Recent changes
+  (_includes/recent-changes.html). The status badge comes from the page__meta.html override.
 {%- endcomment -%}
 {{ content }}
 {% include references-section.html html=content %}
+{% include recent-changes.html changes=page.changes last_modified_at=page.last_modified_at date=page.date path=page.path %}

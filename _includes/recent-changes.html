@@ -1,0 +1,47 @@
+{%- comment -%}
+  "Recent changes" at the end of a note or post, from its front matter:
+    changes:
+      - date: 2026-12-09
+        note: Added posets and the subcategory definition
+  Newest first; the latest three are shown and any others are collapsed.
+  The build stops (via a missing include whose name explains why, naming the page) if
+  a change has no date or note, or if the newest change is later than the date the
+  theme shows as "Updated:" (last_modified_at, or a post's date).
+{%- endcomment -%}
+{%- if include.changes and include.changes.size > 0 -%}
+{%- for change in include.changes -%}
+  {%- unless change.date and change.note -%}
+    {%- capture changes_problem %}ERROR-a-change-needs-both-date-and-note-in-{{ include.path | slugify }}{% endcapture -%}
+    {%- include {{ changes_problem }} -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign changes_sorted = include.changes | sort: "date" | reverse -%}
+{%- assign changes_updated = include.last_modified_at | default: include.date -%}
+{%- if changes_updated -%}
+  {%- assign changes_newest = changes_sorted.first.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- assign changes_limit = changes_updated | date: "%Y%m%d" | plus: 0 -%}
+  {%- if changes_newest > changes_limit -%}
+    {%- capture changes_problem %}ERROR-newest-change-{{ changes_sorted.first.date | date: "%Y-%m-%d" }}-is-after-last_modified_at-{{ changes_updated | date: "%Y-%m-%d" }}-in-{{ include.path | slugify }}{% endcapture -%}
+    {%- include {{ changes_problem }} -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign changes_format = site.date_format | default: "%-d %B %Y" %}
+<aside class="recent-changes" aria-labelledby="recent-changes-title">
+  <p class="recent-changes__title" id="recent-changes-title">Recent changes</p>
+  <ul class="recent-changes__list">
+    {%- for change in changes_sorted limit: 3 %}
+    <li><time datetime="{{ change.date | date: '%Y-%m-%d' }}">{{ change.date | date: changes_format }}</time>: {{ change.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+    {%- endfor %}
+  </ul>
+  {%- if changes_sorted.size > 3 %}
+  <details class="recent-changes__more">
+    <summary>Earlier changes ({{ changes_sorted.size | minus: 3 }})</summary>
+    <ul class="recent-changes__list">
+      {%- for change in changes_sorted offset: 3 %}
+      <li><time datetime="{{ change.date | date: '%Y-%m-%d' }}">{{ change.date | date: changes_format }}</time>: {{ change.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+</aside>
+{%- endif -%}
