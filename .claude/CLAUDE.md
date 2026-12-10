@@ -78,6 +78,19 @@ Content, with blank lines after the opening tag and before the closing tag.
 - Solutions go inside the exercise as `<details class="solution" id="sol-..." markdown="1">` with a
   `<summary>Solution</summary>`.
 
+### Box colours
+
+- Every box colour is set once, in the `:root` block under "Box colours: edit here only" at the top
+  of `../assets/css/custom.css`. Each box type has one accent variable (`--box-theorem` …
+  `--box-solution`), used for both its left border and its background tint.
+- Never write a box colour as a hex value in a rule: use `var(--box-…)`. This includes the
+  glossary and pager purples (`var(--box-definition)`) and the link flash (`var(--box-flash)`).
+- Backgrounds are translucent: `color-mix(in srgb, var(--box-…) var(--box-tint), transparent)`.
+  `--box-tint` (8%) sets how strong every tint is. Keep it at 25% or below so text and links
+  meet WCAG AA over the page background `#252a34`.
+- A new box type gets its own accent variable in `:root` and the same `color-mix` background.
+- The glossary tooltip background (`--gloss-tip-bg`) stays solid, because it floats over text.
+
 ## Glossary
 
 - Entries live in `_data/glossary.yml` and are listed alphabetically on `/glossary/` (`glossary.md`).
