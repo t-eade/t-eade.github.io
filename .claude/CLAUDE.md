@@ -49,9 +49,21 @@ order: 2
 
 - MathJax 4 (pinned in `../_includes/head/custom.html`) with the Euler font. Use `$...$` inline and `$$...$$`
   on their own lines, with a blank line before and after.
-- Use the macros defined in `../_includes/head/custom.html` instead of writing them out:
+- Use the macros instead of writing them out:
   `\cat{C}`, `\obj`, `\Mor`, `\Hom`, `\End`, `\Aut`, `\id`, `\then` (for →), `\inv` (for ^{-1}),
-  `\Z`, `\R`, `\C`, `\Spec`, and so on. Add any new operator there.
+  `\Z`, `\R`, `\C`, `\Spec`, and so on. The full list, with meanings, is on `/notation/`.
+- Macros are defined only in `../_data/notation.yml`. That file generates both the MathJax macros
+  (looped into `../_includes/head/custom.html`) and the `/notation/` page, so never add a macro to
+  the head include by hand.
+  - **A new macro** is an entry with `section`, `macro`, `tex` and `meaning`. Add `example` (the
+    usage shown on the page, defaulting to `\macro`), `args: n` for macros that take arguments, and
+    `link` (a permalink plus a box id) when the site defines it.
+  - **A standing convention** with no symbol uses `convention` in place of `macro`, `tex` and `example`.
+  - **Writing `tex`:** single quotes and single backslashes, as in a note (`'\operatorname{Hom}'`).
+  - **After changing macros,** build and check that every page's maths still renders.
+    `\inv` is `'^{-1}'`, without a backslash, on purpose: that's what the old hand-written
+    config actually gave MathJax.
+- When a note gains a box for something already in `notation.yml`, fill in that entry's `link`.
 - Name categories in sans-serif: `$\cat{Set}$`, `$\cat{Grp}$`.
 - Multi-line displays use `\begin{split} ... \end{split}`.
 - Kramdown eats some backslashes: write literal braces as `\\{ \\}`.
