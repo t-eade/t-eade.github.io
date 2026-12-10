@@ -35,9 +35,8 @@ the \Verb|.tex| and the \Verb|.svg|; the \Verb|.dvi|, \Verb|.aux| and \Verb|.log
   \item \textbf{\Verb|alt|} is required: a plain description of the diagram.
   \item \textbf{\Verb|class|} sets the width, as a share of the text column: \Verb|diagram-small| (15\%),
     \Verb|diagram-medium| (30\%), \Verb|diagram-large| (75\%) or \Verb|diagram-full| (100\%).
-  \item \textbf{\Verb|<figcaption>|} is optional, and maths works in it. The theme lays a figure out as a
-    row, so the caption appears to the \emph{right} of the image, not below it
-    (\cref{fig:diagram}). No existing page uses one.
+  \item \textbf{\Verb|<figcaption>|} is optional, and maths works in it. It appears centred below the
+    image, in italic (\cref{fig:diagram}). Put it after the \Verb|<img>|, inside the \Verb|<figure>|.
 \end{itemize}
 
 \shot{diagram}{The embedded diagram at \texttt{diagram-medium}, with a caption.}{fig:diagram}

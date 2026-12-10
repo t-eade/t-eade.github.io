@@ -1,7 +1,7 @@
 ---
 title: "Notation and Conventions"
 permalink: /notation/
-excerpt: "What the symbols on this site mean, how to type them, and the standing conventions."
+description: "What the symbols on this site mean, how to type them, and the standing conventions."
 ---
 
 What the symbols on this site mean, the TeX that produces them, and the conventions I follow

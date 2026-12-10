@@ -19,23 +19,16 @@ correctly there.
 \begin{itemize}
   \item \textbf{Links to solutions} scroll to the exercise but don't open the solution: only proofs
     open automatically (\cref{sec:exercises}).
-  \item \textbf{Figure captions} sit beside the diagram, not below it (\cref{sec:diagrams}).
   \item \textbf{\Verb|\(...\)| and \Verb|\[...\]|} don't work as maths delimiters, although the
     MathJax configuration lists them: kramdown removes the backslashes (\cref{sec:maths}).
 \end{itemize}
 
 \subsection{Problems in the code found while testing}
 
-\begin{enumerate}
-  \item \textbf{Figure captions} appear beside the diagram, not below, because the theme lays figures
-    out as a row.
-  \item \textbf{Date formats}: \Verb|/blog/| and \Verb|/exercises/| use \Verb|"%d %B %Y"| (``07 December
-    2026'') instead of the site's \Verb|date_format| (``7 December 2026'').
-  \item \textbf{A stale comment}: \Verb|custom.css| says ``the footer script also opens them'' about
-    printing proofs; that script is now \Verb|assets/js/site.js|.
-  \item \textbf{The Notation page} (\Verb|notation.md|) uses \Verb|excerpt:| where other top-level pages
-    use \Verb|description:|.
-\end{enumerate}
+The problems found while writing this guide are all fixed: box numbers restart at each \Verb|##|,
+figure captions sit below the diagram, \Verb|/blog/| and \Verb|/exercises/| use the site's date
+format, the Notation page has a \Verb|description:| like the other top-level pages, and a stale
+comment in \Verb|custom.css| is corrected.
 
 \subsection{Features in the request that don't exist}
 

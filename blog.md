@@ -12,5 +12,5 @@ This page contains chronological entries documenting my progress through algebra
 
 {% for post in site.posts %}
 - [{{ post.title }}]({{ post.url | relative_url }})  
-  *{{ post.date | date: "%d %B %Y" }}*
+  *{{ post.date | date: site.date_format }}*
 {% endfor %}

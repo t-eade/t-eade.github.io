@@ -174,6 +174,9 @@
 }
 
 .diagram-figure {
+    /* a column, so a figcaption goes below the image (the theme lays figures out as a wrapping row) */
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     margin: 2rem auto;
 }
@@ -561,7 +564,7 @@ details.proof > summary:focus-visible {
     }
 }
 
-/* Printing: show every proof expanded (the footer script also opens them) */
+/* Printing: show every proof expanded (assets/js/site.js also opens them) */
 @media print {
     details.proof::details-content {
         content-visibility: visible;
