@@ -55,7 +55,7 @@ First and foremost, we need to define what a category is.
 <div class="definition" id="def-category" data-title="Category" markdown="1">
 
 A category $\cat{C}$ consists of a collection of *objects*, denoted $\obj(\cat{C})$ and for any two objects 
-$X,Y\in\cat C$ a set of *morphisms* $\Mor_{\cat C}(X,Y)$. For any $X,Y,Z\in\obj(\cat C)$, we must have an
+$X,Y\in\obj(\cat C)$ a set of *morphisms* $\Mor_{\cat C}(X,Y)$. For any $X,Y,Z\in\obj(\cat C)$, we must have an
 associative operator 
  
 $$
