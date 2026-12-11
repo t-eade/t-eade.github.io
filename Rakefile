@@ -5,12 +5,14 @@
 #   bundle exec rake proof:external   internal + external links on an existing _site (weekly workflow)
 #   bundle exec rake guide            rebuild the user guide PDF (docs/user-guide/user-guide.pdf) with LuaLaTeX
 #   bundle exec rake card             rebuild the social preview card (og_image) from its LaTeX source
+#   bundle exec rake favicon          rebuild the favicon files from assets/images/source/favicon.rb
 #
 # Windows needs libcurl for html-proofer to load, even for the internal check:
 #   ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl   (from an administrator terminal)
 
 require "html-proofer"
 require "yaml"
+require "tmpdir"
 
 SITE_DIR = "./_site"
 
@@ -69,6 +71,27 @@ task :card do
        "--export-background=#252a34 --export-png-color-mode=RGB_8 --export-filename=#{png}"
   end
   puts "Wrote #{og_image} (#{File.size(png) / 1024} KB)"
+end
+
+# The favicon SVG is written by a plain Ruby script; Inkscape (1.x, on the PATH) exports the PNGs.
+# The Apple touch icon is exported from a copy with square corners, because iOS rounds the corners
+# itself and shows transparent corners as black. After a new design, bump the ?v= query on the
+# favicon links in _includes/head/custom.html so browsers fetch it.
+desc "Rebuild favicon.svg, favicon-32.png and apple-touch-icon.png from assets/images/source/favicon.rb"
+task :favicon do
+  images = File.expand_path("assets/images")
+  ruby "assets/images/source/favicon.rb"
+  sh "inkscape #{images}/favicon.svg --export-type=png --export-width=32 --export-height=32 " \
+     "--export-filename=#{images}/favicon-32.png"
+  Dir.mktmpdir do |dir|
+    square = File.join(dir, "apple-touch-icon.svg")
+    File.write(square, File.read("#{images}/favicon.svg").sub('rx="6" ', ""))
+    sh "inkscape #{square} --export-type=png --export-width=180 --export-height=180 " \
+       "--export-png-color-mode=RGB_8 --export-filename=#{images}/apple-touch-icon.png"
+  end
+  %w[favicon.svg favicon-32.png apple-touch-icon.png].each do |name|
+    puts "#{name}: #{File.size("#{images}/#{name}")} bytes"
+  end
 end
 
 namespace :proof do

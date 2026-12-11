@@ -277,6 +277,23 @@ header:
   og_image: /assets/images/my-card.png
 \end{yamlcode}
 
+\subsection{Favicon}
+
+The favicon is a trefoil knot on the site's dark tile. Three files in \Verb|assets/images/| serve it:
+\Verb|favicon.svg| for most browsers, \Verb|favicon-32.png| as a fallback, and
+\Verb|apple-touch-icon.png| (180\,×\,180) for iPhone home screens. The links are at the end of
+\Verb|_includes/head/custom.html|.
+
+\begin{itemize}
+  \item \textbf{To change it,} edit \Verb|assets/images/source/favicon.rb|, a plain Ruby script that
+    writes the SVG on a 32\,×\,32 grid, and run \Verb|bundle exec rake favicon|. It writes the SVG,
+    exports both PNGs with Inkscape and prints their sizes. The Apple icon is exported as an opaque
+    square, because iOS rounds the corners itself and shows transparent corners as black.
+  \item \textbf{Browsers cache favicons for a long time.} After a new design, raise the number in the
+    \Verb|?v=2| query on all three links, so browsers fetch the new files.
+  \item Check a new design at 16\,px, on both a light and a dark tab bar.
+\end{itemize}
+
 \subsection{Search}
 
 The search box in the menu indexes the full text of every page. \Verb|search: false| in a page's front
