@@ -24,6 +24,12 @@ copies of theme files to these two, both written against 4.28.1:
 - `_includes/page__meta.html`: the theme's file with one added line (marked with a comment) for the
   status badge. On upgrading, copy the gem's new file and add that line again.
 
+The "Page layout: centred on wide screens" block in `assets/css/custom.css` also depends on the theme:
+it centres the page from 1024px (the theme leaves an empty author-profile column on the left) and
+hard-codes the theme's gutter widths, 200px and 300px (`$right-sidebar-width-narrow`,
+`$right-sidebar-width`). On upgrading, check those in the gem's `_sass/` and look at a note, a post
+and the home page on a wide screen.
+
 `_layouts/content.html` isn't an override: it's the one layout for notes and posts, a thin wrapper
 around the theme's `single` that adds References and Recent changes, and stops production builds
 on `PLACEHOLDER:` text from `_scripts/new.rb`. Don't add `note` or `post` layouts

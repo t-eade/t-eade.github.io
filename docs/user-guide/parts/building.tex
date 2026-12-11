@@ -116,6 +116,14 @@ its files are overridden, both written against version 4.28.1:
 around the theme's \Verb|single| that adds References and Recent changes. Don't add \Verb|note| or
 \Verb|post| layouts back.
 
+One part of \Verb|assets/css/custom.css| also depends on the theme: ``Page layout: centred on wide
+screens''. From 1024\,px the theme keeps an empty column on the left for an author profile, which
+this site doesn't use, so these rules centre the page instead: the text and the table of contents
+together, or the text alone, with the related posts lined up under it. They hard-code the theme's
+gutter widths, 200\,px from 1024\,px and 300\,px from 1280\,px (\Verb|$right-sidebar-width-narrow| and
+\Verb|$right-sidebar-width|). On upgrading, check those values in the gem's \Verb|_sass/| and look at
+a note, a post and the home page on a wide screen.
+
 \subsection{MathJax upgrades: retest equation numbering and \texorpdfstring{\texttt{\textbackslash eqref}}{eqref}}
 
 MathJax is pinned to 4.1.3 in \Verb|_includes/head/custom.html|. Whenever that version changes, retest

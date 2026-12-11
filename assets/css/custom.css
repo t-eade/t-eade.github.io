@@ -35,6 +35,57 @@
 }
 
 /* ------------------------------------ */
+/* Page layout: centred on wide screens */
+/* ------------------------------------ */
+
+/* From 1024px the theme floats the page right, leaving an empty column on the left for an author
+   profile or sidebar menu, which this site doesn't use, and a gutter on the right for the table of
+   contents. A page with a table of contents, a wide page and the related posts then sit off to the
+   right. Instead, centre the page: the text and table of contents together, or, with no table of
+   contents, the text alone (the gutter split evenly between the two sides). The archive layouts
+   (collection index pages, Tags, Categories) are already centred. 200px and 300px are the theme's
+   gutter widths ($right-sidebar-width-narrow and $right-sidebar-width, from 1024px and 1280px):
+   recheck them on a theme upgrade. */
+@media (min-width: 1024px) {
+    .page {
+        display: flow-root;   /* still encloses its floated contents, as it did while floating */
+        float: none;
+        margin-inline: auto;
+    }
+
+    body:not(.wide) .page:not(:has(.sidebar__right)) {
+        padding-inline: calc(200px / 2);
+    }
+
+    /* related posts line up with the text above them */
+    .page__related {
+        float: none;
+        margin-inline: auto;
+        width: calc(100% - 2 * 200px);
+    }
+
+    #main:has(.sidebar__right) .page__related,
+    .wide .page__related {
+        width: calc(100% - 200px);
+    }
+}
+
+@media (min-width: 1280px) {
+    body:not(.wide) .page:not(:has(.sidebar__right)) {
+        padding-inline: calc(300px / 2);
+    }
+
+    .page__related {
+        width: calc(100% - 2 * 300px);
+    }
+
+    #main:has(.sidebar__right) .page__related,
+    .wide .page__related {
+        width: calc(100% - 300px);
+    }
+}
+
+/* ------------------------------------ */
 /* Shared styling */
 /* ------------------------------------ */
 
