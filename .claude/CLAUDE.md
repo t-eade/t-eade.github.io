@@ -18,6 +18,8 @@ the stack and local setup.
 - `bundle exec rake guide`: rebuild the user guide PDF (LuaLaTeX).
 - `bundle exec rake card`: rebuild the social preview card from its LaTeX source (pdflatex, Inkscape),
   writing to the `og_image` path.
+- `bundle exec rake favicon`: rebuild the favicon SVG and PNGs from `assets/images/source/favicon.rb`
+  (Ruby, Inkscape); bump the `?v=` query on the favicon links after a new design.
 - `bundle exec rake proof:external` also checks external links; the weekly workflow
   `.github/workflows/external-links.yml` runs it.
 - On Windows html-proofer needs libcurl: `ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl`.
