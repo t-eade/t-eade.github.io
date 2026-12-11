@@ -34,7 +34,9 @@ paths:
 
 - The favicon (Euler ∂) and the default preview card (`og_image`, 1200×630) live in `assets/images/`.
   They're drawn in LaTeX: sources in `assets/images/source/`, with the rebuild commands (pdflatex, then
-  Inkscape) in each file's header comment.
+  Inkscape) in each file's header comment. Rebuild the card with `bundle exec rake card`, which writes
+  to the `og_image` path; for a new design, give the PNG a new name (platforms cache by URL) and update
+  `og_image_alt`.
 - Commit the `.tex` sources and the exported SVG/PNG files, not the PDFs.
 - A page can use its own preview image with `header.og_image`. The favicon links are at the end of
   `_includes/head/custom.html`, outside the MathJax block.

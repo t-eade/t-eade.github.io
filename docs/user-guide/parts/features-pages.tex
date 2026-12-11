@@ -255,8 +255,22 @@ main:
 
 \subsection{Preview image}
 
-Link previews use \Verb|/assets/images/social-card.png| (\Verb|og_image| in \Verb|_config.yml|). A page
-can use its own image, which was tested to set \Verb|<meta property="og:image">|:
+Link previews use \Verb|/assets/images/social-card-2026.png| (\Verb|og_image| in \Verb|_config.yml|), a
+1200\,×\,630 card with the title and the sphere $S^2$ with its tangent plane. \Verb|og_image_alt| describes
+it in words for screen readers.
+
+\begin{itemize}
+  \item \textbf{To change the card,} edit \Verb|assets/images/source/social-card.tex| and run
+    \Verb|bundle exec rake card|. It runs pdflatex and Inkscape (both must be on the \Verb|PATH|) and
+    writes the PNG to the path in \Verb|og_image|, then prints its size. Keep everything at least 60\,px
+    (0.6\,cm) from the edges, and check the card shrunk to about 400\,px wide: platforms often show it
+    that small. Then update \Verb|og_image_alt| to match.
+  \item \textbf{Platforms cache preview images by URL,} often for days. For a new design, rename the
+    PNG (change the year in \Verb|og_image|, run \Verb|rake card| and delete the old file), so links
+    already shared pick up the new card.
+\end{itemize}
+
+A page can use its own image, which was tested to set \Verb|<meta property="og:image">|:
 
 \begin{yamlcode}
 header:

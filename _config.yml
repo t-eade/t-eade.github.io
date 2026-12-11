@@ -29,8 +29,8 @@ footer:
 copyright: "Thomas Eade"
 
 # default preview image for shared links (pages can override with header.og_image)
-og_image: /assets/images/social-card.png
-og_image_alt: "Mathematical Journey: notes on algebra, geometry and category theory"
+og_image: /assets/images/social-card-2026.png   # built by: bundle exec rake card
+og_image_alt: "Mathematical Journey: notes on algebra, geometry and category theory. A sphere with its tangent plane at the north pole, a great circle through that point and its tangent vector."
 
 # structured data on the home page
 social:

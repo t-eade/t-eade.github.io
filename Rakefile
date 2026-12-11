@@ -4,11 +4,13 @@
 #   bundle exec rake proof:internal   internal check on an existing _site (CI runs this after its own build)
 #   bundle exec rake proof:external   internal + external links on an existing _site (weekly workflow)
 #   bundle exec rake guide            rebuild the user guide PDF (docs/user-guide/user-guide.pdf) with LuaLaTeX
+#   bundle exec rake card             rebuild the social preview card (og_image) from its LaTeX source
 #
 # Windows needs libcurl for html-proofer to load, even for the internal check:
 #   ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl   (from an administrator terminal)
 
 require "html-proofer"
+require "yaml"
 
 SITE_DIR = "./_site"
 
@@ -52,6 +54,21 @@ end
 desc "Build the user guide PDF (docs/user-guide/user-guide.pdf) with latexmk and LuaLaTeX"
 task :guide do
   Dir.chdir("docs/user-guide") { sh "latexmk" }
+end
+
+# The card's PNG is written to the og_image path in _config.yml, so the two can't drift apart.
+# Needs pdflatex and Inkscape (1.x) on the PATH. RGB_8 drops the unused alpha channel.
+desc "Rebuild the social preview card (og_image in _config.yml) from assets/images/source/social-card.tex"
+task :card do
+  og_image = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time])["og_image"]
+  abort "No og_image in _config.yml." unless og_image
+  png = File.expand_path(og_image.delete_prefix("/"))
+  Dir.chdir("assets/images/source") do
+    sh "pdflatex -interaction=nonstopmode -halt-on-error social-card.tex"
+    sh "inkscape social-card.pdf --export-type=png --export-width=1200 --export-height=630 " \
+       "--export-background=#252a34 --export-png-color-mode=RGB_8 --export-filename=#{png}"
+  end
+  puts "Wrote #{og_image} (#{File.size(png) / 1024} KB)"
 end
 
 namespace :proof do
