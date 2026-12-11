@@ -12,7 +12,8 @@ error stops the build.
 
 - One entry per source: `key`, `author` ("Last, First"), `short` (used in citations), `title`,
   optional `short_title`, `year`, optional `series` and `edition`, `publisher`, `url`.
-- Optional `reading: true` lists the source under "Currently reading" on the home page; delete the line
+- Optional `reading: true` lists the source under "Currently reading" on the home page, in the order of
+  this file, so move an entry up to list it first (nothing else depends on the order). Delete the line
   when I finish the book. With none set, the home page leaves that section out.
 - Check the details against the publisher's or author's page, not memory.
 - `/references/` lists every source; notes and posts list only those they cite.

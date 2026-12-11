@@ -58,7 +58,7 @@ toc_sticky: true
   delete the field for no card). Cards take each section page's `title:` and `description:`, so keep
   those accurate. "Recently updated" lists notes and posts by `last_modified_at` (a post without one by
   its date) and leaves out a note without it. "Currently reading" is the sources with `reading: true` in
-  `_data/references.yml`.
+  `_data/references.yml`, in that file's order.
 - Quote a value containing a colon and indent with spaces: a front matter YAML error doesn't stop the
   build (it prints `Error: YAML Exception…` and builds the page without its front matter).
 
