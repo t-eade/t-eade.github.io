@@ -1,22 +1,28 @@
 {%- comment -%}
-  The section cards on the home page. Each card takes its title and one-line description from the
-  page at that url (its title: and description:), and its count from the site, so nothing here goes
-  stale. A url that matches no page stops the build.
+  The section cards on the home page and on /reference/. Each card takes its title and one-line
+  description from the page at that url (its title: and description:), and its count from the site,
+  so nothing here goes stale. A url that matches no page stops the build.
   home_groups lists the groups, separated by ";": a heading, "|", then the urls in order, separated
-  by spaces. A collection index page (one with collection:) counts its notes by status; other pages
-  get a count only if they have a branch below, and otherwise show none.
+  by spaces. Another page can pass its own list as groups=: /reference/ passes the urls in
+  reference: in _data/navigation.yml, with no heading and no "|". A collection index page (one with
+  collection:) counts its notes by status; other pages get a count only if they have a branch below,
+  and otherwise show none.
 {%- endcomment -%}
-{%- assign home_groups = "Notes|/category-theory/ /algebra/ /geometry/;Writing|/blog/ /exercises/;Reference|/glossary/ /notation/ /references/" | split: ";" -%}
+{%- assign home_groups = include.groups | default: "Notes|/category-theory/ /algebra/ /geometry/;Writing|/blog/ /exercises/;Reference|/glossary/ /notation/ /references/" | split: ";" -%}
 <div class="home-groups">
 {%- for group in home_groups %}
   {%- assign group_parts = group | split: "|" %}
   <section class="home-group">
+    {%- if group_parts.size > 1 %}
     <h2 class="home-group__title">{{ group_parts[0] }}</h2>
-    <div class="home-cards">
     {%- assign group_urls = group_parts[1] | split: " " %}
+    {%- else %}
+    {%- assign group_urls = group_parts[0] | split: " " %}
+    {%- endif %}
+    <div class="home-cards">
     {%- for url in group_urls %}
       {%- assign card = site.pages | where: "url", url | first %}
-      {%- unless card %}{{ "Home page section " | append: url | append: " matches no page (_includes/home/sections.html)" | build_error }}{% endunless %}
+      {%- unless card %}{{ "Section card " | append: url | append: " matches no page (_includes/home/sections.html)" | build_error }}{% endunless %}
       <a class="home-card" href="{{ card.url | relative_url }}">
         <span class="home-card__title">{{ card.title | escape }}</span>
         <span class="home-card__desc">{{ card.description | escape }}</span>

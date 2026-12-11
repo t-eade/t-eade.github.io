@@ -22,6 +22,9 @@ through the textbooks, with definitions, theorems, proofs and worked exercises.
 - **References**: the books cited, with links.
 - **Tags**: posts grouped by topic.
 
+The menu keeps to the three collections, the Blog and a Reference page, which gathers Glossary,
+Notation, References and Tags. About, Exercises and the reference pages are also linked in the footer.
+
 Each note shows a status (stub, in progress or complete) and a list of recent changes.
 
 ## Built with
@@ -41,6 +44,7 @@ Each note shows a status (stub, in progress or complete) and a list of recent ch
 _algebra/, _geometry/, _category-theory/   notes (one collection each)
 _posts/                  blog posts (YYYY-MM-DD-slug.md)
 _data/                   glossary, notation (also defines the MathJax macros), references, navigation
+                         (the menu, the Reference page's cards and the footer links)
 _includes/, _layouts/    citations, glossary terms, status badges, recent changes, the note pager
 _plugins/build_error.rb  stops the build on invalid front matter
 assets/css/custom.css    box styles, numbering and every colour

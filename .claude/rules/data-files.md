@@ -45,5 +45,17 @@ error stops the build.
 
 ## `navigation.yml`
 
-`main:` is the top menu, in order (`title`, `url`). Add an entry for each new top-level page. The
-reference pages sit together: Glossary, Notation, References, then Tags.
+Three lists, each in order:
+
+- `main:` is the top menu (`title`, `url`): Category Theory, Algebra, Geometry, Blog, Reference. Keep
+  it to the content sections, the Blog and the Reference page; the theme has no dropdowns, and moves
+  items that don't fit behind its menu button (all five fit down to about 880 px).
+- `reference:` is the cards on `/reference/` (`url` only; each card takes its page's `title:`,
+  `description:` and count, through `_includes/home/sections.html`): Glossary, Notation, References,
+  Tags. A url that matches no page stops the build.
+- `footer:` is the row of links above the licence line on every page (`title`, `url`): About,
+  Exercises, then the reference pages in the same order.
+
+Every top-level page must be linked from one of these or from the home page: a new section goes in
+`main:` (and the home page's `home_groups`), a new reference page in `reference:` and `footer:`,
+anything else in `footer:`.

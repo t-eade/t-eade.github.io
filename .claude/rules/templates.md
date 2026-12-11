@@ -71,6 +71,8 @@ message. The status and recent-changes includes already use it.
 - A new collection needs a `collections:` entry and a `defaults:` entry setting `layout: content`.
 - `author` is metadata only (`author_profile: false`); `copyright` is the footer name;
   `date_format: "%-d %B %Y"` gives British dates.
-- The licence line (notes CC BY 4.0, book material belongs to its authors) is the `<p>` at the top of
-  `_includes/footer/custom.html`.
+- `_includes/footer/custom.html` holds, in order: the site links (`footer:` in
+  `_data/navigation.yml`, styled as the theme's "Follow" row), the licence line (notes CC BY 4.0, book
+  material belongs to its authors) and the `site.js` tag. The theme's own footer (Follow, copyright)
+  comes after it.
 - No new gems, plugins or JS libraries without asking me first.

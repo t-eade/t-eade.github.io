@@ -1,3 +1,14 @@
+{% comment %} Site links: footer: in _data/navigation.yml. {% endcomment %}
+{%- if site.data.navigation.footer %}
+<nav class="footer-nav" aria-label="Site links">
+  <ul>
+  {%- for link in site.data.navigation.footer %}
+    <li><a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a></li>
+  {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
+
 <p class="page__footer-copyright">My notes and posts are my own work, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>. Book material quoted or paraphrased here, such as definitions and exercises, belongs to its authors and is not covered by this licence.</p>
 
 {% comment %} Link flash, glossary tooltips, collapsible proofs and equation references: see the comments in site.js. {% endcomment %}

@@ -1,10 +1,5 @@
+# main: the top menu, in order. The theme hides items that don't fit behind its menu button.
 main:
-  - title: "About"
-    url: /about/
-
-  - title: "Blog"
-    url: /blog/
-
   - title: "Category Theory"
     url: /category-theory/
 
@@ -13,6 +8,24 @@ main:
 
   - title: "Geometry"
     url: /geometry/
+
+  - title: "Blog"
+    url: /blog/
+
+  - title: "Reference"
+    url: /reference/
+
+# reference: the cards on /reference/, in order. Each card takes its page's title: and description:.
+reference:
+  - url: /glossary/
+  - url: /notation/
+  - url: /references/
+  - url: /tags/
+
+# footer: the links at the foot of every page (_includes/footer/custom.html), in order.
+footer:
+  - title: "About"
+    url: /about/
 
   - title: "Exercises"
     url: /exercises/

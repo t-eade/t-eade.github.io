@@ -143,7 +143,9 @@ The section numbering relies on MathJax internals (its tags object and startup h
     \Verb!{{ "message" | build_error }}!, that stops the build with that message (shown as
     ``Liquid Exception: \ldots''). Use it for any front matter an include can't render, and name the
     page in the message.
-  \item \textbf{Site settings}: \Verb|_config.yml| (author, footer, date format, defaults).
+  \item \textbf{Site settings}: \Verb|_config.yml| (author, footer GitHub link, date format, defaults).
+    The menu, the Reference page's cards and the footer's site links are in
+    \Verb|_data/navigation.yml|.
   \item \textbf{This guide}: \Verb|docs/user-guide/|. When a feature is added or changed, update the guide
     and its examples, retest them, and rebuild the PDF with \Verb|bundle exec rake guide|.
 \end{itemize}
