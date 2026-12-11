@@ -16,6 +16,8 @@ the stack and local setup.
   and image. **Run it after every content or template change, before committing.** CI runs the same
   check (`rake proof:internal`) and a failure stops the deploy.
 - `bundle exec rake guide`: rebuild the user guide PDF (LuaLaTeX).
+- `bundle exec rake card`: rebuild the social preview card from its LaTeX source (pdflatex, Inkscape),
+  writing to the `og_image` path.
 - `bundle exec rake proof:external` also checks external links; the weekly workflow
   `.github/workflows/external-links.yml` runs it.
 - On Windows html-proofer needs libcurl: `ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl`.

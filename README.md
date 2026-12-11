@@ -47,7 +47,7 @@ assets/css/custom.css    box styles, numbering and every colour
 assets/js/site.js        tooltips, collapsible proofs, equation references
 assets/diagrams/         TikZ sources and their SVGs
 docs/user-guide/         the author's guide (LaTeX source and PDF)
-Rakefile                 link checks and the guide build
+Rakefile                 link checks, the guide build and the preview card
 _config.yml              site settings
 ```
 
@@ -82,6 +82,11 @@ Liquid includes handle citations and glossary terms. Everything is covered, with
 the [user guide (PDF)](docs/user-guide/user-guide.pdf); its source is in
 [docs/user-guide/](docs/user-guide/). Rebuild it with `bundle exec rake guide` (needs TeX Live with
 LuaLaTeX).
+
+The preview card for shared links is drawn in LaTeX
+([assets/images/source/social-card.tex](assets/images/source/social-card.tex)). Rebuild it with
+`bundle exec rake card` (needs pdflatex and Inkscape); it writes the PNG to the `og_image` path in
+`_config.yml`.
 
 ## Licence
 
