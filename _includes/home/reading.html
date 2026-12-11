@@ -1,0 +1,19 @@
+{%- comment -%}
+  "Currently reading" on the home page: a heading and every source in _data/references.yml with
+  reading: true, its title linked as on /references/, with a link to its entry there.
+  With no such source, the section is left out.
+{%- endcomment -%}
+{%- assign reading = site.data.references | where: "reading", true -%}
+{%- if reading.size > 0 %}
+<section class="home-column">
+  <h2 id="currently-reading">Currently reading</h2>
+  <ul class="home-reading">
+  {%- for r in reading %}
+    <li class="home-reading__item">
+      <a class="home-reading__title" href="{{ r.url | escape }}"><em>{{ r.short_title | default: r.title | escape }}</em></a>
+      <span class="home-reading__meta">{{ r.short | escape }} {{ r.year }} · <a href="{{ '/references/' | relative_url }}#ref-{{ r.key }}">in References</a></span>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

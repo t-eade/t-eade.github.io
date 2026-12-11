@@ -34,6 +34,8 @@ site description & \Verb|description: "..."| \\
 \Verb|content|; others: \Verb|single| & \Verb|layout: collection| \\
 \Verb|header.og_image| & any & image path & \Verb|/assets/images/social-card-2026.png| & \cref{sec:other} \\
 \Verb|search| & any & \Verb|false| & indexed & \Verb|search: false| \\
+\Verb|start_here| & home page & a permalink & no card & \cref{sec:home} \\
+\Verb|classes| & any & \Verb|wide| (no table-of-contents gutter) & none & home page \\
 \Verb|published| & posts & \Verb|false| & published & \Verb|published: false| \\
 \Verb|collection|, \Verb|entries_layout| & collection index pages & collection name; \Verb|list| & --- &
 see \Verb|algebra.md| \\
@@ -59,7 +61,8 @@ File & Entry format \\
 \Verb|section| and either \Verb|macro|, \Verb|tex|, optional \Verb|args|, \Verb|example|, or
 \Verb|convention|; plus \Verb|meaning| and optional \Verb|link|. \Cref{sec:notation}. \\
 \Verb|references.yml| & A list of \Verb|key|, \Verb|author|, \Verb|short|, \Verb|title|, optional
-\Verb|short_title|, \Verb|year|, optional \Verb|series| and \Verb|edition|, \Verb|publisher|, \Verb|url|.
+\Verb|short_title|, \Verb|year|, optional \Verb|series| and \Verb|edition|, \Verb|publisher|, \Verb|url|;
+optional \Verb|reading: true| for the home page's Currently reading (\cref{sec:home}).
 \Cref{sec:citations}. \\
 \Verb|navigation.yml| & \Verb|main:|, a list of \Verb|title| and \Verb|url|, in menu order.
 \Cref{sec:other}. \\

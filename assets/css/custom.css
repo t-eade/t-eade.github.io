@@ -760,3 +760,172 @@ a.reversefootnote {
     outline-offset: 2px;
     border-radius: 2px;
 }
+
+/* ------------------------------------ */
+/* Home page (index.md, _includes/home/) */
+/* ------------------------------------ */
+
+.home-welcome {
+    font-size: 1.05em;
+}
+
+/* "Start here": a card like the note pager's, with a purple edge */
+.home-start {
+    display: block;
+    margin: 1.5rem 0 2rem;
+    padding: 0.9rem 1.15rem;
+    background: color-mix(in srgb, var(--box-definition) var(--box-tint), transparent);
+    border: 1px solid var(--divider);
+    border-left: 5px solid var(--box-definition);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease-out;
+}
+
+.home-start:hover,
+.home-start:focus-visible,
+.home-card:hover,
+.home-card:focus-visible {
+    border-color: var(--box-definition);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.home-start:focus-visible,
+.home-card:focus-visible {
+    outline: 2px solid var(--box-definition);
+    outline-offset: 2px;
+}
+
+/* small capitals labels, as on the note pager */
+.home-start__label,
+.page__content .home-group__title {   /* .page__content beats the theme's h2 */
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.page__content .home-group__title {
+    margin-bottom: 0.6rem;
+}
+
+.home-start__title {
+    font-weight: bold;
+    font-size: 1.15em;
+}
+
+.home-start__status {
+    font-size: 0.7em;
+    vertical-align: 0.15em;
+}
+
+.home-start__summary {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+/* Section cards: as many columns as fit (three on a desktop), one on phones */
+.home-group {
+    margin-bottom: 1.5rem;
+}
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    gap: 0.9rem;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.8rem 1rem;
+    background: var(--pager-bg);
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease-out;
+}
+
+.home-card__title {
+    font-weight: bold;
+}
+
+.home-card__desc {
+    flex: 1;
+    font-size: 0.85em;
+    color: var(--text-muted);
+}
+
+.home-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.8rem;
+    margin-top: 0.3rem;
+    font-size: 0.75em;
+    color: var(--text-muted);
+}
+
+/* note counts by status, in the status badges' colours */
+.home-count--complete    { color: var(--box-proposition); }
+.home-count--in-progress { color: var(--box-example); }
+.home-count--stub        { color: var(--box-remark); }
+
+/* Recently updated and Currently reading: side by side on wide screens */
+.home-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0 2.5rem;
+    margin-top: 1rem;
+}
+
+.page__content .home-column h2 {
+    margin-top: 1rem;
+}
+
+.home-recent,
+.home-reading {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page__content .home-recent__item,
+.page__content .home-reading__item {
+    margin: 0 0 0.85rem;
+}
+
+.home-recent .status-badge {
+    font-size: 0.65em;
+    vertical-align: 0.15em;
+}
+
+.home-recent__meta,
+.home-reading__meta {
+    display: block;
+    font-size: 0.75em;
+    color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-start,
+    .home-card {
+        transition: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .home-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

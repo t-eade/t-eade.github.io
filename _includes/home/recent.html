@@ -1,0 +1,38 @@
+{%- comment -%}
+  "Recently updated" on the home page: notes and posts together, newest first, by
+  last_modified_at (a post without one by its date), each with its status badge if it has one.
+    {% include home/recent.html limit=5 %}
+  A note with no last_modified_at is left out: Jekyll gives undated collection documents the
+  build time as their date, which would put the note at the top on every build.
+  Each document gets a sort key "date|time|position", and the list is that key sorted, newest first.
+{%- endcomment -%}
+{%- assign recent_keys = "" | split: "" -%}
+{%- for d in site.documents -%}
+  {%- if d.collection == "posts" -%}{%- assign when = d.last_modified_at | default: d.date -%}{%- else -%}{%- assign when = d.last_modified_at -%}{%- endif -%}
+  {%- if when -%}
+    {%- assign position = forloop.index0 | prepend: "00000" | slice: -5, 5 -%}
+    {%- capture key %}{{ when | date: "%Y-%m-%d" }}|{{ d.date | date: "%s" }}|{{ position }}{% endcapture -%}
+    {%- assign recent_keys = recent_keys | push: key -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign recent_keys = recent_keys | sort | reverse -%}
+<ul class="home-recent">
+{%- for key in recent_keys limit: include.limit %}
+  {%- assign key_parts = key | split: "|" %}
+  {%- assign i = key_parts[2] | plus: 0 %}
+  {%- assign d = site.documents[i] %}
+  {%- if d.collection == "posts" %}
+    {%- assign where_label = "Blog" %}
+  {%- else %}
+    {%- assign where_url = "/" | append: d.collection | append: "/" %}
+    {%- assign where_page = site.pages | where: "url", where_url | first %}
+    {%- assign where_label = where_page.title | default: d.collection %}
+  {%- endif %}
+  {%- if d.collection == "posts" and d.last_modified_at == nil %}{% assign verb = "Posted" %}{% else %}{% assign verb = "Updated" %}{% endif %}
+  <li class="home-recent__item">
+    <a class="home-recent__title" href="{{ d.url | relative_url }}">{{ d.title | escape }}</a>
+    {%- if d.status %} {% include status-badge.html status=d.status path=d.path %}{% endif %}
+    <span class="home-recent__meta">{{ where_label | escape }} · {{ verb }} <time datetime="{{ key_parts[0] }}">{{ key_parts[0] | date: site.date_format }}</time></span>
+  </li>
+{%- endfor %}
+</ul>

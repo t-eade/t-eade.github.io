@@ -67,6 +67,7 @@ open, no console errors.
 | Notes | `_algebra/`, `_geometry/`, `_category-theory/` (collections sorted by `order`) |
 | Posts | `_posts/YYYY-MM-DD-slug.md` |
 | Top-level pages | root `*.md` and `_pages/`; add each to `_data/navigation.yml` |
+| Home page cards, recent list, reading list | `index.md` and `_includes/home/` |
 | Glossary, notation, references | `_data/glossary.yml`, `notation.yml`, `references.yml` |
 | Styles, every colour | `assets/css/custom.css` |
 | All site JavaScript | `assets/js/site.js` |

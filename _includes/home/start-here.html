@@ -1,0 +1,19 @@
+{%- comment -%}
+  The "Start here" card on the home page: the page whose url is start_here: in index.md's
+  front matter, with its title, summary and status badge. No start_here: means no card; a url that
+  matches no page stops the build (Jekyll adds "in index.md" to the message).
+{%- endcomment -%}
+{%- if page.start_here -%}
+{%- assign start_doc = site.documents | where: "url", page.start_here | first -%}
+{%- unless start_doc -%}{%- assign start_doc = site.pages | where: "url", page.start_here | first -%}{%- endunless -%}
+{%- unless start_doc -%}
+  {%- capture start_problem %}start_here: "{{ page.start_here }}" matches no page: use a permalink such as /category-theory/category-theory-basics/{% endcapture -%}
+  {{- start_problem | build_error -}}
+{%- endunless -%}
+<a class="home-start" href="{{ start_doc.url | relative_url }}">
+  <span class="home-start__label">Start here</span>
+  <span class="home-start__title">{{ start_doc.title | escape }}</span>
+  {%- if start_doc.status %} <span class="home-start__status">{% include status-badge.html status=start_doc.status path=start_doc.path %}</span>{% endif %}
+  <span class="home-start__summary">{{ start_doc.excerpt | default: start_doc.description | strip_html | strip | escape }}</span>
+</a>
+{%- endif -%}

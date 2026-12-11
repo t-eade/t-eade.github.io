@@ -6,6 +6,7 @@
 #   title        full title
 #   short_title  optional: shorter title for style="title" citations
 #   year, series (optional), edition (optional), publisher, url
+#   reading      optional: true lists the source under "Currently reading" on the home page
 #
 # Checked December 2026: aluffi against Google Books (the AMS pages refused automated requests);
 # vakil against Princeton University Press, with the subtitle from Vakil's homepage;
@@ -14,6 +15,7 @@
 - key: aluffi
   author: "Aluffi, Paolo"
   short: "Aluffi"
+  reading: true
   title: "Algebra: Chapter 0"
   year: 2009
   series: "Graduate Studies in Mathematics, vol. 104"
@@ -23,6 +25,7 @@
 - key: vakil
   author: "Vakil, Ravi"
   short: "Vakil"
+  reading: true
   title: "The Rising Sea: Foundations of Algebraic Geometry"
   short_title: "The Rising Sea"
   year: 2025

@@ -53,6 +53,12 @@ toc_sticky: true
   `exercises` if it works through a textbook exercise: `/exercises/` lists posts by that tag.
 - **`mathjax: false`** is set on pages with no maths (home, About, Blog, index pages, Tags, 404…).
   Delete the line if the page gains maths.
+- **Home page** (`index.md`): only the welcome is typed; the rest comes from `_includes/home/`.
+  `start_here:` is the permalink of the "Start here" card (one that matches no page stops the build;
+  delete the field for no card). Cards take each section page's `title:` and `description:`, so keep
+  those accurate. "Recently updated" lists notes and posts by `last_modified_at` (a post without one by
+  its date) and leaves out a note without it. "Currently reading" is the sources with `reading: true` in
+  `_data/references.yml`.
 - Quote a value containing a colon and indent with spaces: a front matter YAML error doesn't stop the
   build (it prints `Error: YAML Exception…` and builds the page without its front matter).
 

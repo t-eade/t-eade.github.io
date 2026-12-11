@@ -1,35 +1,38 @@
 ---
 layout: single
 title: Mathematical Journey
-description: "A public notebook recording my study of algebra, topology, differential geometry and algebraic geometry."
+description: "A public notebook of my study of algebra, geometry and category theory, written as I learn."
 permalink: /
+start_here: /category-theory/category-theory-basics/   # the "Start here" card: any page's permalink
+classes: wide   # no table of contents gutter, so the cards get the full width
 mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 
-A public notebook recording my study of algebra, topology, differential geometry and algebraic geometry.
+{% comment %}
+  Everything below the welcome is generated: the includes in _includes/home/ explain where each part
+  comes from. "Currently reading" lists the sources with reading: true in _data/references.yml.
+{% endcomment %}
 
-## About
+<div class="home-welcome" markdown="1">
 
-This site contains:
+Welcome to my mathematical notebook. This is a public record of my study of algebra, geometry and
+category theory, written as I learn it, mostly while working through textbooks. Most pages are
+learning notes rather than polished expositions, and many are unfinished: the badge on each note says
+how far along it is.
 
-- Reading notes
-- Expository articles
-- Problem solutions
-- Mathematical reflections
+</div>
 
-## Current Reading
+{% include home/start-here.html %}
 
-- Aluffi - Algebra: Chapter 0
-- Vakil - Foundations of Algebraic Geometry
+{% include home/sections.html %}
 
-## Explore
+<div class="home-columns">
+<section class="home-column" markdown="1">
 
-- [Blog](/blog/)
-- [Category Theory](/category-theory/)
-- [About](/about/)
+## Recently updated
 
-## Recent Posts
+{% include home/recent.html limit=5 %}
 
-{% for post in site.posts limit:5 %}
-- [{{ post.title }}]({{ post.url | relative_url }})
-{% endfor %}
+</section>
+{% include home/reading.html %}
+</div>
