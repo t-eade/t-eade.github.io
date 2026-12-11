@@ -135,9 +135,7 @@ $$
 
 ### Examples
 
-<div class="example" id="ex-cat-set" markdown="1">
-
-**$\cat{Set}$**
+<div class="example" id="ex-cat-set" data-title="Category of Sets" markdown="1">
 
 Probably the most familiar and easiest to reconcile this concept with. The category $\cat{Set}$ has ordinary sets as its objects, and 
 set functions as its morphisms. Clearly, it is a category as every set $X\in\cat{Set}$ has endomorphism 
@@ -173,9 +171,7 @@ $$
 This is a nice, easy example to wrap your head around. In this category, the {% include term.html key="isomorphism" text="isomorphisms" %} are precisely the bijections 
 between sets and the structure being preserved by these isomorphisms is the cardinality.
 
-<div class="example" id="ex-cat-grp" markdown="1">
-
-**$\cat{Grp}$**
+<div class="example" id="ex-cat-grp" data-title="Category of Groups" markdown="1">
 
 The category $\cat{Grp}$ has as objects all groups, and for groups $G,H$ the morphisms are the group homomorphisms:
 
@@ -221,7 +217,7 @@ The group structure is already part of each object, but the *morphisms* are what
 of $\cat{Grp}$ precisely when it respects the group operations. This is a first hint that, in category theory, mathematical 
 structures are characterised by the way they map to one another.
 
-<div class="example" id="ex-cat-poset" data-title="Posets" markdown="1">
+<div class="example" id="ex-cat-poset" data-title="Posets as Categories" markdown="1">
 
 Let $(S,\leq)$ be a partially ordered set. This means that $\leq$ represents a relation on $S$ that is
 
@@ -241,9 +237,7 @@ Notice that in this example, we never actually use the antisymmetry property. If
 
 We will give a few more important examples before moving on to exercises.
 
-<div class="example" id="ex-cat-list" markdown="1">
-
-**Some more examples**
+<div class="example" id="ex-cat-list" data-title="More examples" markdown="1">
 
  - $\cat{Ab}$: Abelian groups with group homomorphisms. This is a {% include term.html key="full-subcategory" %} of $\cat{Grp}$.
  - $\cat{Ring}$: Rings with ring homomorphisms. Also important is the category $\cat{CRing}$ of commutative rings, a full subcategory of $\cat{Ring}$.
