@@ -6,8 +6,10 @@ toc: true
 toc_sticky: true
 excerpt: "Definitions, examples and constructions, following Aluffi, Vakil and Riehl."
 status: in-progress
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-12
 changes:
+  - date: 2026-12-12
+    note: Stated the associativity and subcategory conditions in full, and completed the proof for isomorphisms of groups
   - date: 2026-12-09
     note: Added posets and the subcategory definition
 order: 1
@@ -21,6 +23,7 @@ class="diagram-small">
 </figure> -->
 
 ## Why Categories?
+
 *"Who? What? Where? When? Why? How?"* I believe this is the checklist drilled into a lot of students from a young age with the intention
 of shaping how they process new information. So let's apply these questions to category theory.
 
@@ -56,13 +59,20 @@ First and foremost, we need to define what a category is.
 
 A category $\cat{C}$ consists of a collection of *objects*, denoted $\obj(\cat{C})$ and for any two objects 
 $X,Y\in\obj(\cat C)$ a set of *morphisms* $\Mor_{\cat C}(X,Y)$. For any $X,Y,Z\in\obj(\cat C)$, we must have an
-associative operator 
+operator 
  
 $$
 \circ:\Mor_{\cat C}(Y,Z)\times\Mor_{\cat C}(X,Y)\rightarrow\Mor_{\cat C}(X,Z)
 $$
 
-we call the *composition* operator. For each object $A\in\obj(\cat C)$, there is always an *identity* morphism 
+we call the *composition* operator, which is associative: for any $f\in\Mor_{\cat C}(W,X)$, $g\in\Mor_{\cat C}(X,Y)$ and
+$h\in\Mor_{\cat C}(Y,Z)$,
+
+$$
+h\circ(g\circ f)=(h\circ g)\circ f.
+$$
+
+For each object $A\in\obj(\cat C)$, there is always an *identity* morphism 
 $\id_A\in\Mor_{\cat C}(A,A)$ with 
 
 $$
@@ -107,23 +117,27 @@ $$
 $$
 
 <span id="def-isomorphism"></span>For a given category $\cat C$, a morphism $f\in\Mor(X,Y)$ is said to be an *isomorphism* if there exists some morphism $g\in\Mor(Y,X)$
-such that $g\circ f=\id_X$ and $f\circ g=\id_Y$. We allow 
+such that $g\circ f=\id_X$ and $f\circ g=\id_Y$. We let 
 
 $$
 \Aut_{\cat C}(X)\subseteq\End_{\cat C}(X)
 $$
 
-to be the subset of isomorphisms on the object $X\in\cat C$ to itself, called the *automorphism group* of $X$.
+be the subset of isomorphisms on the object $X\in\cat C$ to itself. This is a group under composition. Composition is
+associative by definition, and $\id_X$ is an isomorphism (it is its own inverse). If $f,g\in\Aut(X)$ have inverses $f'$
+and $g'$, then $f'\circ g'$ is an inverse of $g\circ f$ by associativity, and $f$ is an inverse of $f'$, so
+$\Aut(X)$ is closed under composition and inverses. We call it the *automorphism group* of $X$.
 
 <div class="definition" id="def-subcategory" data-title="Subcategory" markdown="1">
 
 A category $\cat{A}$ is a *subcategory* of some category $\cat B$ if $\obj(\cat A)$ is a subcollection of $\obj(\cat B)$ and for any $X,Y\in\cat A$ we have
 
 $$
-\Mor_{\cat A}(X,Y)\subseteq\Mor_{\cat B}(X,Y).
+\Mor_{\cat A}(X,Y)\subseteq\Mor_{\cat B}(X,Y),
 $$
 
-Composition and identities are inherited from $\cat B$.
+such that $\id_X\in\Mor_{\cat A}(X,X)$ for every $X\in\cat A$, and $g\circ f\in\Mor_{\cat A}(X,Z)$ whenever
+$f\in\Mor_{\cat A}(X,Y)$ and $g\in\Mor_{\cat A}(Y,Z)$. Composition and identities are then inherited from $\cat B$.
 
 The subcategory $\cat A$ is *full* if
 
@@ -168,8 +182,7 @@ $$
 
 [^assoc-set]: Here $f\in\Mor_{\cat{Set}}(W,X)$, $g\in\Mor_{\cat{Set}}(X,Y)$ and $h\in\Mor_{\cat{Set}}(Y,Z)$, and the equation holds for every $x\in W$.
 
-This is a nice, easy example to wrap your head around. In this category, the {% include term.html key="isomorphism" text="isomorphisms" %} are precisely the bijections 
-between sets and the structure being preserved by these isomorphisms is the cardinality.
+This is a nice, easy example to wrap your head around. In this category, the {% include term.html key="isomorphism" text="isomorphisms" %} are precisely the bijections between sets, so two sets are isomorphic exactly when they have the same cardinality.
 
 <div class="example" id="ex-cat-grp" data-title="Category of Groups" markdown="1">
 
@@ -201,6 +214,9 @@ $$
     \phi\inv(ab)&=\phi\inv(\phi(\phi\inv(a))\cdot\phi(\phi\inv(b)))\\&=\phi\inv(\phi(\phi\inv(a)\phi\inv(b)))\\&=\phi\inv(a)\phi\inv(b).
 \end{split}
 $$
+
+So $\phi\inv$ is a morphism of $\cat{Grp}$ and is an inverse of $\phi$. Conversely, if $\phi$ has an inverse morphism
+$\psi:H\then G$, then $\psi$ is in particular an inverse function of $\phi$, so $\phi$ is bijective.
 
 </details>
 
@@ -245,7 +261,7 @@ We will give a few more important examples before moving on to exercises.
  - $\cat{Mod}_R$: Modules over a ring $R$ with module homomorphisms. This generalises $\cat{Ab}$ (set $R=\Z$) and $\cat{Vect}_k$ (set $R=k$).
  - $\cat{Top}$: Topological spaces with continuous maps.
  - $\cat{TMan}$: Topological manifolds with continuous maps.
- - $\cat{SmMan}$: Smooth manifolds and smooth maps.
+ - $\cat{Man}$: Smooth manifolds and smooth maps.
 
 </div>
 
