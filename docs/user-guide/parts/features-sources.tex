@@ -47,7 +47,7 @@ Entries live in \Verb|_data/glossary.yml|. The example file \Verb|glossary-entry
   \begin{itemize}
     \item \textbf{A key that isn't in the glossary stops the build}, naming the key and the page:
 \begin{errout}
-Liquid Exception: Unknown glossary key "modules" in _algebra/rings.md: add it to _data/glossary.yml in <site>/_algebra/rings.md
+Liquid Exception: Unknown glossary key "modules" in _rings/ring-basics.md: add it to _data/glossary.yml in <site>/_rings/ring-basics.md
 \end{errout}
       This happens inside an HTML comment too, because Liquid still runs there: add the entry, or
       leave the include out of an unfinished section until the term exists.
@@ -59,9 +59,9 @@ Liquid Exception: Unknown glossary key "modules" in _algebra/rings.md: add it to
       Write \Verb|it''s|. The same applies to \Verb|notation.yml| and \Verb|references.yml|.
     \item \textbf{A wrong \Verb|link|} fails the proof on the glossary page:
 \begin{errout}
-* At ./_site/glossary/index.html:331:
+* At ./_site/glossary/index.html:311:
 
-  internally linking to /algebra/modules/#def-modules; the file exists, but the hash 'def-modules' does not
+  internally linking to /algebra/rings/modules/#def-modules; the file exists, but the hash 'def-modules' does not
 \end{errout}
   \end{itemize}
 \end{pitfall}
@@ -129,7 +129,7 @@ The example file \Verb|reference-entry.yml| (the URL is a placeholder):
     \item \textbf{An unknown key} builds, and shows ``⚠ unknown source: alufi'' on the page, but fails the
       proof:
 \begin{errout}
-* At ./_site/algebra/modules/index.html:321:
+* At ./_site/algebra/rings/modules/index.html:313:
 
   internally linking to #ref-unknown-alufi; the file exists, but the hash 'ref-unknown-alufi' does not
 \end{errout}
@@ -141,7 +141,7 @@ Liquid Exception: Could not locate the included file 'cite.htm' in any of ["<sit
 \end{errout}
     \item \textbf{An unclosed tag} (\Verb|{% include cite.html key="aluffi" %.|) stops the build:
 \begin{errout}
-Liquid Exception: Liquid syntax error (line 12): Tag '{%' was not properly terminated with regexp: /\%\}/ in <site>/_algebra/modules.md
+Liquid Exception: Liquid syntax error (line 1): Tag '{%' was not properly terminated with regexp: /\%\}/ in <site>/_rings/modules.md
 \end{errout}
   \end{itemize}
 \end{pitfall}

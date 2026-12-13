@@ -1,6 +1,7 @@
 ---
 paths:
-  - "_algebra/**"
+  - "_groups/**"
+  - "_rings/**"
   - "_algebraic-geometry/**"
   - "_differential-geometry/**"
   - "_category-theory/**"
@@ -24,8 +25,8 @@ A note:
 
 ```yaml
 ---
-title: Rings
-permalink: /algebra/rings/
+title: Ring Basics
+permalink: /algebra/rings/ring-basics/
 excerpt: "One plain-text sentence, no $...$ maths."
 status: stub                   # stub | in-progress | complete
 last_modified_at: YYYY-MM-DD   # update whenever the page changes

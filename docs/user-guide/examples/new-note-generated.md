@@ -1,13 +1,13 @@
 ---
 layout: content
-title: "Rings and Ideals"
-permalink: /algebra/rings-and-ideals/
+title: "Ideals"
+permalink: /algebra/rings/ideals/
 toc: true
 toc_sticky: true
 excerpt: "PLACEHOLDER: one plain-text sentence saying what this note covers, no maths."
 status: stub
-last_modified_at: 2026-12-10
-order: 3
+last_modified_at: 2026-12-13
+order: 2
 ---
 
 PLACEHOLDER: an introductory paragraph.

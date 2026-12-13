@@ -29,7 +29,7 @@ HELP = <<~TEXT
   Collections: %<collections>s
 
   Examples:
-    ruby _scripts/new.rb note algebra "Rings and Ideals"
+    ruby _scripts/new.rb note rings "Ideals"
     ruby _scripts/new.rb note algebraic-geometry "Affine Varieties" --order 2
     ruby _scripts/new.rb post "Units in a Product of Rings" --tag rings --tag exercises
     ruby _scripts/new.rb collection "Topology"
@@ -311,7 +311,7 @@ kind = positional.shift
 case kind
 when "note"
   collection = positional.shift
-  fail_with("give a collection and a title: ruby _scripts/new.rb note algebra \"Rings and Ideals\".") if collection.nil?
+  fail_with("give a collection and a title: ruby _scripts/new.rb note rings \"Ideals\".") if collection.nil?
   unless collections.include?(collection)
     fail_with("unknown collection \"#{collection}\". Use one of: #{collections.join(', ')}.")
   end

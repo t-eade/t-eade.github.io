@@ -42,8 +42,9 @@ Each note shows a status (stub, in progress or complete) and a list of recent ch
 ## Repository layout
 
 ```
-_algebra/, _category-theory/,                notes (one collection each); the two
-_algebraic-geometry/, _differential-geometry/  geometry ones are listed on /geometry/ (geometry.md)
+_groups/, _rings/, _category-theory/,        notes (one collection each); the algebra ones
+_algebraic-geometry/, _differential-geometry/  are listed on /algebra/ (algebra.md), the geometry
+                                              ones on /geometry/ (geometry.md)
 _posts/                  blog posts (YYYY-MM-DD-slug.md)
 _data/                   glossary, notation (also defines the MathJax macros), references, navigation
                          (the menu, the Reference page's cards and the footer links)

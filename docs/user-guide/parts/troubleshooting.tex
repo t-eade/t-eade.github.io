@@ -13,35 +13,35 @@ Message or symptom & Cause & Fix \\
 \midrule
 \endhead
 \multicolumn{3}{@{}l}{\textbf{The build stops}} \\[2pt]
-\Verb|Liquid Exception: Placeholder text left in _algebra/rings-and-ideals.md: fill in or delete every "PLACEHOLDER:"| &
+\Verb|Liquid Exception: Placeholder text left in _rings/ideals.md: fill in or delete every "PLACEHOLDER:"| &
 \Verb|PLACEHOLDER:| text from \Verb|new.rb| is still in the page. & Write those parts, or delete them
 (\cref{sec:new-command}). \\
-\Verb|Liquid Exception: Unknown status "draft" in _algebra/modules.md: use stub, in-progress or complete| &
+\Verb|Liquid Exception: Unknown status "draft" in _rings/modules.md: use stub, in-progress or complete| &
 \Verb|status:| isn't one of the three values. & Use \Verb|stub|, \Verb|in-progress| or \Verb|complete|
 (\cref{sec:status}). \\
-\Verb|Liquid Exception: A change in _algebra/modules.md needs both a date and a note| & A
+\Verb|Liquid Exception: A change in _rings/modules.md needs both a date and a note| & A
 \Verb|changes:| entry lacks \Verb|date| or \Verb|note|. & Add the missing field (\cref{sec:changes}). \\
 \Verb|Liquid Exception: The newest change in ... (2026-12-11) is later than its last_modified_at or date (2026-12-10): update last_modified_at| &
 A change is dated after \Verb|last_modified_at| (or a post's date). & Set \Verb|last_modified_at| to at
 least the change's date. \\
 \Verb|Liquid Exception: Could not locate the included file 'cite.htm' ...| & A typo in an include's
 name. & \Verb|cite.html|, \Verb|term.html|. \\
-\Verb|Liquid Exception: Liquid syntax error (line 12): Tag '{%' was not properly terminated ...| & An
+\Verb|Liquid Exception: Liquid syntax error (line 1): Tag '{%' was not properly terminated ...| & An
 unclosed \Verb|{% ... %}|, or a stray \Verb|{%| in the text or maths. & Close the tag; don't write
 \Verb|{%| in TeX. \\
 \Verb|(<site>/_data/glossary.yml): did not find expected key while parsing a block mapping at line 50 column 3 (Psych::SyntaxError)| &
 Invalid YAML in a data file, typically an apostrophe in single quotes. & Write \Verb|''| for an
 apostrophe; check the line given (\cref{sec:glossary}). \\
-\Verb|Liquid Exception: Unknown glossary key "modules" in _algebra/rings.md: add it to _data/glossary.yml| &
+\Verb|Liquid Exception: Unknown glossary key "modules" in _rings/ring-basics.md: add it to _data/glossary.yml| &
 A \Verb|term.html| key that isn't in \Verb|glossary.yml|, even in an HTML comment. & Fix the key or add the
 entry (\cref{sec:glossary}). \\[4pt]
 \multicolumn{3}{@{}l}{\textbf{The build continues, but the output is wrong}} \\[2pt]
-\Verb|Error: YAML Exception reading <site>/_algebra/modules.md: ... mapping values are not allowed in this context| &
+\Verb|Error: YAML Exception reading <site>/_rings/modules.md: ... mapping values are not allowed in this context| &
 An unquoted colon in a front matter value. The page is built without its front matter. & Quote the
 value (\cref{sec:yaml-mistakes}). \\
 \Verb|Error: YAML Exception reading ...: found a tab character that violates indentation| & A tab in the
 front matter. & Indent with spaces. \\
-\Verb|Sort warning: 'order' not defined in _algebra/modules.md| & No \Verb|order|, or the front matter
+\Verb|Sort warning: 'order' not defined in _rings/modules.md| & No \Verb|order|, or the front matter
 was lost to a YAML error. & Add \Verb|order|; check for \Verb|Error:| lines. \\
 \Verb|Conflict: The following destination is shared by multiple files.| & Two pages have the same
 \Verb|permalink|; one replaces the other. & Give each a unique permalink. \\
@@ -50,13 +50,13 @@ A new post is missing from the site, with no message. & Its date is in the futur
 \multicolumn{3}{@{}l}{\textbf{The proof fails}} \\[2pt]
 \Verb|internally linking to #def-modul; the file exists, but the hash 'def-modul' does not| & A link
 to an id that doesn't exist on that page. & Fix the id or the link (\cref{sec:box-links}). \\
-\Verb|internally linking to /algebra/group/#def-group, which does not exist| & A link to a page that
+\Verb|internally linking to /algebra/groups/group-basic/#def-group, which does not exist| & A link to a page that
 doesn't exist. & Fix the permalink. \\
 \Verb|internally linking to #ref-unknown-alufi; ...| & A citation with an unknown key. & Fix the key, or
 add the source (\cref{sec:citations}). \\
 \Verb|internally linking to /tags/#modules; the file exists, but the hash 'modules' does not| & A note
 has \Verb|tags|. & Remove them: tags are for posts (\cref{sec:tags}). \\
-\Verb|internally linking to /algebra/modules/#def-modules| at \Verb|./_site/glossary/index.html| & A
+\Verb|internally linking to /algebra/rings/modules/#def-modules| at \Verb|./_site/glossary/index.html| & A
 wrong \Verb|link| in \Verb|glossary.yml| (or \Verb|notation.yml|). & Fix the link. \\
 \Verb|image /assets/diagrams/svg/posts/sym-diff.svg does not have an alt attribute| & An image without
 \Verb|alt|. & Add a plain description (\cref{sec:diagrams}). \\

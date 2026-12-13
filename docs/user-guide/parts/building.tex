@@ -30,12 +30,12 @@ checks on \Verb|_site|. A good run ends:
 
 \begin{errout}
 Checking 86 internal links
-Checking internal link hashes in 21 files
-Ran on 21 files!
+Checking internal link hashes in 22 files
+Ran on 24 files!
 
 HTML-Proofer finished successfully.
-Opening 21 pages in msedge.exe ...
-Browser check finished: no MathJax errors, (???) or script errors on 21 pages.
+Opening 22 pages in msedge.exe ...
+Browser check finished: no MathJax errors, (???) or script errors on 22 pages.
 \end{errout}
 
 \textbf{The link check} (html-proofer) reads the HTML Jekyll wrote. It checks:
@@ -63,13 +63,13 @@ Each problem is one line, naming the page, the \Verb|##| section and the TeX. On
 with one of each mistake:
 
 \begin{errout}
-Opening 21 pages in msedge.exe ...
-/algebra/groups/: script error: Uncaught TypeError: Cannot read properties of undefined (reading 'content') (/assets/js/main.min.js:8)
-/algebra/rings/: unknown macro \Morr in section "Errors": \Morr(X,Y)
-/algebra/rings/: \eqref shows (???) in section "Errors", label not on this page: \eqref{eq:nowhere}
-/algebra/rings/: MathJax error in section "Errors": Double exponent: use braces to clarify: x^1^2
-/algebra/rings/: maths shown as plain text in section "Errors" (often an unclosed brace): \[\frac{1}{2\]
-/algebra/rings/: maths shown as plain text in section "Errors" (often an unclosed brace): $\frac{1}{2$ and then more text.
+Opening 22 pages in msedge.exe ...
+/algebra/groups/group-basics/: script error: Uncaught TypeError: Cannot read properties of undefined (reading 'content') (/assets/js/main.min.js:8)
+/algebra/rings/ring-basics/: unknown macro \Morr in section "Errors": \Morr(X,Y)
+/algebra/rings/ring-basics/: MathJax error in section "Errors": Double exponent: use braces to clarify: x^1^2
+/algebra/rings/ring-basics/: \eqref shows (???) in section "Errors", label not on this page: \eqref{eq:nowhere}
+/algebra/rings/ring-basics/: maths shown as plain text in section "Errors" (often an unclosed brace): \[\frac{1}{2\]
+/algebra/rings/ring-basics/: maths shown as plain text in section "Errors" (often an unclosed brace): $\frac{1}{2$ and then more text.
 /notation/: MathJax error in section "Algebra": You can't use 'macro parameter character #' in math mode: \GL_n(k)
 Browser check found 7 problems.
 \end{errout}

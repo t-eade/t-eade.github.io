@@ -3,7 +3,7 @@
     tex: '\operatorname{Ann}'
     example: '\Ann_R(M)'
     meaning: 'The annihilator of an $R$-module $M$.'
-    link: /algebra/modules/#def-module
+    link: /algebra/rings/modules/#def-module
 
   - section: algebra
     macro: gen

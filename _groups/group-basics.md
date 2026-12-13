@@ -1,7 +1,7 @@
 ---
 layout: content
-title: Groups
-permalink: /algebra/groups/
+title: Group Basics
+permalink: /algebra/groups/group-basics/
 excerpt: "Group definitions, group homomorphisms, the associated category, abelian groups, free groups, subgroups, quotient groups, Lagrange's theorem and group actions."
 status: stub
 last_modified_at: 2026-12-09

@@ -2,19 +2,19 @@
 
 \section{Write a new note}\label{sec:qs-note}
 
-A note is a page in one of the four collections. This walks through adding \emph{Rings and Ideals}
+A note is a page in one of the collections. This walks through adding \emph{Ideals}
 to the algebra notes, from nothing to the live page. Don't write front matter by hand: the
 \Verb|new.rb| command writes it (\cref{sec:new-command}).
 
 \begin{enumerate}[1.]
-  \item \textbf{Choose the collection}: \Verb|algebra|, \Verb|algebraic-geometry|,
+  \item \textbf{Choose the collection}: \Verb|groups|, \Verb|rings|, \Verb|algebraic-geometry|,
     \Verb|differential-geometry| or \Verb|category-theory|. Each collection's index page
-    (\Verb|/algebra/|, \Verb|/geometry/algebraic-geometry/| and so on) lists its notes in \Verb|order|.
+    (\Verb|/algebra/rings/|, \Verb|/geometry/algebraic-geometry/| and so on) lists its notes in \Verb|order|.
   \item \textbf{Create the note} from the repository root, in PowerShell or Git Bash:
 \begin{shell}
-ruby _scripts/new.rb note algebra "Rings and Ideals"
+ruby _scripts/new.rb note rings "Ideals"
 \end{shell}
-    It creates \Verb|_algebra/rings-and-ideals.md| with the permalink \Verb|/algebra/rings-and-ideals/|,
+    It creates \Verb|_rings/ideals.md| with the permalink \Verb|/algebra/rings/ideals/|,
     the next free \Verb|order|, \Verb|status: stub|, today's \Verb|last_modified_at|, a table of
     contents, and a skeleton with two \Verb|##| sections. It prints:
     \example{text}{new-note-output.txt}
@@ -24,7 +24,7 @@ ruby _scripts/new.rb note algebra "Rings and Ideals"
   \item \textbf{New terms, symbols or sources?} Add them to the data files: glossary
     (\cref{sec:glossary}), notation (\cref{sec:notation}) or references (\cref{sec:citations}).
   \item \textbf{Preview it} with \Verb|bundle exec jekyll serve| and open
-    \Verb|http://localhost:4000/algebra/rings-and-ideals/| (\cref{sec:building}). The preview shows
+    \Verb|http://localhost:4000/algebra/rings/ideals/| (\cref{sec:building}). The preview shows
     the page even while placeholders are left.
   \item \textbf{Run the proof:} \Verb|bundle exec rake proof|. It stops while any
     \Verb|PLACEHOLDER:| is left, and otherwise must end with \Verb|Browser check finished: no MathJax
@@ -32,9 +32,9 @@ ruby _scripts/new.rb note algebra "Rings and Ideals"
   \item \textbf{Look at the page} in the preview: the proof finds errors, not bad layout, so check the
     equation numbers, tooltips and proofs.
   \item \textbf{Commit and push.} The commit message is one plain sentence in the past tense, such as
-    ``Added the first notes on rings and ideals''. Pushing to \Verb|main| deploys: watch the run in
+    ``Added the first notes on ideals''. Pushing to \Verb|main| deploys: watch the run in
     the repository's Actions tab, and when it's green the note is live at
-    \Verb|https://t-eade.github.io/algebra/rings-and-ideals/|.
+    \Verb|https://t-eade.github.io/algebra/rings/ideals/|.
 \end{enumerate}
 
 The generated file, as the command writes it:

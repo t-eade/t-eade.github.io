@@ -84,7 +84,9 @@ message. The status, recent-changes and glossary-term includes already use it.
 - `exclude:` keeps `docs`, `README.md`, `Rakefile` and the LaTeX source folders out of the site.
 - A new collection needs a `collections:` entry and a `defaults:` entry setting `layout: content`;
   `ruby _scripts/new.rb collection` adds both, with its index page, menu item and home card (or, with
-  `--under geometry`, a `/geometry/…` permalink and a `note_collections:` entry in `geometry.md`).
+  `--under algebra` or `--under geometry`, a `/algebra/…` or `/geometry/…` permalink and a
+  `note_collections:` entry in `algebra.md` or `geometry.md`). Add the new folder to `paths:` in
+  `.claude/rules/content.md`.
 - `author` is metadata only (`author_profile: false`); `copyright` is the footer name;
   `date_format: "%-d %B %Y"` gives British dates.
 - `_includes/footer/custom.html` holds, in order: the site links (`footer:` in

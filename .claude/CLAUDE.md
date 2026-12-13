@@ -67,7 +67,7 @@ at the page: equation numbers are right, tooltips open, proofs fold.
 
 | What | Where |
 |------|-------|
-| Notes | `_algebra/`, `_algebraic-geometry/`, `_differential-geometry/`, `_category-theory/` (collections sorted by `order`; the geometry two are under `/geometry/`, a landing page in `geometry.md`) |
+| Notes | `_groups/`, `_rings/`, `_algebraic-geometry/`, `_differential-geometry/`, `_category-theory/` (collections sorted by `order`; the algebra ones are under `/algebra/`, a landing page in `algebra.md`, and the geometry ones under `/geometry/`, in `geometry.md`) |
 | Posts | `_posts/YYYY-MM-DD-slug.md` |
 | Top-level pages | root `*.md` and `_pages/`; link each from `_data/navigation.yml` (see the data-files rule) |
 | Menu, Reference page cards, footer links | `_data/navigation.yml` (`main:`, `reference:`, `footer:`) |

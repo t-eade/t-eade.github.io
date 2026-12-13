@@ -1,4 +1,4 @@
-Created _algebra/rings-and-ideals.md (order 3, live at /algebra/rings-and-ideals/ once published).
+Created _rings/ideals.md (order 2, live at /algebra/rings/ideals/ once published).
 
 Next:
   1. Replace every "PLACEHOLDER:": the excerpt, the introduction and the two sections.

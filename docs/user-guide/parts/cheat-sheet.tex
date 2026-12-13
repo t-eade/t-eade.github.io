@@ -7,17 +7,18 @@
 
 \subsubsection*{New note, post or collection}
 \begin{shell}
-ruby _scripts/new.rb note algebra "Rings and Ideals"
+ruby _scripts/new.rb note rings "Ideals"
 ruby _scripts/new.rb post "Title" --tag rings
 ruby _scripts/new.rb collection "Topology"
 ruby _scripts/new.rb collection "Riemann Surfaces" --under geometry
+ruby _scripts/new.rb collection "Homological Algebra" --under algebra
 \end{shell}
 Then replace every \Verb|PLACEHOLDER:|; the proof fails until you do.
 
 \subsubsection*{Note front matter}
 \begin{yamlcode}
 title: Modules
-permalink: /algebra/modules/
+permalink: /algebra/rings/modules/
 excerpt: "One plain sentence, no maths."
 status: stub          # stub | in-progress | complete
 last_modified_at: 2026-12-10
@@ -138,7 +139,7 @@ A field is a domain.[^field-domain]
 - key: ideal
   term: ideal
   short: 'Single quotes; it''s $I\subseteq R$ as in a note.'
-  link: /algebra/modules/#def-module
+  link: /algebra/rings/modules/#def-module
 \end{yamlcode}
 \Verb|_data/notation.yml|, under \Verb|entries:|:
 \begin{yamlcode}

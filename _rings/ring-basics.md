@@ -1,11 +1,11 @@
 ---
 layout: content
-title: Rings
-permalink: /algebra/rings/
+title: Ring Basics
+permalink: /algebra/rings/ring-basics/
 excerpt: "Ring definitions, polynomial rings, ring homomorphisms, the category of rings, products of rings, ideals, quotient rings and canonical decomposition."
 status: stub
 last_modified_at: 2026-12-09
-order: 2
+order: 1
 ---
 
 <!-- <figure class="diagram-figure">

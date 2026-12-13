@@ -1,6 +1,6 @@
 ---
 title: Modules
-permalink: /algebra/modules/
+permalink: /algebra/rings/modules/
 excerpt: "Modules over a ring, submodules, homomorphisms and quotients, following Aluffi."
 status: stub
 last_modified_at: 2026-12-10

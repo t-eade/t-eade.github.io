@@ -19,22 +19,22 @@ ruby _scripts/new.rb --help
 \subsection{Notes}
 
 \begin{itemize}
-  \item The collection is \Verb|algebra|, \Verb|algebraic-geometry|, \Verb|differential-geometry| or
-    \Verb|category-theory| (read from \Verb|_config.yml|).
+  \item The collection is \Verb|groups|, \Verb|rings|, \Verb|algebraic-geometry|,
+    \Verb|differential-geometry| or \Verb|category-theory| (read from \Verb|_config.yml|).
   \item The file name and permalink come from the title: lowercase, with apostrophes dropped and
-    everything else that isn't a letter or digit turned into a hyphen. \Verb|"Groups' Actions"| in
-    \Verb|algebra| becomes \Verb|_algebra/groups-actions.md| at \Verb|/algebra/groups-actions/|.
-    The URL starts with the collection's \Verb|permalink:| in \Verb|_config.yml| if it has one, so
-    \Verb|"Affine Varieties"| in \Verb|algebraic-geometry| becomes
-    \Verb|_algebraic-geometry/affine-varieties.md| at
-    \Verb|/geometry/algebraic-geometry/affine-varieties/|. The command creates the collection's folder
+    everything else that isn't a letter or digit turned into a hyphen. \Verb|"Sylow's Theorems"| in
+    \Verb|groups| becomes \Verb|_groups/sylows-theorems.md|. The URL starts with the collection's
+    \Verb|permalink:| in \Verb|_config.yml| if it has one, so that note is at
+    \Verb|/algebra/groups/sylows-theorems/|, and \Verb|"Affine Varieties"| in
+    \Verb|algebraic-geometry| is at \Verb|/geometry/algebraic-geometry/affine-varieties/|; in
+    \Verb|category-theory|, which has none, \Verb|"Functors"| is at \Verb|/category-theory/functors/|. The command creates the collection's folder
     if it doesn't exist yet.
   \item \Verb|order| is one more than the highest in the collection. \Verb|--order N| sets it; if
     \Verb|N| is taken, the command lists the notes whose \Verb|order| you'd raise to make room, and
     changes none of them:
 \begin{errout}
-Order 2 is already taken. To insert this note, raise these notes' order by 1 (not changed):
-  _algebra/rings.md: Rings (order 2 -> 3)
+Order 1 is already taken. To insert this note, raise these notes' order by 1 (not changed):
+  _rings/ring-basics.md: Ring Basics (order 1 -> 2)
 \end{errout}
   \item The front matter matches the existing notes: \Verb|layout|, \Verb|title| (always in double
     quotes, so colons and apostrophes are safe), \Verb|permalink|, \Verb|toc|, \Verb|toc_sticky|,
@@ -73,7 +73,7 @@ Anything written below the front matter appears above the list of notes. When th
 more than five items, the command says so: on narrower screens the theme moves the last ones behind
 its menu button (\cref{sec:nav}).
 
-\textbf{A subject under a landing page}, such as a geometry subject under \Verb|/geometry/|:
+\textbf{A subject under a landing page}, such as a geometry subject under \Verb|/geometry/| (or an algebra one under \Verb|/algebra/|, with \Verb|--under algebra|):
 \begin{shell}
 ruby _scripts/new.rb collection "Riemann Surfaces" --under geometry
 \end{shell}
@@ -103,7 +103,7 @@ the edited files, then delete the index page).
 Every part you have to write starts with \Verb|PLACEHOLDER:|. While one is left, a production build
 (\Verb|bundle exec rake proof|, and the deploy workflow) stops, naming the page:
 \begin{errout}
-Liquid Exception: Placeholder text left in _algebra/rings-and-ideals.md: fill in or delete every "PLACEHOLDER:" in <site>/_layouts/content.html
+Liquid Exception: Placeholder text left in _rings/ideals.md: fill in or delete every "PLACEHOLDER:" in <site>/_layouts/content.html
 \end{errout}
 \Verb|bundle exec jekyll serve| doesn't run the check, so the preview shows the page as you write. The
 check is in \Verb|_layouts/content.html| and covers the title, \Verb|excerpt|, \Verb|description| and
@@ -129,10 +129,10 @@ always \Verb|Run ruby _scripts/new.rb --help for usage.|):
 Input & Message \\
 \midrule
 \endhead
-\Verb|note topology "Covering Spaces"| & \Verb|Error: unknown collection "topology". Use one of: algebra, algebraic-geometry, differential-geometry, category-theory.| \\
-\Verb|note algebra| (no title) & \Verb|Error: the title is missing or empty.| \\
-A title whose file exists & \Verb|Error: _algebra/rings-and-ideals.md already exists. Nothing was written.| \\
-A title whose permalink is used by another file & \Verb|Error: the permalink /algebra/modules/ is already used by _algebra/old-modules.md. Choose a different title.| \\
+\Verb|note topology "Covering Spaces"| & \Verb|Error: unknown collection "topology". Use one of: groups, rings, algebraic-geometry, differential-geometry, category-theory.| \\
+\Verb|note rings| (no title) & \Verb|Error: the title is missing or empty.| \\
+A title whose file exists & \Verb|Error: _rings/ideals.md already exists. Nothing was written.| \\
+A title whose permalink is used by another file & \Verb|Error: the permalink /algebra/rings/modules/ is already used by _rings/old-modules.md. Choose a different title.| \\
 Quotes broken by the shell & \Verb|Error: too many words after the title ("Transformations"). Put the whole title in one pair of double quotes.| \\
 \Verb|--order 0| & \Verb|Error: --order needs a whole number of 1 or more, e.g. --order 2.| \\
 \Verb|--tag| on a note & \Verb|Error: --tag is for posts only (tags on a note fail the proof).| \\
@@ -234,18 +234,19 @@ References, the four collection index pages, Geometry, Tags and 404. Notes and p
 
 \begin{pitfall}[A YAML mistake doesn't stop the build]
   If the front matter isn't valid YAML, Jekyll prints an error, then builds the page anyway with
-  \emph{none} of its front matter: no title (it shows the site's name), no layout options, and the
-  wrong URL (\Verb|/algebra/modules.html| instead of \Verb|/algebra/modules/|). The proof still
-  passes. Read the build output for lines starting \Verb|Error:|.
+  \emph{none} of its front matter: no title (it shows the site's name) and no layout options. In
+  \Verb|category-theory|, whose collection sets no \Verb|permalink:|, the URL is wrong too
+  (\Verb|/category-theory/functors.html| instead of \Verb|/category-theory/functors/|). The proof
+  still passes. Read the build output for lines starting \Verb|Error:|.
 
   An unquoted colon in a value (\Verb|title: Modules: the basics|):
 \begin{errout}
-Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): mapping values are not allowed in this context at line 2 column 15
-Sort warning: 'order' not defined in _algebra/modules.md
+Error: YAML Exception reading <site>/_rings/modules.md: (<unknown>): mapping values are not allowed in this context at line 3 column 15
+Sort warning: 'order' not defined in _rings/modules.md
 \end{errout}
   A tab character:
 \begin{errout}
-Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): found a tab character that violates indentation while scanning a plain scalar at line 7 column 8
+Error: YAML Exception reading <site>/_rings/modules.md: (<unknown>): found a tab character that violates indentation while scanning a plain scalar at line 8 column 8
 \end{errout}
   \textbf{Fix:} quote values that contain a colon (\Verb|title: "Modules: the basics"|) and indent
   with spaces only.
@@ -253,26 +254,32 @@ Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): found a t
 
 \section{Collections, order and the pager}\label{sec:collections}
 
-The four collections are \Verb|algebra|, \Verb|algebraic-geometry|, \Verb|differential-geometry| and
-\Verb|category-theory|, in the folders \Verb|_algebra/|, \Verb|_algebraic-geometry/|,
-\Verb|_differential-geometry/| and \Verb|_category-theory/|. Each is sorted by \Verb|order|
-(\Verb|sort_by: order| in \Verb|_config.yml|), and its index page (\Verb|algebra.md| and so on,
+The five collections are \Verb|groups|, \Verb|rings|, \Verb|algebraic-geometry|,
+\Verb|differential-geometry| and \Verb|category-theory|, in the folders \Verb|_groups/|, \Verb|_rings/|,
+\Verb|_algebraic-geometry/|, \Verb|_differential-geometry/| and \Verb|_category-theory/|. Each is
+sorted by \Verb|order| (\Verb|sort_by: order| in \Verb|_config.yml|), and its index page
+(\Verb|rings.md| and so on,
 \Verb|layout: collection|) lists the notes in that order, each with its title, status badge and
 excerpt (\cref{fig:collection-list}). Text above the list, such as the list of planned topics on
 the geometry index pages, goes in the index page's body.
 
-The two geometry collections sit under \Verb|/geometry/|: in \Verb|_config.yml| each has
-\Verb|permalink: /geometry/algebraic-geometry/:name/| (or \Verb|differential-geometry|), and their
-index pages, \Verb|algebraic-geometry.md| and \Verb|differential-geometry.md|, have the permalinks
-\Verb|/geometry/algebraic-geometry/| and \Verb|/geometry/differential-geometry/|. The Geometry page
-(\Verb|geometry.md|) is a landing page, not a collection index. Its front matter lists the
-collections it covers:
+Algebra and Geometry are \emph{landing pages}, each over several collections. The two algebra
+collections sit under \Verb|/algebra/|: in \Verb|_config.yml| each has
+\Verb|permalink: /algebra/groups/:name/| (or \Verb|rings|), and their index pages, \Verb|groups.md|
+and \Verb|rings.md|, have the permalinks \Verb|/algebra/groups/| and \Verb|/algebra/rings/|. The two
+geometry collections sit under \Verb|/geometry/| in the same way. The Algebra page (\Verb|algebra.md|)
+and the Geometry page (\Verb|geometry.md|) are not collection indexes. Each lists in its front matter
+the collections it covers:
 \begin{yamlcode}
-note_collections: [algebraic-geometry, differential-geometry]
+note_collections: [groups, rings]                               # algebra.md
+note_collections: [algebraic-geometry, differential-geometry]   # geometry.md
 \end{yamlcode}
-and it shows a card for each, in that order, with its title, description and notes by status
-(\cref{fig:geometry-landing}). The menu links to \Verb|/geometry/|, and the home page's Geometry card
-counts the notes of all the collections in \Verb|note_collections| together (\cref{sec:home}).
+and shows a card for each, in that order, with its title, description and notes by status
+(\cref{fig:geometry-landing}), below any text in the page's body (on Algebra, the introduction). The
+menu links to the landing page, and its card on the home page counts the notes of all the
+collections in \Verb|note_collections| together (\cref{sec:home}). A new subject under one of them,
+such as homological algebra, is one command: \Verb|ruby _scripts/new.rb collection "Homological Algebra" --under algebra|
+(\cref{sec:new-collection}).
 
 \shot[0.7\linewidth]{geometry-landing}{The Geometry landing page, with a card for each collection.}{fig:geometry-landing}
 
@@ -281,7 +288,7 @@ titles. The first note has no ``Previous'' card and the last has no ``Next'' (\c
 This is the \Verb|_includes/post_pagination.html| override; posts keep the theme's own
 Previous/Next buttons, in date order.
 
-\shot[0.7\linewidth]{collection-list}{Notes on the \texttt{/algebra/} index page.}{fig:collection-list}
+\shot[0.7\linewidth]{collection-list}{Notes on a collection's index page.}{fig:collection-list}
 \shot{note-pager}{The pager at the foot of the Modules note.}{fig:note-pager}
 
 \begin{pitfall}
@@ -300,9 +307,11 @@ Previous/Next buttons, in date order.
 To add a collection, use \Verb|ruby _scripts/new.rb collection| (\cref{sec:new-collection}). By
 hand, a new collection needs an entry under \Verb|collections:| and a defaults entry setting
 \Verb|layout: content| in \Verb|_config.yml|, an index page with \Verb|layout: collection|, and a
-menu item and home page card. A geometry collection instead gets a \Verb|permalink:| under
-\Verb|/geometry/| in its \Verb|collections:| entry, an index page at that address, and its name
-added to \Verb|note_collections| in \Verb|geometry.md| in place of the menu item and card.
+menu item and home page card. A collection under a landing page instead gets a \Verb|permalink:|
+under \Verb|/algebra/| or \Verb|/geometry/| in its \Verb|collections:| entry, an index page at that
+address, and its name added to \Verb|note_collections| in \Verb|algebra.md| or \Verb|geometry.md| in
+place of the menu item and card. Also add its folder to the \Verb|paths:| list at the top of
+\Verb|.claude/rules/content.md|, so the writing rules load for its notes.
 
 \begin{pitfall}[A name in \texttt{note\_collections} with no index page]
   Every collection listed there needs an index page (a page with \Verb|collection:| set to it), or
@@ -329,7 +338,7 @@ Jekyll's categories.
   The theme shows a note's tags as links to \Verb|/tags/#tag|, but the Tags page only lists posts,
   so the anchor doesn't exist:
 \begin{errout}
-* At ./_site/algebra/modules/index.html:360:
+* At ./_site/algebra/rings/modules/index.html:344:
 
   internally linking to /tags/#modules; the file exists, but the hash 'modules' does not
 \end{errout}
@@ -423,8 +432,8 @@ and links to the old one from elsewhere stop working. \Verb|redirect_from:| (the
 matter, and the build writes a small page there that sends readers on to the new one.
 
 \begin{yamlcode}
-permalink: /algebra/rings-and-ideals/
-redirect_from: /algebra/rings/   # or a list: [/algebra/rings/, /algebra/ideals/]
+permalink: /algebra/rings/ideals/
+redirect_from: /algebra/rings/ideal-theory/   # or a list: [/algebra/rings/ideal-theory/, /algebra/ideals/]
 \end{yamlcode}
 
 The two posts written before posts moved under \Verb|/blog/| keep their old URLs this way.
