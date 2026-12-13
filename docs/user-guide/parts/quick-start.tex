@@ -2,13 +2,14 @@
 
 \section{Write a new note}\label{sec:qs-note}
 
-A note is a page in one of the three collections. This walks through adding \emph{Rings and Ideals}
+A note is a page in one of the four collections. This walks through adding \emph{Rings and Ideals}
 to the algebra notes, from nothing to the live page. Don't write front matter by hand: the
 \Verb|new.rb| command writes it (\cref{sec:new-command}).
 
 \begin{enumerate}[1.]
-  \item \textbf{Choose the collection}: \Verb|algebra|, \Verb|geometry| or \Verb|category-theory|.
-    Each collection's index page (\Verb|/algebra/| and so on) lists its notes in \Verb|order|.
+  \item \textbf{Choose the collection}: \Verb|algebra|, \Verb|algebraic-geometry|,
+    \Verb|differential-geometry| or \Verb|category-theory|. Each collection's index page
+    (\Verb|/algebra/|, \Verb|/geometry/algebraic-geometry/| and so on) lists its notes in \Verb|order|.
   \item \textbf{Create the note} from the repository root, in PowerShell or Git Bash:
 \begin{shell}
 ruby _scripts/new.rb note algebra "Rings and Ideals"

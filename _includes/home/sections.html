@@ -5,8 +5,9 @@
   home_groups lists the groups, separated by ";": a heading, "|", then the urls in order, separated
   by spaces. Another page can pass its own list as groups=: /reference/ passes the urls in
   reference: in _data/navigation.yml, with no heading and no "|". A collection index page (one with
-  collection:) counts its notes by status; other pages get a count only if they have a branch below,
-  and otherwise show none.
+  collection:) counts its notes by status, and a landing page with note_collections: (a list of
+  collections, as on /geometry/) counts the notes of all of them together; other pages get a count
+  only if they have a branch below, and otherwise show none.
 {%- endcomment -%}
 {%- assign home_groups = include.groups | default: "Notes|/category-theory/ /algebra/ /geometry/;Writing|/blog/ /exercises/;Reference|/glossary/ /notation/ /references/" | split: ";" -%}
 <div class="home-groups">
@@ -27,8 +28,13 @@
         <span class="home-card__title">{{ card.title | escape }}</span>
         <span class="home-card__desc">{{ card.description | escape }}</span>
         <span class="home-card__meta">
-        {%- if card.collection %}
-          {%- assign notes = site[card.collection] %}
+        {%- if card.collection or card.note_collections %}
+          {%- if card.collection %}
+            {%- assign notes = site[card.collection] %}
+          {%- else %}
+            {%- assign notes = "" | split: "" %}
+            {%- for c in card.note_collections %}{% assign notes = notes | concat: site[c] %}{% endfor %}
+          {%- endif %}
           {{ notes.size }} {% if notes.size == 1 %}note{% else %}notes{% endif %}
           {%- assign n_complete = notes | where: "status", "complete" | size %}
           {%- assign n_progress = notes | where: "status", "in-progress" | size %}

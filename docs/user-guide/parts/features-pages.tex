@@ -18,17 +18,22 @@ ruby _scripts/new.rb --help
 \subsection{Notes}
 
 \begin{itemize}
-  \item The collection is \Verb|algebra|, \Verb|geometry| or \Verb|category-theory| (read from
-    \Verb|_config.yml|).
+  \item The collection is \Verb|algebra|, \Verb|algebraic-geometry|, \Verb|differential-geometry| or
+    \Verb|category-theory| (read from \Verb|_config.yml|).
   \item The file name and permalink come from the title: lowercase, with apostrophes dropped and
     everything else that isn't a letter or digit turned into a hyphen. \Verb|"Groups' Actions"| in
-    \Verb|geometry| becomes \Verb|_geometry/groups-actions.md| at \Verb|/geometry/groups-actions/|.
+    \Verb|algebra| becomes \Verb|_algebra/groups-actions.md| at \Verb|/algebra/groups-actions/|.
+    The URL starts with the collection's \Verb|permalink:| in \Verb|_config.yml| if it has one, so
+    \Verb|"Affine Varieties"| in \Verb|algebraic-geometry| becomes
+    \Verb|_algebraic-geometry/affine-varieties.md| at
+    \Verb|/geometry/algebraic-geometry/affine-varieties/|. The command creates the collection's folder
+    if it doesn't exist yet.
   \item \Verb|order| is one more than the highest in the collection. \Verb|--order N| sets it; if
     \Verb|N| is taken, the command lists the notes whose \Verb|order| you'd raise to make room, and
     changes none of them:
 \begin{errout}
 Order 2 is already taken. To insert this note, raise these notes' order by 1 (not changed):
-  _geometry/differential-geometry.md: Differential Geometry (order 2 -> 3)
+  _algebra/rings.md: Rings (order 2 -> 3)
 \end{errout}
   \item The front matter matches the existing notes: \Verb|layout|, \Verb|title| (always in double
     quotes, so colons and apostrophes are safe), \Verb|permalink|, \Verb|toc|, \Verb|toc_sticky|,
@@ -70,7 +75,7 @@ always \Verb|Run ruby _scripts/new.rb --help for usage.|):
 Input & Message \\
 \midrule
 \endhead
-\Verb|note topology "Covering Spaces"| & \Verb|Error: unknown collection "topology". Use one of: algebra, geometry, category-theory.| \\
+\Verb|note topology "Covering Spaces"| & \Verb|Error: unknown collection "topology". Use one of: algebra, algebraic-geometry, differential-geometry, category-theory.| \\
 \Verb|note algebra| (no title) & \Verb|Error: the title is missing or empty.| \\
 A title whose file exists & \Verb|Error: _algebra/rings-and-ideals.md already exists. Nothing was written.| \\
 A title whose permalink is used by another file & \Verb|Error: the permalink /algebra/modules/ is already used by _algebra/old-modules.md. Choose a different title.| \\
@@ -154,7 +159,7 @@ keeps it beside the text as you scroll. The automatic References heading is incl
 
 MathJax loads on every page by default (\Verb|mathjax: true| in the defaults). Pages with no maths set
 \Verb|mathjax: false|, so readers don't download it: the home page, About, Blog, Exercises,
-References, the three collection index pages, Tags, Categories and 404. Notes and posts keep it on.
+References, the four collection index pages, Geometry, Tags, Categories and 404. Notes and posts keep it on.
 
 \begin{pitfall}
   With \Verb|mathjax: false| any maths on the page shows as raw TeX, \Verb|$R$| and all
@@ -186,11 +191,28 @@ Error: YAML Exception reading <site>/_algebra/modules.md: (<unknown>): found a t
 
 \section{Collections, order and the pager}\label{sec:collections}
 
-The three collections are \Verb|algebra|, \Verb|geometry| and \Verb|category-theory|, in the folders
-\Verb|_algebra/|, \Verb|_geometry/| and \Verb|_category-theory/|. Each is sorted by \Verb|order|
+The four collections are \Verb|algebra|, \Verb|algebraic-geometry|, \Verb|differential-geometry| and
+\Verb|category-theory|, in the folders \Verb|_algebra/|, \Verb|_algebraic-geometry/|,
+\Verb|_differential-geometry/| and \Verb|_category-theory/|. Each is sorted by \Verb|order|
 (\Verb|sort_by: order| in \Verb|_config.yml|), and its index page (\Verb|algebra.md| and so on,
 \Verb|layout: collection|) lists the notes in that order, each with its title, status badge and
-excerpt (\cref{fig:collection-list}).
+excerpt (\cref{fig:collection-list}). Text above the list, such as the list of planned topics on
+the geometry index pages, goes in the index page's body.
+
+The two geometry collections sit under \Verb|/geometry/|: in \Verb|_config.yml| each has
+\Verb|permalink: /geometry/algebraic-geometry/:name/| (or \Verb|differential-geometry|), and their
+index pages, \Verb|algebraic-geometry.md| and \Verb|differential-geometry.md|, have the permalinks
+\Verb|/geometry/algebraic-geometry/| and \Verb|/geometry/differential-geometry/|. The Geometry page
+(\Verb|geometry.md|) is a landing page, not a collection index. Its front matter lists the
+collections it covers:
+\begin{yamlcode}
+note_collections: [algebraic-geometry, differential-geometry]
+\end{yamlcode}
+and it shows a card for each, in that order, with its title, description and notes by status
+(\cref{fig:geometry-landing}). The menu links to \Verb|/geometry/|, and the home page's Geometry card
+counts the notes of all the collections in \Verb|note_collections| together (\cref{sec:home}).
+
+\shot[0.7\linewidth]{geometry-landing}{The Geometry landing page, with a card for each collection.}{fig:geometry-landing}
 
 At the foot of every note, previous/next cards link to its neighbours in \Verb|order|, showing their
 titles. The first note has no ``Previous'' card and the last has no ``Next'' (\cref{fig:note-pager}).
@@ -215,7 +237,17 @@ Previous/Next buttons, in date order.
 
 A new collection needs three things: an entry under \Verb|collections:| and a defaults entry setting
 \Verb|layout: content| in \Verb|_config.yml|, an index page with \Verb|layout: collection|, and a
-navigation entry.
+navigation entry. A new geometry collection instead gets a \Verb|permalink:| under
+\Verb|/geometry/| in its \Verb|collections:| entry, an index page at that address, and its name
+added to \Verb|note_collections| in \Verb|geometry.md| in place of the navigation entry.
+
+\begin{pitfall}[A name in \texttt{note\_collections} with no index page]
+  Every collection listed there needs an index page (a page with \Verb|collection:| set to it), or
+  the build stops, naming the collection:
+\begin{errout}
+Liquid Exception: note_collections: differential-geometri has no index page (a page with collection: differential-geometri) in geometry.md
+\end{errout}
+\end{pitfall}
 
 \section{Tags, categories and the listing pages}\label{sec:tags}
 
@@ -304,7 +336,8 @@ generated by the includes in \Verb|_includes/home/|, so it never needs updating 
   \item \textbf{Section cards}, in three groups: Notes (Category Theory, Algebra, Geometry), Writing
     (Blog, Exercises) and Reference (Glossary, Notation, References). Each card shows its page's
     \Verb|title:| and \Verb|description:|, so a change to a description shows here too. Under it is a
-    count from the site: a collection's notes by status, the number of posts and the latest date, the
+    count from the site: a collection's notes by status (for Geometry, the notes of both geometry
+    collections together), the number of posts and the latest date, the
     posts tagged \Verb|exercises|, glossary terms, notation symbols and conventions, and sources. To
     add, remove or reorder a card, edit the \Verb|home_groups| line at the top of
     \Verb|_includes/home/sections.html|; a new collection index page gets its counts automatically. The

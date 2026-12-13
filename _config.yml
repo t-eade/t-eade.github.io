@@ -55,9 +55,16 @@ collections:
     output: true
     sort_by: order
 
-  geometry:
+  # the two geometry collections live under /geometry/, the landing page in geometry.md
+  algebraic-geometry:
     output: true
     sort_by: order
+    permalink: /geometry/algebraic-geometry/:name/
+
+  differential-geometry:
+    output: true
+    sort_by: order
+    permalink: /geometry/differential-geometry/:name/
 
   category-theory:
     output: true
@@ -85,7 +92,12 @@ defaults:
       layout: content   # single layout + References and Recent changes
   - scope:
       path: ""
-      type: geometry
+      type: algebraic-geometry
+    values:
+      layout: content
+  - scope:
+      path: ""
+      type: differential-geometry
     values:
       layout: content
   - scope:

@@ -10,9 +10,9 @@ through the textbooks, with definitions, theorems, proofs and worked exercises.
 
 ## What's in it
 
-- **Notes**, in three collections, each a series read in order:
+- **Notes**, in four collections, each a series read in order:
   - Algebra: groups, rings
-  - Geometry: algebraic geometry, differential geometry
+  - Algebraic Geometry and Differential Geometry, both listed on the Geometry page
   - Category Theory: category theory basics
 - **Blog**: dated posts, some working through textbook exercises.
 - **Exercises**: every post that solves a textbook exercise.
@@ -42,7 +42,8 @@ Each note shows a status (stub, in progress or complete) and a list of recent ch
 ## Repository layout
 
 ```
-_algebra/, _geometry/, _category-theory/   notes (one collection each)
+_algebra/, _category-theory/,                notes (one collection each); the two
+_algebraic-geometry/, _differential-geometry/  geometry ones are listed on /geometry/ (geometry.md)
 _posts/                  blog posts (YYYY-MM-DD-slug.md)
 _data/                   glossary, notation (also defines the MathJax macros), references, navigation
                          (the menu, the Reference page's cards and the footer links)

@@ -10,6 +10,7 @@
 # so a page can't go live half-written; bundle exec jekyll serve still shows it.
 
 require "date"
+require "fileutils"
 require "json"
 require "yaml"
 
@@ -28,7 +29,7 @@ HELP = <<~TEXT
 
   Examples:
     ruby _scripts/new.rb note algebra "Rings and Ideals"
-    ruby _scripts/new.rb note geometry "Groups' Actions" --order 2
+    ruby _scripts/new.rb note algebraic-geometry "Affine Varieties" --order 2
     ruby _scripts/new.rb post "Units in a Product of Rings" --category algebra --tag rings --tag exercises
 
   Options:
@@ -81,10 +82,21 @@ def yaml_string(text)
   JSON.generate(text) # a JSON string is a valid double-quoted YAML string
 end
 
-def collections
+def collection_config
   config = YAML.safe_load(File.read(File.join(ROOT, "_config.yml"), encoding: "UTF-8"),
                           permitted_classes: [Date, Time], aliases: false)
-  (config["collections"] || {}).keys
+  config["collections"] || {}
+end
+
+def collections
+  collection_config.keys
+end
+
+# A note's permalink: the collection's permalink: in _config.yml with :name (or :title) as the
+# slug, e.g. /geometry/algebraic-geometry/:name/; without one, /<collection>/<slug>/.
+def note_permalink(collection, slug)
+  pattern = (collection_config[collection] || {})["permalink"] || "/:collection/:name/"
+  pattern.gsub(":collection", collection).gsub(/:name|:title/, slug).sub(%r{/?\z}, "/")
 end
 
 def site_files
@@ -176,7 +188,7 @@ if kind == "note"
 
   dir = File.join(ROOT, "_#{collection}")
   path = File.join(dir, "#{slug}.md")
-  permalink = "/#{collection}/#{slug}/"
+  permalink = note_permalink(collection, slug)
   fail_with("#{rel(path)} already exists. Nothing was written.") if File.exist?(path)
 
   clash = site_files.find { |f| front_matter(f)["permalink"].to_s.sub(%r{/?\z}, "/") == permalink }
@@ -190,6 +202,7 @@ if kind == "note"
   order = options[:order] || (orders.max || 0) + 1
   to_raise = notes.select { |n| n[:order].is_a?(Integer) && n[:order] >= order }.sort_by { |n| n[:order] }
 
+  FileUtils.mkdir_p(dir) # a new collection's folder may not exist yet (git keeps no empty folders)
   write_new(path, <<~NOTE)
     ---
     layout: content

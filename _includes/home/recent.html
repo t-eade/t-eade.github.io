@@ -1,6 +1,7 @@
 {%- comment -%}
   "Recently updated" on the home page: notes and posts together, newest first, by
   last_modified_at (a post without one by its date), each with its status badge if it has one.
+  A note's section is the title of its collection's index page (the page whose collection: names it).
     {% include home/recent.html limit=5 %}
   A note with no last_modified_at is left out: Jekyll gives undated collection documents the
   build time as their date, which would put the note at the top on every build.
@@ -24,8 +25,7 @@
   {%- if d.collection == "posts" %}
     {%- assign where_label = "Blog" %}
   {%- else %}
-    {%- assign where_url = "/" | append: d.collection | append: "/" %}
-    {%- assign where_page = site.pages | where: "url", where_url | first %}
+    {%- assign where_page = site.pages | where: "collection", d.collection | first %}
     {%- assign where_label = where_page.title | default: d.collection %}
   {%- endif %}
   {%- if d.collection == "posts" and d.last_modified_at == nil %}{% assign verb = "Posted" %}{% else %}{% assign verb = "Updated" %}{% endif %}

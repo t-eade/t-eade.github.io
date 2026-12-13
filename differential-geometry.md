@@ -1,13 +1,11 @@
 ---
-layout: content
-title: Differential Geometry
+title: "Differential Geometry"
+description: "Notes where I revisit areas I covered in my dissertation."
+layout: collection
 permalink: /geometry/differential-geometry/
-toc: true
-toc_sticky: true
-excerpt: "A page where I revisit areas I covered in my dissertation."
-status: stub
-last_modified_at: 2026-12-09
-order: 2
+collection: differential-geometry
+entries_layout: list
+mathjax: false   # no maths on this page; delete this line if it gains some
 ---
 
 <!-- <figure class="diagram-figure">

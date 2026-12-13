@@ -1,7 +1,8 @@
 ---
 paths:
   - "_algebra/**"
-  - "_geometry/**"
+  - "_algebraic-geometry/**"
+  - "_differential-geometry/**"
   - "_category-theory/**"
   - "_posts/**"
   - "_drafts/**"
