@@ -1,0 +1,11 @@
+Created topology.md, the index page of the topology collection (live at /topology/ once published).
+Added topology to collections: and defaults: in _config.yml.
+Added Topology to the menu (main: in _data/navigation.yml) and to the Notes cards on the home page (_includes/home/sections.html).
+
+The menu now has 6 items. Only 5 fit on one line on narrower screens; the theme moves the last ones behind its menu button. To keep it short, put the collection under a landing page instead (--under).
+
+Next:
+  1. Replace the "PLACEHOLDER:" in topology.md's description: it shows on the collection's card.
+  2. Restart bundle exec jekyll serve if it's running: it doesn't reload _config.yml.
+  3. Write the first note: ruby _scripts/new.rb note topology "<title>"
+  4. Run: bundle exec rake proof

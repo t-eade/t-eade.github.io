@@ -1,0 +1,9 @@
+Created riemann-surfaces.md, the index page of the riemann-surfaces collection (live at /geometry/riemann-surfaces/ once published).
+Added riemann-surfaces to collections: and defaults: in _config.yml.
+Added riemann-surfaces to note_collections: in geometry.md, so it has a card on /geometry/.
+
+Next:
+  1. Replace the "PLACEHOLDER:" in riemann-surfaces.md's description: it shows on the collection's card.
+  2. Restart bundle exec jekyll serve if it's running: it doesn't reload _config.yml.
+  3. Write the first note: ruby _scripts/new.rb note riemann-surfaces "<title>"
+  4. Run: bundle exec rake proof

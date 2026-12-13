@@ -8,6 +8,9 @@
   collection:) counts its notes by status, and a landing page with note_collections: (a list of
   collections, as on /geometry/) counts the notes of all of them together; other pages get a count
   only if they have a branch below, and otherwise show none.
+  Production builds stop while a card's page still has "PLACEHOLDER:" in its title or description
+  (from ruby _scripts/new.rb collection), as _layouts/content.html does for notes and posts: an index
+  page uses the theme's collection layout, which has no such check.
 {%- endcomment -%}
 {%- assign home_groups = include.groups | default: "Notes|/category-theory/ /algebra/ /geometry/;Writing|/blog/ /exercises/;Reference|/glossary/ /notation/ /references/" | split: ";" -%}
 <div class="home-groups">
@@ -24,6 +27,10 @@
     {%- for url in group_urls %}
       {%- assign card = site.pages | where: "url", url | first %}
       {%- unless card %}{{ "Section card " | append: url | append: " matches no page (_includes/home/sections.html)" | build_error }}{% endunless %}
+      {%- if jekyll.environment == "production" %}
+        {%- assign placeholder_check = card.title | append: " " | append: card.description %}
+        {%- if placeholder_check contains "PLACEHOLDER:" %}{{ "Placeholder text left in " | append: card.path | append: ': fill in or delete every "PLACEHOLDER:"' | build_error }}{% endif %}
+      {%- endif %}
       <a class="home-card" href="{{ card.url | relative_url }}">
         <span class="home-card__title">{{ card.title | escape }}</span>
         <span class="home-card__desc">{{ card.description | escape }}</span>

@@ -5,10 +5,12 @@
 \begingroup\small
 \begin{multicols}{2}
 
-\subsubsection*{New note or post}
+\subsubsection*{New note, post or collection}
 \begin{shell}
 ruby _scripts/new.rb note algebra "Rings and Ideals"
 ruby _scripts/new.rb post "Title" --tag rings
+ruby _scripts/new.rb collection "Topology"
+ruby _scripts/new.rb collection "Riemann Surfaces" --under geometry
 \end{shell}
 Then replace every \Verb|PLACEHOLDER:|; the proof fails until you do.
 

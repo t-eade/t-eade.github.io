@@ -49,7 +49,7 @@ _data/                   glossary, notation (also defines the MathJax macros), r
                          (the menu, the Reference page's cards and the footer links)
 _includes/, _layouts/    citations, glossary terms, status badges, recent changes, the note pager
 _plugins/build_error.rb  stops the build on invalid front matter or an unknown glossary key
-_scripts/                new.rb (starts a note or post), browser_check.rb (the browser check)
+_scripts/                new.rb (starts a note, post or collection), browser_check.rb (the browser check)
 assets/css/custom.css    box styles, numbering and every colour
 assets/js/site.js        tooltips, collapsible proofs, equation references
 assets/diagrams/         TikZ sources and their SVGs

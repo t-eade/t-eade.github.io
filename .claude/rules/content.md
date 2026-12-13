@@ -12,7 +12,7 @@ paths:
 
 # Writing notes, posts and pages
 
-To start a note or post, run `ruby _scripts/new.rb` (see `--help`) instead of writing front matter by
+To start a note, post or collection, run `ruby _scripts/new.rb` (see `--help`) instead of writing front matter by
 hand; then replace every `PLACEHOLDER:`, which production builds reject.
 
 The user guide (`docs/user-guide/user-guide.pdf`) has every feature with tested examples and the real

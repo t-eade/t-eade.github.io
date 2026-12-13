@@ -3,15 +3,16 @@
 Each section covers what a feature is for, its syntax and options, a tested example, what it looks
 like, common mistakes, and the message each mistake produces.
 
-\section{Creating a note or post}\label{sec:new-command}
+\section{Creating a note, post or collection}\label{sec:new-command}
 
-\Verb|_scripts/new.rb| creates a new note or post with the right front matter and a skeleton, so you
-never write front matter by hand. It's plain Ruby: run it from the repository root, in PowerShell or
+\Verb|_scripts/new.rb| creates a new note, post or collection with the right front matter and a
+skeleton, so you never write front matter by hand. It's plain Ruby: run it from the repository root, in PowerShell or
 Git Bash.
 
 \begin{shell}
 ruby _scripts/new.rb note <collection> "<title>" [--order N]
 ruby _scripts/new.rb post "<title>" [--category NAME]... [--tag NAME]...
+ruby _scripts/new.rb collection "<title>" [--under PAGE]
 ruby _scripts/new.rb --help
 \end{shell}
 
@@ -52,6 +53,51 @@ New tags (check they aren't near-duplicates): ring
 \end{errout}
 \end{itemize}
 
+\subsection{Collections}\label{sec:new-collection}
+
+A collection is a new subject with its own series of notes (\cref{sec:collections}). The name comes
+from the title, as a note's file name does: \Verb|"Riemann Surfaces"| becomes
+\Verb|riemann-surfaces|. There are two kinds.
+
+\textbf{A top-level subject}, with its own menu item, like Algebra:
+\begin{shell}
+ruby _scripts/new.rb collection "Topology"
+\end{shell}
+\example{text}{new-collection-output.txt}
+It adds the collection to \Verb|_config.yml| (under \Verb|collections:|, and a \Verb|defaults:| entry
+setting \Verb|layout: content|), adds a menu item before Blog in \Verb|main:| in
+\Verb|_data/navigation.yml|, adds a card to the home page's Notes group in
+\Verb|_includes/home/sections.html|, and creates the index page \Verb|topology.md|:
+\example{html+jinja}{new-collection-generated.md}
+Anything written below the front matter appears above the list of notes. When the menu would have
+more than five items, the command says so: on narrower screens the theme moves the last ones behind
+its menu button (\cref{sec:nav}).
+
+\textbf{A subject under a landing page}, such as a geometry subject under \Verb|/geometry/|:
+\begin{shell}
+ruby _scripts/new.rb collection "Riemann Surfaces" --under geometry
+\end{shell}
+\example{text}{new-collection-under-output.txt}
+\Verb|--under PAGE| names a page with the permalink \Verb|/PAGE/| and a \Verb|note_collections:| list.
+The collection's \Verb|collections:| entry gets \Verb|permalink: /geometry/riemann-surfaces/:name/|,
+its index page is \Verb|riemann-surfaces.md| at \Verb|/geometry/riemann-surfaces/|, and its name is
+added to the end of \Verb|note_collections| in \Verb|geometry.md|, so it gets a card there and its
+notes count towards the home page's Geometry card. The menu and the home page aren't changed.
+
+In both cases:
+\begin{itemize}
+  \item The other files are edited as text, so their comments and layout are kept. Every change is
+    checked before anything is written; if one can't be made, the command stops and writes nothing.
+  \item The notes folder (\Verb|_topology/|) appears when you create the first note in it.
+  \item \Verb|bundle exec jekyll serve| reads \Verb|_config.yml| only when it starts, so restart it to
+    see the new collection.
+  \item The index page's \Verb|description| is a placeholder. It shows on the collection's card, so a
+    production build stops until it's written (below).
+\end{itemize}
+
+To remove a collection made by mistake, undo the changes the command listed (\Verb|git checkout| on
+the edited files, then delete the index page).
+
 \subsection{Placeholders and the production check}
 
 Every part you have to write starts with \Verb|PLACEHOLDER:|. While one is left, a production build
@@ -63,6 +109,14 @@ Liquid Exception: Placeholder text left in _algebra/rings-and-ideals.md: fill in
 check is in \Verb|_layouts/content.html| and covers the title, \Verb|excerpt|, \Verb|description| and
 the page's content, including HTML comments, so it applies to every note and post, not only new ones.
 Don't write \Verb|PLACEHOLDER:| in a page for any other reason.
+
+A collection's index page uses the theme's \Verb|collection| layout, not \Verb|content|, so the check
+for it is in \Verb|_includes/home/sections.html|: a production build stops while a card's page has
+\Verb|PLACEHOLDER:| in its title or description. The message names the index page and, at the end,
+the page showing the card (the home page, or the landing page for \Verb|--under|):
+\begin{errout}
+Liquid Exception: Placeholder text left in topology.md: fill in or delete every "PLACEHOLDER:" in index.md
+\end{errout}
 
 \subsection{What it refuses}
 
@@ -84,6 +138,12 @@ Quotes broken by the shell & \Verb|Error: too many words after the title ("Trans
 \Verb|--tag| on a note & \Verb|Error: --category and --tag are for posts only (tags on a note fail the proof).| \\
 \Verb|--tag "Ring Theory"| & \Verb|Error: Tag "Ring Theory" must be lowercase letters and digits, joined by hyphens (e.g. ring-isomorphisms).| \\
 An unknown option & \Verb|Error: unknown option --draft.| \\
+\Verb|collection "Algebra"| (a collection, or a folder such as \Verb|_posts|, already has the name) & \Verb|Error: there is already a collection or folder called algebra. Choose a different title.| \\
+\Verb|collection "About"| (the index page's file exists) & \Verb|Error: about.md already exists. Nothing was written.| \\
+\Verb|collection "Tags"| (another page has the URL) & \Verb|Error: the permalink /tags/ is already used by _pages/tags.md. Choose a different title.| \\
+\Verb|--under topologyy| & \Verb|Error: no page has the permalink /topologyy/.| \\
+\Verb|--under algebra| & \Verb|Error: algebra.md has no note_collections: list, so it isn't a landing page.| \\
+\Verb|--under| on a note or post, \Verb|--order| on a collection & \Verb|Error: --under is for collections only.|, \Verb|Error: --order is for notes only.| \\
 \bottomrule
 \end{longtable}
 \end{center}
@@ -235,11 +295,12 @@ Previous/Next buttons, in date order.
   \end{itemize}
 \end{pitfall}
 
-A new collection needs three things: an entry under \Verb|collections:| and a defaults entry setting
+To add a collection, use \Verb|ruby _scripts/new.rb collection| (\cref{sec:new-collection}). By
+hand, a new collection needs an entry under \Verb|collections:| and a defaults entry setting
 \Verb|layout: content| in \Verb|_config.yml|, an index page with \Verb|layout: collection|, and a
-navigation entry. A new geometry collection instead gets a \Verb|permalink:| under
+menu item and home page card. A geometry collection instead gets a \Verb|permalink:| under
 \Verb|/geometry/| in its \Verb|collections:| entry, an index page at that address, and its name
-added to \Verb|note_collections| in \Verb|geometry.md| in place of the navigation entry.
+added to \Verb|note_collections| in \Verb|geometry.md| in place of the menu item and card.
 
 \begin{pitfall}[A name in \texttt{note\_collections} with no index page]
   Every collection listed there needs an index page (a page with \Verb|collection:| set to it), or
