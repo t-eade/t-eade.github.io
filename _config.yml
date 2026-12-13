@@ -108,6 +108,8 @@ defaults:
     values:
       layout: content
 
+breadcrumbs: true   # Home / section / page above the title: _includes/breadcrumbs.html
+
 search: true
 search_full_content: true
 

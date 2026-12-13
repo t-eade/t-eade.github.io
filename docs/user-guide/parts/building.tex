@@ -142,8 +142,8 @@ that happens.
 
 \subsection{Theme overrides: recheck on a Minimal Mistakes upgrade}
 
-The theme comes from the gem (\Verb|bundle info minimal-mistakes-jekyll --path| shows its files). Two of
-its files are overridden, both written against version 4.28.1:
+The theme comes from the gem (\Verb|bundle info minimal-mistakes-jekyll --path| shows its files). Three of
+its files are overridden, all written against version 4.28.1:
 
 \begin{itemize}
   \item \textbf{\Verb|_includes/post_pagination.html|}: the note pager for collections, and the theme's
@@ -151,6 +151,9 @@ its files are overridden, both written against version 4.28.1:
     file.
   \item \textbf{\Verb|_includes/page__meta.html|}: the theme's file with one added line, marked with a
     comment, that shows the status badge. On upgrading, copy the gem's new file and add that line again.
+  \item \textbf{\Verb|_includes/breadcrumbs.html|}: rewritten to name each crumb after its page
+    (\cref{sec:breadcrumbs}), keeping the theme's markup and classes. On upgrading, compare the markup
+    with the gem's new file.
 \end{itemize}
 
 \Verb|_layouts/content.html| is not an override: it's the one layout for notes and posts, a thin wrapper
@@ -162,7 +165,9 @@ screens''. From 1024\,px the theme keeps an empty column on the left for an auth
 this site doesn't use, so these rules centre the page instead: the text and the table of contents
 together, or the text alone, with the related posts lined up under it. They hard-code the theme's
 gutter widths, 200\,px from 1024\,px and 300\,px from 1280\,px (\Verb|$right-sidebar-width-narrow| and
-\Verb|$right-sidebar-width|). On upgrading, check those values in the gem's \Verb|_sass/| and look at
+\Verb|$right-sidebar-width|). The ``Breadcrumbs'' part after it lines the breadcrumbs up with the
+title using the same widths, and the page's maximum width, 1550\,px (\Verb|$max-width| in
+\Verb|assets/css/main.scss|). On upgrading, check those values in the gem's \Verb|_sass/| and look at
 a note, a post and the home page on a wide screen.
 
 \subsection{MathJax upgrades: retest equation numbering and \texorpdfstring{\texttt{\textbackslash eqref}}{eqref}}

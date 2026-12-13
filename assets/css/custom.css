@@ -43,7 +43,7 @@
    contents. A page with a table of contents, a wide page and the related posts then sit off to the
    right. Instead, centre the page: the text and table of contents together, or, with no table of
    contents, the text alone (the gutter split evenly between the two sides). The archive layouts
-   (collection index pages, Tags, Categories) are already centred. 200px and 300px are the theme's
+   (collection index pages, Tags) are already centred. 200px and 300px are the theme's
    gutter widths ($right-sidebar-width-narrow and $right-sidebar-width, from 1024px and 1280px):
    recheck them on a theme upgrade. */
 @media (min-width: 1024px) {
@@ -82,6 +82,42 @@
     #main:has(.sidebar__right) .page__related,
     .wide .page__related {
         width: calc(100% - 300px);
+    }
+}
+
+/* Breadcrumbs */
+/* ------------------------------------ */
+
+/* The crumbs come from _includes/breadcrumbs.html. The theme floats them right of the empty left
+   column that the block above removes, so line them up with the title instead: the gutter on both
+   sides, or half of it on a page with a table of contents or a wide page, as for .page above. From
+   1280px the theme caps them at 1280px wide, while the page (#main) is capped at $max-width, 1550px
+   in assets/css/main.scss: keep the two equal. */
+@media (min-width: 1024px) {
+    .breadcrumbs ol {
+        float: none;
+        width: auto;
+        margin-inline: 200px;
+    }
+
+    .breadcrumbs:has(+ #main .sidebar__right) ol,
+    .wide .breadcrumbs ol {
+        margin-inline: calc(200px / 2);
+    }
+}
+
+@media (min-width: 1280px) {
+    .breadcrumbs {
+        max-width: 1550px;
+    }
+
+    .breadcrumbs ol {
+        margin-inline: 300px;
+    }
+
+    .breadcrumbs:has(+ #main .sidebar__right) ol,
+    .wide .breadcrumbs ol {
+        margin-inline: calc(300px / 2);
     }
 }
 

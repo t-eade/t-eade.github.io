@@ -1,0 +1,42 @@
+{%- comment -%}
+  Overrides the Minimal Mistakes include of the same name (gem 4.28.1), which the single, archive
+  (collection index pages, Tags) and search layouts render above the title when breadcrumbs: true
+  is set in _config.yml. Same markup and classes as the theme's, but each crumb is built differently:
+
+  - one crumb per folder of the page's URL that is itself a page, with that page's title and its
+    URL (with the trailing slash): /geometry/algebraic-geometry/x/ gives Home / Geometry /
+    Algebraic Geometry / x. Folders with no page are skipped, so a post at /blog/2026/12/slug/
+    gives Home / Blog / its title. (The theme names crumbs from the URL, "Category theory", links
+    them without the slash, and builds a post's from its categories.)
+  - a page with no title (404) gets no breadcrumbs.
+  Styles: "Breadcrumbs" section of assets/css/custom.css.
+{%- endcomment -%}
+{%- assign locale = include.locale | default: site.locale -%}
+{%- if page.title -%}
+{%- assign url_parts = page.url | split: "/" -%}
+{%- assign crumb_url = "/" -%}
+{%- assign position = 1 %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ '/' | relative_url }}" itemprop="item"><span itemprop="name">{{ site.data.ui-text[locale].breadcrumb_home_label | default: "Home" }}</span></a>
+      <meta itemprop="position" content="1" />
+    </li>
+    <span class="sep">{{ site.data.ui-text[locale].breadcrumb_separator | default: "/" }}</span>
+    {%- for part in url_parts offset: 1 %}
+      {%- if forloop.last %}{% break %}{% endif %}
+      {%- assign crumb_url = crumb_url | append: part | append: "/" %}
+      {%- assign crumb = site.pages | where: "url", crumb_url | first %}
+      {%- if crumb %}
+        {%- assign position = position | plus: 1 %}
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ crumb.url | relative_url }}" itemprop="item"><span itemprop="name">{{ crumb.title | escape }}</span></a>
+      <meta itemprop="position" content="{{ position }}" />
+    </li>
+    <span class="sep">{{ site.data.ui-text[locale].breadcrumb_separator | default: "/" }}</span>
+      {%- endif %}
+    {%- endfor %}
+    <li class="current"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>{{ page.title | escape }}</li>
+  </ol>
+</nav>
+{%- endif -%}

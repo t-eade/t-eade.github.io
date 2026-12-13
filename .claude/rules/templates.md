@@ -16,19 +16,24 @@ paths:
 ## Theme overrides: recheck on a Minimal Mistakes upgrade
 
 The theme comes from the gem (`bundle info minimal-mistakes-jekyll --path` shows its files). Keep local
-copies of theme files to these two, both written against 4.28.1:
+copies of theme files to these three, all written against 4.28.1:
 
 - `_includes/post_pagination.html`: previous/next cards by `order` for collection notes (no link at
   either end of a series); for posts, the theme's original markup word for word. On upgrading, compare
   the posts branch with the gem's new file.
 - `_includes/page__meta.html`: the theme's file with one added line (marked with a comment) for the
   status badge. On upgrading, copy the gem's new file and add that line again.
+- `_includes/breadcrumbs.html`: rewritten, keeping the theme's markup and classes. Each crumb is a
+  folder of the URL that is a page, with that page's title; folders with no page (a post's year and
+  month) are skipped; a page with no title (404) gets none. On upgrading, compare the markup with the
+  gem's new file.
 
 The "Page layout: centred on wide screens" block in `assets/css/custom.css` also depends on the theme:
 it centres the page from 1024px (the theme leaves an empty author-profile column on the left) and
 hard-codes the theme's gutter widths, 200px and 300px (`$right-sidebar-width-narrow`,
-`$right-sidebar-width`). On upgrading, check those in the gem's `_sass/` and look at a note, a post
-and the home page on a wide screen.
+`$right-sidebar-width`). The "Breadcrumbs" block after it lines the crumbs up with the title, using the
+same widths and `$max-width` (1550px, set in `assets/css/main.scss`). On upgrading, check those in the
+gem's `_sass/` and look at a note, a post and the home page on a wide screen.
 
 `_layouts/content.html` isn't an override: it's the one layout for notes and posts, a thin wrapper
 around the theme's `single` that adds References and Recent changes, and stops production builds
@@ -86,4 +91,6 @@ message. The status, recent-changes and glossary-term includes already use it.
   `_data/navigation.yml`, styled as the theme's "Follow" row), the licence line (notes CC BY 4.0, book
   material belongs to its authors) and the `site.js` tag. The theme's own footer (Follow, copyright)
   comes after it.
+- Plugins: `jekyll-feed`, `jekyll-include-cache` and `jekyll-redirect-from` (for `redirect_from:` on a
+  moved page; the browser check skips its redirect pages).
 - No new gems, plugins or JS libraries without asking me first.

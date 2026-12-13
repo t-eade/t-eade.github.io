@@ -43,7 +43,7 @@ at the page: equation numbers are right, tooltips open, proofs fold.
   from a real build.
 - Unfinished sections stay in the file inside `<!-- ... -->` comments. Don't delete them. (They're
   still published in the HTML source, and Liquid inside them still runs.)
-- Keep local copies of theme files to the two overrides in `_includes/` (see the templates rule).
+- Keep local copies of theme files to the three overrides in `_includes/` (see the templates rule).
 
 ## Writing style
 

@@ -394,6 +394,27 @@ Liquid Exception: Section card /tag/ matches no page (_includes/home/sections.ht
   \end{itemize}
 \end{pitfall}
 
+\subsection{Breadcrumbs}\label{sec:breadcrumbs}
+
+Every page except the home page shows a trail above its title, such as
+Home / Geometry / Algebraic Geometry for \Verb|/geometry/algebraic-geometry/| (\cref{fig:breadcrumbs}).
+It's built from the page's URL by \Verb|_includes/breadcrumbs.html|, turned on by
+\Verb|breadcrumbs: true| in \Verb|_config.yml|:
+
+\begin{itemize}
+  \item Each folder of the URL that is itself a page becomes a link, named with that page's
+    \Verb|title|. Folders with no page are left out, so a post at
+    \Verb|/blog/2026/12/power-set-as-ring/| shows Home / Blog / Power Set as a Ring.
+  \item The last item is the page's own \Verb|title|. A page with no title (the 404 page) has no
+    trail.
+  \item There's nothing to maintain: a new note or section page gets its trail from its URL. Renaming a
+    section page's \Verb|title| renames its crumb everywhere.
+  \item \Verb|breadcrumbs: false| in a page's front matter hides the trail, except on collection index
+    pages and Tags, whose layout reads only the \Verb|_config.yml| setting.
+\end{itemize}
+
+\shot[0.6\linewidth]{breadcrumbs}{The breadcrumbs on the Algebraic Geometry index page.}{fig:breadcrumbs}
+
 \subsection{Moving a page}\label{sec:moving}
 
 Changing a note's or page's \Verb|permalink|, or a post's file name or date, moves it to a new URL,
