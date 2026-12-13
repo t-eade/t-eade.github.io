@@ -45,11 +45,12 @@ Entries live in \Verb|_data/glossary.yml|. The example file \Verb|glossary-entry
 
 \begin{pitfall}
   \begin{itemize}
-    \item \textbf{A missing key doesn't break the build.} The word shows unstyled, after an HTML comment:
+    \item \textbf{A key that isn't in the glossary stops the build}, naming the key and the page:
 \begin{errout}
-<!-- glossary: missing key "modules" -->modules is an abelian group
+Liquid Exception: Unknown glossary key "modules" in _algebra/rings.md: add it to _data/glossary.yml in <site>/_algebra/rings.md
 \end{errout}
-      After adding terms, search the built site for it: \Verb|grep -r "glossary: missing key" _site|.
+      This happens inside an HTML comment too, because Liquid still runs there: add the entry, or
+      leave the include out of an unfinished section until the term exists.
     \item \textbf{An apostrophe in single quotes} (\Verb|'it's'|) stops the build with a YAML error,
       reported by line and column:
 \begin{errout}

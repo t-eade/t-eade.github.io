@@ -25,29 +25,63 @@ Read the build output: a YAML mistake prints \Verb|Error:| but doesn't stop the 
 bundle exec rake proof
 \end{shell}
 
-Run this after every content change, before pushing. It builds the site for production, then checks
-every internal link, \Verb|#anchor| and image in \Verb|_site| with html-proofer. A good run ends:
+Run this after every content change, before pushing. It builds the site for production, then runs two
+checks on \Verb|_site|. A good run ends:
 
 \begin{errout}
-Checking 102 internal links
-Checking internal link hashes in 23 files
-Ran on 23 files!
+Checking 86 internal links
+Checking internal link hashes in 21 files
+Ran on 21 files!
 
 HTML-Proofer finished successfully.
+Opening 21 pages in msedge.exe ...
+Browser check finished: no MathJax errors, (???) or script errors on 21 pages.
 \end{errout}
 
-A failure lists each problem with the page and line in \Verb|_site|, and ends
-\Verb|HTML-Proofer found 1 failure!|. \Cref{part:troubleshooting} lists the messages. What it checks:
-
+\textbf{The link check} (html-proofer) reads the HTML Jekyll wrote. It checks:
 \begin{itemize}
   \item every internal link and \Verb|#anchor|, including anchors on other pages;
   \item every image exists and has non-empty \Verb|alt| text;
   \item script references.
 \end{itemize}
+A failure lists each problem with the page and line in \Verb|_site|, ends
+\Verb|HTML-Proofer found 1 failure!|, and the browser check doesn't run.
 
-What it can't see: anything MathJax or JavaScript does in the browser, so (???) for an undefined
-\Verb|\eqref|, MathJax errors, broken tooltips and missing glossary keys (a comment, not a link). Check
-those in a browser.
+\textbf{The browser check} opens every page in a headless browser, after MathJax and the site's
+scripts have run, and scrolls it once. It reports:
+\begin{itemize}
+  \item MathJax errors (red text in place of a formula), with MathJax's message;
+  \item unknown macros, which MathJax 4 shows as their name in red;
+  \item (???) from an \Verb|\eqref| to a label that isn't on the page;
+  \item maths left as plain text, because MathJax never found the formula: usually an unclosed brace,
+    which hides the closing delimiter;
+  \item script errors, console errors and files that failed to load.
+\end{itemize}
+Each problem is one line, naming the page, the \Verb|##| section and the TeX. On a copy of the site
+with one of each mistake:
+
+\begin{errout}
+Opening 21 pages in msedge.exe ...
+/algebra/groups/: script error: Uncaught TypeError: Cannot read properties of undefined (reading 'content') (/assets/js/main.min.js:8)
+/algebra/rings/: unknown macro \Morr in section "Errors": \Morr(X,Y)
+/algebra/rings/: \eqref shows (???) in section "Errors", label not on this page: \eqref{eq:nowhere}
+/algebra/rings/: MathJax error in section "Errors": Double exponent: use braces to clarify: x^1^2
+/algebra/rings/: maths shown as plain text in section "Errors" (often an unclosed brace): \[\frac{1}{2\]
+/algebra/rings/: maths shown as plain text in section "Errors" (often an unclosed brace): $\frac{1}{2$ and then more text.
+/notation/: MathJax error in section "Algebra": You can't use 'macro parameter character #' in math mode: \GL_n(k)
+Browser check found 7 problems.
+\end{errout}
+
+\Cref{part:troubleshooting} lists the causes. The browser check finds errors, not bad layout: after
+changing maths or scripts, still look at the page (equation numbers, tooltips, proofs folding). It
+can't see \Verb|\(...\)| used as delimiters, which kramdown turns into ordinary brackets
+(\cref{sec:maths-pitfalls}).
+
+\begin{note}[What the browser check needs]
+Chrome, or on Windows Edge when Chrome isn't installed; set \Verb|BROWSER_PATH| to the browser's
+\Verb|.exe| to choose another. It also needs a network connection, because MathJax loads from jsDelivr.
+The code is \Verb|_scripts/browser_check.rb|, using the Ferrum gem.
+\end{note}
 
 \begin{center}\small
 \begin{longtable}{@{}L{0.36\linewidth}L{0.58\linewidth}@{}}
@@ -55,9 +89,12 @@ those in a browser.
 Task & What it does \\
 \midrule
 \endhead
-\Verb|bundle exec rake proof| & Production build, then the internal check. Use this one. \\
-\Verb|bundle exec rake proof:internal| & The internal check on an existing \Verb|_site| (CI runs this
+\Verb|bundle exec rake proof| & Production build, the link check, then the browser check. Use this
+one. \\
+\Verb|bundle exec rake proof:internal| & The link check on an existing \Verb|_site| (CI runs this
 after its own build). \\
+\Verb|bundle exec rake proof:browser| & The browser check on an existing \Verb|_site| (CI runs this
+too). \\
 \Verb|bundle exec rake proof:external| & Internal and external links on an existing \Verb|_site| (the
 weekly workflow). \\
 \Verb|bundle exec rake guide| & Rebuilds this guide's PDF. \\
@@ -68,7 +105,7 @@ weekly workflow). \\
 \end{center}
 
 \begin{note}[Windows]
-html-proofer needs libcurl, even for the internal check. If it's missing, install it once from an
+html-proofer needs libcurl, even for the link check. If it's missing, install it once from an
 administrator terminal: \Verb|ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl|.
 \end{note}
 
@@ -80,6 +117,8 @@ Jekyll site to Pages''):
   \item builds the site with \Verb|JEKYLL_ENV=production|;
   \item runs \Verb|bundle exec rake proof:internal|: a broken link, anchor or image fails the run, so
     nothing is deployed;
+  \item runs \Verb|bundle exec rake proof:browser| in the runner's Chrome: any problem it reports
+    fails the run too;
   \item uploads \Verb|_site| and deploys it to GitHub Pages.
 \end{enumerate}
 Watch it in the repository's Actions tab. To redeploy without a commit, open the workflow there and use
@@ -136,6 +175,10 @@ in a browser:
 The section numbering relies on MathJax internals (its tags object and startup hooks), and
 \Verb|site.js| relies on the markup MathJax generates (\Verb|mjx-container|, \Verb|data-mjx-href| and the
 \Verb|mjx-eqn:| ids). Category Theory Basics has a labelled equation, (2.1), to test with.
+
+The browser check relies on MathJax too: on its list of formulas, its MathML output, and on how it
+marks errors (\Verb|<merror>|) and unknown macros (red text). After an upgrade, add the mistakes from
+\cref{sec:building} to a copy of the site and check that \Verb|rake proof:browser| still reports each one.
 
 \subsection{Where things live}
 

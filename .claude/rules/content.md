@@ -43,7 +43,8 @@ toc_sticky: true
   on what the page says. Without one, notes and posts use their first paragraph and other pages the
   site description.
 - **`toc`:** set `toc: true` and `toc_sticky: true` only once the page has a `##` heading. With none,
-  the theme shows an empty "On this page" box and its scroll-spy throws a script error.
+  the theme shows an empty "On this page" box and its scroll-spy throws a script error, which the
+  proof's browser check reports.
 - **`order`:** keep it unique: two notes with the same `order` give the pager an arbitrary order, with
   no warning.
 - **Posts:** file `_posts/YYYY-MM-DD-slug.md`; a future date means the post isn't built at all.
@@ -126,8 +127,8 @@ Associativity is inherited from composition of functions $\eqref{eq:assoc-set}$.
 - Labels: `eq:` prefix, lowercase and hyphenated. Numbers are (section.n), restarting at each `##`;
   (0.n) before the first `##`.
 - `\eqref` finds labels on the same page only; elsewhere it shows (???). Link to the box or section
-  instead, never to `#mjx-eqn:…` (the proof fails: MathJax creates that id in the browser). Neither
-  the build nor the proof sees an undefined label, so check `\eqref`s in the browser.
+  instead, never to `#mjx-eqn:…` (the proof fails: MathJax creates that id in the browser). The
+  proof's browser check reports an undefined label: `\eqref shows (???) …, label not on this page`.
 
 ## Footnotes
 
@@ -144,9 +145,9 @@ Keep these inline, on one line inside the sentence:
 - `{% include cite.html key="riehl" text="Riehl's book" %}` uses my wording (`loc` works too).
 - `{% include term.html key="isomorphism" text="isomorphisms" %}` marks a glossary term (`text`
   optional).
-- An unknown cite key fails the proof (`#ref-unknown-…`). A missing glossary key only leaves a
-  `<!-- glossary: missing key "..." -->` comment: grep `_site` for it after adding terms. New sources
-  and terms go in `_data/` (see the data-files rule).
+- An unknown cite key fails the proof (`#ref-unknown-…`). An unknown glossary key stops the build
+  (`Unknown glossary key "..." in <page>`), even inside an HTML comment. New sources and terms go in
+  `_data/` (see the data-files rule).
 - Notes and posts end with an automatic References section listing the sources they cite.
 
 ## Diagrams

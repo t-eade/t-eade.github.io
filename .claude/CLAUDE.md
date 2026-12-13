@@ -13,8 +13,10 @@ the stack and local setup.
 
 - `bundle exec jekyll serve`: preview at http://127.0.0.1:4000/.
 - `bundle exec rake proof`: production build, then html-proofer checks every internal link, `#anchor`
-  and image. **Run it after every content or template change, before committing.** CI runs the same
-  check (`rake proof:internal`) and a failure stops the deploy.
+  and image, then the browser check opens every page in headless Chrome or Edge and reports MathJax
+  errors, unknown macros, (???) from `\eqref`, maths left as plain text and script errors.
+  **Run it after every content or template change, before committing.** CI runs the same checks
+  (`rake proof:internal`, `rake proof:browser`) and a failure stops the deploy.
 - `bundle exec rake guide`: rebuild the user guide PDF (LuaLaTeX).
 - `bundle exec rake card`: rebuild the social preview card from its LaTeX source (pdflatex, Inkscape),
   writing to the `og_image` path.
@@ -23,10 +25,11 @@ the stack and local setup.
 - `bundle exec rake proof:external` also checks external links; the weekly workflow
   `.github/workflows/external-links.yml` runs it.
 - On Windows html-proofer needs libcurl: `ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl`.
+- The browser check (`_scripts/browser_check.rb`) uses Chrome, or Edge on Windows without Chrome;
+  `BROWSER_PATH` overrides. It needs the network, since MathJax comes from jsDelivr.
 
-The proof can't see what happens in the browser. After changing maths, equations, glossary terms or
-scripts, also check the page in a browser: no red MathJax errors, no (???) from `\eqref`, tooltips
-open, no console errors.
+The browser check finds errors, not bad layout. After changing maths, equations or scripts, still look
+at the page: equation numbers are right, tooltips open, proofs fold.
 
 ## Hard rules
 
@@ -74,6 +77,7 @@ open, no console errors.
 | All site JavaScript | `assets/js/site.js` |
 | The one layout for notes and posts | `_layouts/content.html` (wraps the theme's `single`) |
 | Build-stopping checks | `_plugins/build_error.rb` (`{{ "message" \| build_error }}`) |
+| Browser check of the built site | `_scripts/browser_check.rb` (`rake proof:browser`) |
 | Site settings, defaults, exclude list | `_config.yml` |
 
 ## Commits

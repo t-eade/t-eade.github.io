@@ -1,7 +1,8 @@
-# Link and image checks for the built site, using html-proofer.
+# Checks of the built site: links and images with html-proofer, then every page in a headless browser.
 #
-#   bundle exec rake proof            build (production) and run the internal check: run this after content changes
+#   bundle exec rake proof            build (production), the internal check, then the browser check: run this after content changes
 #   bundle exec rake proof:internal   internal check on an existing _site (CI runs this after its own build)
+#   bundle exec rake proof:browser    browser check on an existing _site: MathJax errors, (???) from \eqref, script errors (CI too)
 #   bundle exec rake proof:external   internal + external links on an existing _site (weekly workflow)
 #   bundle exec rake guide            rebuild the user guide PDF (docs/user-guide/user-guide.pdf) with LuaLaTeX
 #   bundle exec rake card             rebuild the social preview card (og_image) from its LaTeX source
@@ -43,9 +44,10 @@ def proof(options)
   HTMLProofer.check_directory(SITE_DIR, Marshal.load(Marshal.dump(options))).run
 end
 
-desc "Build the site for production and check internal links, anchors and images"
+desc "Build the site for production, check internal links, anchors and images, then check every page in a browser"
 task proof: :build do
   proof(INTERNAL_OPTIONS)
+  Rake::Task["proof:browser"].invoke
 end
 
 task :build do
@@ -103,5 +105,12 @@ namespace :proof do
   desc "Check internal and external links in an existing _site"
   task :external do
     proof(EXTERNAL_OPTIONS)
+  end
+
+  # _scripts/browser_check.rb explains what it reports. Needs Chrome or Edge, and the network for MathJax.
+  desc "Open every page of an existing _site in a headless browser: MathJax errors, (???), script errors"
+  task :browser do
+    require_relative "_scripts/browser_check"
+    BrowserCheck.run(SITE_DIR)
   end
 end

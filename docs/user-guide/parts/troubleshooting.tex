@@ -3,7 +3,8 @@
 \section{Messages and symptoms}\label{sec:troubleshooting}
 
 Every message below was produced on a copy of the site. ``Build'' means \Verb|jekyll build| (or the
-first half of \Verb|rake proof|); ``proof'' means the html-proofer check.
+first step of \Verb|rake proof|); ``proof'' means its link check (html-proofer), and ``browser check''
+its last step (\cref{sec:building}).
 
 \begingroup\footnotesize
 \begin{longtable}{@{}L{0.38\linewidth}L{0.27\linewidth}L{0.29\linewidth}@{}}
@@ -30,7 +31,10 @@ unclosed \Verb|{% ... %}|, or a stray \Verb|{%| in the text or maths. & Close th
 \Verb|{%| in TeX. \\
 \Verb|(<site>/_data/glossary.yml): did not find expected key while parsing a block mapping at line 50 column 3 (Psych::SyntaxError)| &
 Invalid YAML in a data file, typically an apostrophe in single quotes. & Write \Verb|''| for an
-apostrophe; check the line given (\cref{sec:glossary}). \\[4pt]
+apostrophe; check the line given (\cref{sec:glossary}). \\
+\Verb|Liquid Exception: Unknown glossary key "modules" in _algebra/rings.md: add it to _data/glossary.yml| &
+A \Verb|term.html| key that isn't in \Verb|glossary.yml|, even in an HTML comment. & Fix the key or add the
+entry (\cref{sec:glossary}). \\[4pt]
 \multicolumn{3}{@{}l}{\textbf{The build continues, but the output is wrong}} \\[2pt]
 \Verb|Error: YAML Exception reading <site>/_algebra/modules.md: ... mapping values are not allowed in this context| &
 An unquoted colon in a front matter value. The page is built without its front matter. & Quote the
@@ -58,11 +62,24 @@ wrong \Verb|link| in \Verb|glossary.yml| (or \Verb|notation.yml|). & Fix the lin
 \Verb|alt|. & Add a plain description (\cref{sec:diagrams}). \\
 \Verb|internal image /assets/diagrams/svg/posts/symdiff.svg does not exist| & A wrong image path. & Fix
 the path. \\[4pt]
+\multicolumn{3}{@{}l}{\textbf{The browser check fails}} \\[2pt]
+\Verb|\eqref shows (???) in section "Errors", label not on this page: \eqref{eq:nowhere}| & \Verb|\eqref| to a
+label that doesn't exist on this page. & Fix the label; across pages, link to the box
+(\cref{sec:equations}). \\
+\Verb|unknown macro \Morr in section "Errors": \Morr(X,Y)| & A typo in a macro name, or a macro missing
+from \Verb|notation.yml|. MathJax shows the name in red. & Fix the name, or add the macro
+(\cref{sec:notation}). \\
+\Verb|MathJax error in section "Errors": Double exponent: use braces to clarify: x^1^2| & Invalid TeX; the
+message is MathJax's. The formula shows as red text. & Fix the TeX. \\
+\Verb|MathJax error ...: You can't use 'macro parameter character #' in math mode: \GL_n(k)| & A macro
+with \Verb|#1| but no \Verb|args| in \Verb|notation.yml|. & Add \Verb|args| (\cref{sec:notation}). \\
+\Verb|maths shown as plain text in section "Errors" (often an unclosed brace): \[\frac{1}{2\]| & An unclosed
+\Verb|{| hides the closing \Verb|$| or \Verb|$$| from MathJax, so it never finds the formula. & Close the
+brace. \\
+\Verb|script error: Uncaught TypeError: Cannot read properties of undefined (reading 'content') (/assets/js/main.min.js:8)| &
+\Verb|toc: true| on a page with no headings; the page also shows an empty ``On this page'' box. &
+Remove the \Verb|toc| lines until there's a \Verb|##| (\cref{sec:toc}). \\[4pt]
 \multicolumn{3}{@{}l}{\textbf{Only visible in the browser}} \\[2pt]
-(???) where an equation number should be & \Verb|\eqref| to a label that doesn't exist on this page. &
-Fix the label; across pages, link to the box (\cref{sec:equations}). \\
-Red text: ``You can't use 'macro parameter character \#' in math mode'' & A macro with \Verb|#1| but no
-\Verb|args| in \Verb|notation.yml|. & Add \Verb|args| (\cref{sec:notation}). \\
 Raw \Verb|$...$| on the page & \Verb|mathjax: false| on a page with maths. & Delete that line. \\
 TeX shown as plain text in brackets, such as ``(x\^{}2)'' & \Verb|\(...\)| or \Verb|\[...\]| used as delimiters. &
 Use \Verb|$...$| and \Verb|$$...$$| (\cref{sec:maths}). \\
@@ -72,11 +89,6 @@ Braces vanish, italics appear in maths, a paragraph becomes a table, part of a f
 price turns into maths & Markdown or Liquid processed the inline maths. & \Cref{sec:maths-pitfalls}. \\
 An equation's line breaks are lost & A numbered environment not wrapped in \Verb|$$|. & Wrap it in
 \Verb|$$| on lines of their own. \\
-A word with no tooltip, and \Verb|<!-- glossary: missing key "..." -->| in the HTML & A glossary key
-that doesn't exist. & Fix the key or add the entry. \\
-An empty ``On this page'' box; \Verb|TypeError: Cannot read properties of undefined (reading 'content')|
-in the console & \Verb|toc: true| on a page with no headings. & Remove the \Verb|toc| lines until there's a
-\Verb|##|. \\
 A footnote's text in a post's summary on Tags or related posts & A footnote in the first paragraph. &
 Move it to a later paragraph. \\
 A diagram sits off-centre with empty space beside it & dvisvgm's bounding box counted a clipped-away

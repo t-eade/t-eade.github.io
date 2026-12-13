@@ -26,9 +26,10 @@ ruby _scripts/new.rb note algebra "Rings and Ideals"
     \Verb|http://localhost:4000/algebra/rings-and-ideals/| (\cref{sec:building}). The preview shows
     the page even while placeholders are left.
   \item \textbf{Run the proof:} \Verb|bundle exec rake proof|. It stops while any
-    \Verb|PLACEHOLDER:| is left, and otherwise must end with \Verb|HTML-Proofer finished successfully.|
-  \item \textbf{Check in the browser} what the proof can't: the maths renders, no \Verb|\eqref|
-    shows (???), tooltips open.
+    \Verb|PLACEHOLDER:| is left, and otherwise must end with \Verb|Browser check finished: no MathJax
+    errors, (???) or script errors on ... pages.|
+  \item \textbf{Look at the page} in the preview: the proof finds errors, not bad layout, so check the
+    equation numbers, tooltips and proofs.
   \item \textbf{Commit and push.} The commit message is one plain sentence in the past tense, such as
     ``Added the first notes on rings and ideals''. Pushing to \Verb|main| deploys: watch the run in
     the repository's Actions tab, and when it's green the note is live at

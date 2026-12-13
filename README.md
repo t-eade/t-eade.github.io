@@ -35,6 +35,7 @@ Each note shows a status (stub, in progress or complete) and a list of recent ch
 | [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme, dark skin | 4.28.1 |
 | [MathJax](https://www.mathjax.org/) (CHTML, Euler font), from jsDelivr | 4.1.3 |
 | [html-proofer](https://github.com/gjtorikian/html-proofer), for link and image checks | 5.2.3 |
+| [Ferrum](https://github.com/rubycdp/ferrum), for the browser check (headless Chrome or Edge) | 1.0.0 |
 | GitHub Actions and GitHub Pages | |
 | Diagrams: TikZ, compiled with `latex` and converted to SVG with `dvisvgm` | |
 
@@ -46,7 +47,8 @@ _posts/                  blog posts (YYYY-MM-DD-slug.md)
 _data/                   glossary, notation (also defines the MathJax macros), references, navigation
                          (the menu, the Reference page's cards and the footer links)
 _includes/, _layouts/    citations, glossary terms, status badges, recent changes, the note pager
-_plugins/build_error.rb  stops the build on invalid front matter
+_plugins/build_error.rb  stops the build on invalid front matter or an unknown glossary key
+_scripts/                new.rb (starts a note or post), browser_check.rb (the browser check)
 assets/css/custom.css    box styles, numbering and every colour
 assets/js/site.js        tooltips, collapsible proofs, equation references
 assets/diagrams/         TikZ sources and their SVGs
@@ -63,8 +65,14 @@ You need Ruby (CI uses 3.3) and Bundler.
 bundle install
 bundle exec jekyll serve      # http://127.0.0.1:4000/, rebuilds on save
 bundle exec jekyll build      # build into _site/ without serving
-bundle exec rake proof        # production build, then check every internal link, #anchor and image
+bundle exec rake proof        # production build, check every internal link, #anchor and image,
+                              # then open every page in a headless browser (see below)
 ```
+
+The browser check (`rake proof:browser` on its own) catches what only shows once MathJax and the
+scripts have run: MathJax errors, unknown macros, (???) from `\eqref`, maths left as plain text and
+script errors. It uses Chrome, or Edge on Windows without Chrome (set `BROWSER_PATH` to choose), and
+needs the network for MathJax.
 
 On Windows, html-proofer needs libcurl. Install it once from an administrator terminal:
 
@@ -75,8 +83,8 @@ ridk exec pacman -S --needed mingw-w64-ucrt-x86_64-curl
 ## Deployment
 
 Every push to `main` runs [the deploy workflow](.github/workflows/jekyll.yml): it builds the site,
-checks every internal link, anchor and image with `rake proof:internal`, and deploys to GitHub Pages
-only if the check passes. A [separate workflow](.github/workflows/external-links.yml) checks external
+checks every internal link, anchor and image with `rake proof:internal`, opens every page in headless
+Chrome with `rake proof:browser`, and deploys to GitHub Pages only if both checks pass. A [separate workflow](.github/workflows/external-links.yml) checks external
 links every Monday, so a site that's down elsewhere never blocks a deploy.
 
 ## Writing content

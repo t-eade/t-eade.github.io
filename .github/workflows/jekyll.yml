@@ -38,6 +38,11 @@ jobs:
       - name: Check internal links and images
         run: bundle exec rake proof:internal
 
+      # Every page in headless Chrome (preinstalled on the runner): a MathJax error, (???) from an
+      # \eqref, maths left as plain text or a script error fails the build, so nothing is deployed.
+      - name: Check every page in a browser
+        run: bundle exec rake proof:browser
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

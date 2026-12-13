@@ -43,7 +43,10 @@ each `##`; clicking an `\eqref`, and loading a page with an equation `#hash`, st
 opens a closed proof. The section numbering relies on MathJax internals (the tags object and the
 `startup.ready` pre-filter plus `tagformat` in the head include), and `site.js` on MathJax's markup
 (`mjx-container`, `data-mjx-href`, the `mjx-eqn:` ids). Category Theory Basics has a labelled
-equation to test with.
+equation to test with. The browser check (`_scripts/browser_check.rb`) relies on MathJax too:
+`MathJax.startup.document.math`, `startup.toMML`, `<merror data-mjx-error>` and the red `mathcolor`
+of an unknown macro. Break a copy of the site (an unknown macro, `x^1^2`, an unknown `\eqref`, an
+unclosed brace) and check each is still reported.
 
 ## Colours (`assets/css/custom.css`)
 
@@ -69,7 +72,7 @@ equation to test with.
 
 `{{ "message" | build_error }}` (`_plugins/build_error.rb`) stops the build with that message, shown as
 "Liquid Exception: …". Use it for any front matter an include can't render, and name the page in the
-message. The status and recent-changes includes already use it.
+message. The status, recent-changes and glossary-term includes already use it.
 
 ## Settings (`_config.yml`)
 

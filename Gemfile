@@ -25,4 +25,6 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 group :test do
   gem "html-proofer", "~> 5.2"
   gem "rake", "~> 13.0"
+  # Browser check of the built site (MathJax errors, (???), script errors): bundle exec rake proof:browser
+  gem "ferrum", "~> 1.0"
 end

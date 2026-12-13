@@ -133,7 +133,7 @@ a page & the site-wide description & --- \\
 
 A post's \Verb|description| is never shown in lists of posts: they always show its first paragraph.
 
-\subsection{Table of contents}
+\subsection{Table of contents}\label{sec:toc}
 
 \Verb|toc: true| adds an ``On this page'' box listing the page's headings, and \Verb|toc_sticky: true|
 keeps it beside the text as you scroll. The automatic References heading is included
@@ -142,7 +142,8 @@ keeps it beside the text as you scroll. The automatic References heading is incl
 \begin{pitfall}
   \Verb|toc: true| on a page with no \Verb|##| heading shows an empty ``On this page'' box, and the
   theme's script stops with \Verb|TypeError: Cannot read properties of undefined (reading 'content')|
-  in the browser console (\cref{fig:bad-empty-toc}). Add the two \Verb|toc| lines only once the page
+  in the browser console when the page scrolls (\cref{fig:bad-empty-toc}). The proof's browser check
+  reports it as a script error. Add the two \Verb|toc| lines only once the page
   has a heading.
 \end{pitfall}
 
