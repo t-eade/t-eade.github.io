@@ -137,7 +137,7 @@ $$
 $$
 
 such that $\id_X\in\Mor_{\cat A}(X,X)$ for every $X\in\cat A$, and $g\circ f\in\Mor_{\cat A}(X,Z)$ whenever
-$f\in\Mor_{\cat A}(X,Y)$ and $g\in\Mor_{\cat A}(Y,Z)$. Composition and identities are then inherited from $\cat B$.
+$f\in\Mor_{\cat A}(X,Y)$ and $g\in\Mor_{\cat A}(Y,Z)$.
 
 The subcategory $\cat A$ is *full* if
 
