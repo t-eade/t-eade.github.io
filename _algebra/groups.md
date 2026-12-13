@@ -8,7 +8,7 @@ last_modified_at: 2026-12-09
 order: 1
 ---
 
-<!-- <figure class="diagram">
+<!-- <figure class="diagram-figure">
 <img
 src="{{ '/assets/diagrams/svg/diagram.svg' | relative_url }}"
 alt="Description"

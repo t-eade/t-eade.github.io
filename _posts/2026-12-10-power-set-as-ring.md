@@ -6,7 +6,7 @@ categories: [algebra]
 tags: [rings, ring-isomorphisms, boolean-rings, power-sets, examples, exercises]
 ---
 
-In this post, I will be going through my solution to exercise III.2.3 in {% include cite.html key="aluffi" text="*Aluffi's book*" %}. Paraphrasing, the question states: 
+In this post, I will be going through my solution to exercise III.2.3 in {% include cite.html key="aluffi" text="Aluffi's book" %}. Paraphrasing, the question states: 
 
 > Let $S$ be a set, consider the power set ring $\mathscr P(S)$ (set of subsets of $S$) and the ring $(\Z/2\Z)^S$. Prove that these two rings are isomorphic. 
 
