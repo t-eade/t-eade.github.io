@@ -29,7 +29,7 @@ of shaping how they process new information. So let's apply these questions to c
 
 The who, where and when are pretty easy. Category theory was introduced in the 1940s by Samuel Eilenberg and Saunders Mac Lane,
 working in the United States, initially to make sense of "natural" constructions in algebraic topology and homological algebra
-(see [here](https://en.wikipedia.org/wiki/Category_theory#Historical_notes)). Their original version was 
+(see the [historical notes on Wikipedia](https://en.wikipedia.org/wiki/Category_theory#Historical_notes)). Their original version was 
 far less polished than what is taught today.
 
 Emmy Noether, a major influence on Mac Lane, championed the idea that understanding a mathematical structure means understanding the 
