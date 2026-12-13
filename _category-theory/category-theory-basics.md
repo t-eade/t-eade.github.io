@@ -6,7 +6,7 @@ toc: true
 toc_sticky: true
 excerpt: "Definitions, examples and constructions, following Aluffi, Vakil and Riehl."
 status: in-progress
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 changes:
   - date: 2026-12-12
     note: Stated the associativity and subcategory conditions in full, and completed the proof for isomorphisms of groups
@@ -65,7 +65,7 @@ $$
 \circ:\Mor_{\cat C}(Y,Z)\times\Mor_{\cat C}(X,Y)\rightarrow\Mor_{\cat C}(X,Z)
 $$
 
-we call the *composition* operator, which is associative: for any $f\in\Mor_{\cat C}(W,X)$, $g\in\Mor_{\cat C}(X,Y)$ and
+we call the *composition* operator, which is associative: for any $W,X,Y,Z\in\obj(\cat C)$ and $f\in\Mor_{\cat C}(W,X)$, $g\in\Mor_{\cat C}(X,Y)$ and
 $h\in\Mor_{\cat C}(Y,Z)$,
 
 $$

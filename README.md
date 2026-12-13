@@ -61,7 +61,7 @@ _config.yml              site settings
 
 ## Running locally
 
-You need Ruby (CI uses 3.3) and Bundler.
+You need Ruby (CI uses 4.0) and Bundler.
 
 ```sh
 bundle install
