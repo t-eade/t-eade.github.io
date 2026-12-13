@@ -1,5 +1,4 @@
 Created _posts/2026-12-10-units-in-a-product-of-rings.md.
-Existing categories: algebra
 Existing tags: boolean-rings, category-theory, examples, exercises, power-sets, ring-isomorphisms, rings
 
 Next:

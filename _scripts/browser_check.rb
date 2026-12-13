@@ -7,6 +7,7 @@
 #   - MathJax errors (red text: a TeX typo, an unknown macro), with the TeX and its ## section;
 #   - (???) from an \eqref whose label isn't on the page;
 #   - uncaught script errors, console errors and failed loads (a missing script, say).
+# It skips the redirect stubs that redirect_from: writes.
 #
 # The site is served from _site on a free local port. MathJax comes from jsDelivr, so the check
 # needs a network connection. The browser is BROWSER_PATH if set; otherwise Ferrum finds Chrome,
@@ -95,7 +96,11 @@ module BrowserCheck
 
   def run(site_dir)
     abort "No #{site_dir} folder: build the site first (bundle exec jekyll build)." unless Dir.exist?(site_dir)
-    pages = Dir.glob("**/*.html", base: site_dir).sort.map { |file| url_path(file) }
+    files = Dir.glob("**/*.html", base: site_dir).sort
+    # Skip redirect_from stubs (jekyll-redirect-from): they hold no content, and they jump to the
+    # live site, where a page that moved in this build doesn't exist yet.
+    files.reject! { |file| File.read(File.join(site_dir, file)).include?("<title>Redirecting&hellip;</title>") }
+    pages = files.map { |file| url_path(file) }
 
     server = WEBrick::HTTPServer.new(Port: 0, BindAddress: "127.0.0.1", DocumentRoot: site_dir,
                                      Logger: WEBrick::Log.new(File::NULL), AccessLog: [])

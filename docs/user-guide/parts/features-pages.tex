@@ -11,7 +11,7 @@ Git Bash.
 
 \begin{shell}
 ruby _scripts/new.rb note <collection> "<title>" [--order N]
-ruby _scripts/new.rb post "<title>" [--category NAME]... [--tag NAME]...
+ruby _scripts/new.rb post "<title>" [--tag NAME]...
 ruby _scripts/new.rb collection "<title>" [--under PAGE]
 ruby _scripts/new.rb --help
 \end{shell}
@@ -45,9 +45,9 @@ Order 2 is already taken. To insert this note, raise these notes' order by 1 (no
 
 \begin{itemize}
   \item The file is \Verb|_posts/YYYY-MM-DD-slug.md| with today's date.
-  \item \Verb|--category| and \Verb|--tag| take one lowercase, hyphenated name each; repeat them for
-    more. (Don't separate names with commas: PowerShell treats a comma as an array.) The command
-    prints the tags and categories already in use and points out any new ones:
+  \item \Verb|--tag| takes one lowercase, hyphenated name; repeat it for more. (Don't separate names
+    with commas: PowerShell treats a comma as an array.) The command prints the tags already in use
+    and points out any new ones:
 \begin{errout}
 New tags (check they aren't near-duplicates): ring
 \end{errout}
@@ -135,7 +135,8 @@ A title whose file exists & \Verb|Error: _algebra/rings-and-ideals.md already ex
 A title whose permalink is used by another file & \Verb|Error: the permalink /algebra/modules/ is already used by _algebra/old-modules.md. Choose a different title.| \\
 Quotes broken by the shell & \Verb|Error: too many words after the title ("Transformations"). Put the whole title in one pair of double quotes.| \\
 \Verb|--order 0| & \Verb|Error: --order needs a whole number of 1 or more, e.g. --order 2.| \\
-\Verb|--tag| on a note & \Verb|Error: --category and --tag are for posts only (tags on a note fail the proof).| \\
+\Verb|--tag| on a note & \Verb|Error: --tag is for posts only (tags on a note fail the proof).| \\
+\Verb|--category algebra| & \Verb|Error: --category was removed: posts are grouped by tags only. Use --tag instead.| \\
 \Verb|--tag "Ring Theory"| & \Verb|Error: Tag "Ring Theory" must be lowercase letters and digits, joined by hyphens (e.g. ring-isomorphisms).| \\
 An unknown option & \Verb|Error: unknown option --draft.| \\
 \Verb|collection "Algebra"| (a collection, or a folder such as \Verb|_posts|, already has the name) & \Verb|Error: there is already a collection or folder called algebra. Choose a different title.| \\
@@ -164,7 +165,8 @@ title, URL, summary and the options below. \Cref{tab:front-matter} lists every f
 \begin{itemize}
   \item \textbf{Notes} (collections) need \Verb|title|, \Verb|permalink|, \Verb|excerpt| and
     \Verb|order|, and usually \Verb|status| and \Verb|last_modified_at|.
-  \item \textbf{Posts} need \Verb|title| and \Verb|description|. Their date comes from the file name.
+  \item \textbf{Posts} need \Verb|title| and \Verb|description|. Their date comes from the file name,
+    and their URL from the date and the file name (\cref{sec:qs-post}).
   \item \textbf{Pages} (top-level \Verb|*.md| files and \Verb|_pages/|) need \Verb|title|,
     \Verb|description| and \Verb|permalink|. A new top-level page also needs a link from the menu,
     the Reference page or the footer, all set in \Verb|_data/navigation.yml| (\cref{sec:nav}).
@@ -219,7 +221,7 @@ keeps it beside the text as you scroll. The automatic References heading is incl
 
 MathJax loads on every page by default (\Verb|mathjax: true| in the defaults). Pages with no maths set
 \Verb|mathjax: false|, so readers don't download it: the home page, About, Blog, Exercises,
-References, the four collection index pages, Geometry, Tags, Categories and 404. Notes and posts keep it on.
+References, the four collection index pages, Geometry, Tags and 404. Notes and posts keep it on.
 
 \begin{pitfall}
   With \Verb|mathjax: false| any maths on the page shows as raw TeX, \Verb|$R$| and all
@@ -310,15 +312,14 @@ Liquid Exception: note_collections: differential-geometri has no index page (a p
 \end{errout}
 \end{pitfall}
 
-\section{Tags, categories and the listing pages}\label{sec:tags}
+\section{Tags and the listing pages}\label{sec:tags}
 
-Tags and categories are for \textbf{posts only}.
+Tags are for \textbf{posts only}, and they are the only way posts are grouped: the site doesn't use
+Jekyll's categories.
 
 \begin{itemize}
   \item \Verb|tags: [rings, units, exercises]|: lowercase and hyphenated. \Verb|/tags/| lists posts by
     tag, and each tag at the end of a post links there.
-  \item \Verb|categories: [algebra]|: listed on \Verb|/categories/|, and part of the post's URL
-    (\cref{sec:qs-post}).
   \item \Verb|/exercises/| lists the posts tagged \Verb|exercises|, newest first, and \Verb|/blog/|
     lists every post.
   \item Posts also get ``You may also enjoy'', the theme's related posts, at the end.
@@ -332,7 +333,16 @@ Tags and categories are for \textbf{posts only}.
 
   internally linking to /tags/#modules; the file exists, but the hash 'modules' does not
 \end{errout}
-  \textbf{Fix:} don't add \Verb|tags| (or \Verb|categories|) to notes.
+  \textbf{Fix:} don't add \Verb|tags| to notes.
+\end{pitfall}
+
+\begin{pitfall}[Categories on a post stop the build]
+  A post with \Verb|categories:| stops every build, including \Verb|jekyll serve|, because the theme
+  would link each category to a \Verb|/categories/| page that doesn't exist:
+\begin{errout}
+Liquid Exception: Categories are not used: delete categories: from _posts/2026-12-07-firstpost.md and use tags: instead in <site>/_layouts/content.html
+\end{errout}
+  \textbf{Fix:} delete the \Verb|categories:| line and give the post a tag instead.
 \end{pitfall}
 
 \section{Other page features}\label{sec:other}
@@ -383,6 +393,31 @@ Liquid Exception: Section card /tag/ matches no page (_includes/home/sections.ht
 \end{errout}
   \end{itemize}
 \end{pitfall}
+
+\subsection{Moving a page}\label{sec:moving}
+
+Changing a note's or page's \Verb|permalink|, or a post's file name or date, moves it to a new URL,
+and links to the old one from elsewhere stop working. \Verb|redirect_from:| (the
+\Verb|jekyll-redirect-from| plugin) keeps the old URL working: list it in the moved page's front
+matter, and the build writes a small page there that sends readers on to the new one.
+
+\begin{yamlcode}
+permalink: /algebra/rings-and-ideals/
+redirect_from: /algebra/rings/   # or a list: [/algebra/rings/, /algebra/ideals/]
+\end{yamlcode}
+
+The two posts written before posts moved under \Verb|/blog/| keep their old URLs this way.
+
+\begin{itemize}
+  \item Still update the site's own links to the new URL. The link check passes a link to the old
+    URL, since the redirect page exists, but an \Verb|#anchor| on it fails: the redirect page has no
+    boxes or headings.
+  \item In a production build the redirect sends readers to the live site (\Verb|url:| in
+    \Verb|_config.yml|), where a page moved in that build isn't yet, so the browser check skips
+    redirect pages.
+  \item If another page still has the old URL, no redirect is written and nothing says so: that
+    page keeps the URL.
+\end{itemize}
 
 \subsection{The home page}\label{sec:home}
 

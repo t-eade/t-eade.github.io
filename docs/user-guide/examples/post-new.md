@@ -1,7 +1,6 @@
 ---
 title: "Units in a Product of Rings"
 description: "My solution to an exercise in Aluffi's Algebra: Chapter 0 on the units of a product of rings."
-categories: [algebra]
 tags: [rings, units, exercises]
 ---
 

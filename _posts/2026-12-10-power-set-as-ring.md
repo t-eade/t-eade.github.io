@@ -2,8 +2,8 @@
 layout: content
 title: "Power Set as a Ring"
 description: "My solution to exercise III.2.3 in Aluffi's Algebra: Chapter 0: the power set ring of a set S is isomorphic to the ring of functions from S to Z/2Z."
-categories: [algebra]
 tags: [rings, ring-isomorphisms, boolean-rings, power-sets, examples, exercises]
+redirect_from: /algebra/2026/12/10/power-set-as-ring.html   # its URL before posts moved under /blog/
 ---
 
 In this post, I will be going through my solution to exercise III.2.3 in {% include cite.html key="aluffi" text="Aluffi's book" %}. Paraphrasing, the question states: 

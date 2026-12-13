@@ -9,7 +9,13 @@ layout: single
 
   Production builds (bundle exec rake proof, the deploy workflow) stop while a page still has
   "PLACEHOLDER:" text from _scripts/new.rb; jekyll serve (development) shows the page as it is.
+
+  Every build stops on a post with categories: posts are grouped by tags only, and the theme would
+  link each category to a /categories/ page that no longer exists.
 {%- endcomment -%}
+{%- if page.collection == "posts" and page.categories.size > 0 -%}
+  {{- "Categories are not used: delete categories: from " | append: page.path | append: " and use tags: instead" | build_error -}}
+{%- endif -%}
 {%- if jekyll.environment == "production" -%}
   {%- assign placeholder_check = page.title | append: " " | append: page.excerpt | append: " " | append: page.description | append: " " | append: content -%}
   {%- if placeholder_check contains "PLACEHOLDER:" -%}

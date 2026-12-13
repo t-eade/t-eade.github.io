@@ -22,7 +22,7 @@ HELP = <<~TEXT
 
   Usage:
     ruby _scripts/new.rb note <collection> "<title>" [--order N]
-    ruby _scripts/new.rb post "<title>" [--category NAME]... [--tag NAME]...
+    ruby _scripts/new.rb post "<title>" [--tag NAME]...
     ruby _scripts/new.rb collection "<title>" [--under PAGE]
     ruby _scripts/new.rb --help
 
@@ -31,7 +31,7 @@ HELP = <<~TEXT
   Examples:
     ruby _scripts/new.rb note algebra "Rings and Ideals"
     ruby _scripts/new.rb note algebraic-geometry "Affine Varieties" --order 2
-    ruby _scripts/new.rb post "Units in a Product of Rings" --category algebra --tag rings --tag exercises
+    ruby _scripts/new.rb post "Units in a Product of Rings" --tag rings --tag exercises
     ruby _scripts/new.rb collection "Topology"
     ruby _scripts/new.rb collection "Riemann Surfaces" --under geometry
 
@@ -39,7 +39,6 @@ HELP = <<~TEXT
     --order N        Notes: the note's position in its collection. Default: one more than the
                      highest. If N is already taken, the notes that would need their order
                      raised are listed; none of them is changed.
-    --category NAME  Posts: a category (it becomes part of the URL). Repeat for more than one.
     --tag NAME       Posts: a tag, lowercase and hyphenated. Repeat for more than one.
     --under PAGE     Collections: list it on the landing page at /PAGE/ (one with
                      note_collections:, such as geometry) instead of in the menu and on the
@@ -282,7 +281,7 @@ if args.empty? || args.include?("--help") || args.include?("-h")
   exit 0
 end
 
-options = { categories: [], tags: [] }
+options = { tags: [] }
 positional = []
 until args.empty?
   arg = args.shift
@@ -295,10 +294,12 @@ until args.empty?
     value = args.shift
     fail_with("--under needs a landing page's name, e.g. --under geometry.") if value.nil? || value.start_with?("-")
     options[:under] = value.delete_prefix("/").delete_suffix("/")
-  when "--category", "--tag"
+  when "--tag"
     value = args.shift
-    fail_with("#{arg} needs a name, e.g. #{arg} algebra.") if value.nil? || value.start_with?("-")
-    (arg == "--tag" ? options[:tags] : options[:categories]) << value
+    fail_with("--tag needs a name, e.g. --tag rings.") if value.nil? || value.start_with?("-")
+    options[:tags] << value
+  when "--category"
+    fail_with("--category was removed: posts are grouped by tags only. Use --tag instead.")
   when /\A-/
     fail_with("unknown option #{arg}.")
   else
@@ -338,8 +339,7 @@ today = Date.today.iso8601
 # --- note --------------------------------------------------------------------
 
 if kind == "note"
-  fail_with("--category and --tag are for posts only (tags on a note fail the proof).") unless
-    options[:categories].empty? && options[:tags].empty?
+  fail_with("--tag is for posts only (tags on a note fail the proof).") unless options[:tags].empty?
 
   dir = File.join(ROOT, "_#{collection}")
   path = File.join(dir, "#{slug}.md")
@@ -399,14 +399,13 @@ end
 # --- collection --------------------------------------------------------------
 
 if kind == "collection"
-  fail_with("--category and --tag are for posts only.") unless options[:categories].empty? && options[:tags].empty?
+  fail_with("--tag is for posts only.") unless options[:tags].empty?
   create_collection(title, slug, options[:under])
   exit 0
 end
 
 # --- post --------------------------------------------------------------------
 
-options[:categories].each { |c| check_name!("Category", c) }
 options[:tags].each { |t| check_name!("Tag", t) }
 
 path = File.join(ROOT, "_posts", "#{today}-#{slug}.md")
@@ -414,15 +413,13 @@ fail_with("#{rel(path)} already exists. Nothing was written.") if File.exist?(pa
 
 posts = Dir.glob(File.join(ROOT, "_posts", "*.{md,markdown,html}")).map { |f| front_matter(f) }
 known_tags = posts.flat_map { |fm| list_values(fm["tags"]) }.uniq.sort
-known_categories = posts.flat_map { |fm| list_values(fm["categories"]) }.uniq.sort
 
-categories_line = options[:categories].empty? ? "" : "categories: [#{options[:categories].uniq.join(', ')}]\n"
 write_new(path, <<~POST)
   ---
   layout: content
   title: #{yaml_string(title)}
   description: "#{MARKER} one plain-text sentence saying what this post is about, no maths."
-  #{categories_line}tags: [#{options[:tags].uniq.join(', ')}]
+  tags: [#{options[:tags].uniq.join(', ')}]
   ---
 
   #{MARKER} the first paragraph. It becomes the summary in post listings, so keep footnotes out of it.
@@ -431,11 +428,8 @@ write_new(path, <<~POST)
 POST
 
 puts "Created #{rel(path)}."
-puts "Existing categories: #{known_categories.empty? ? '(none)' : known_categories.join(', ')}"
 puts "Existing tags: #{known_tags.empty? ? '(none)' : known_tags.join(', ')}"
-new_categories = options[:categories] - known_categories
 new_tags = options[:tags] - known_tags
-puts "New categories (check they aren't near-duplicates): #{new_categories.join(', ')}" unless new_categories.empty?
 puts "New tags (check they aren't near-duplicates): #{new_tags.join(', ')}" unless new_tags.empty?
 puts "Tag it exercises if it works through a textbook exercise." unless options[:tags].include?("exercises")
 puts

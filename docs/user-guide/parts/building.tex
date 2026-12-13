@@ -57,6 +57,8 @@ scripts have run, and scrolls it once. It reports:
     which hides the closing delimiter;
   \item script errors, console errors and files that failed to load.
 \end{itemize}
+It skips the redirect pages that \Verb|redirect_from:| writes (\cref{sec:moving}): they have no
+content, and they send the browser to the live site, where a page moved in this build isn't yet.
 Each problem is one line, naming the page, the \Verb|##| section and the TeX. On a copy of the site
 with one of each mistake:
 

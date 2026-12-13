@@ -49,8 +49,9 @@ toc_sticky: true
 - **`order`:** keep it unique: two notes with the same `order` give the pager an arbitrary order, with
   no warning.
 - **Posts:** file `_posts/YYYY-MM-DD-slug.md`; a future date means the post isn't built at all.
-  `categories:` become part of the URL. Posts get no `status` by default. Don't put a footnote in a
-  post's first paragraph: it becomes the excerpt in listings.
+  The URL is `/blog/YEAR/MONTH/SLUG/`. Don't use `categories:` (it stops the build); group posts with
+  tags. When a page or post moves, add `redirect_from:` with its old URL. Posts get no `status` by
+  default. Don't put a footnote in a post's first paragraph: it becomes the excerpt in listings.
 - **Tags** are for posts only (a tag on a note fails the proof), lowercase and hyphenated. Tag a post
   `exercises` if it works through a textbook exercise: `/exercises/` lists posts by that tag.
 - **`mathjax: false`** is set on pages with no maths (home, About, Blog, Reference, index pages, Tags,

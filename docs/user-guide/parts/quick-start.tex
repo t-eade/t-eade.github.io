@@ -58,13 +58,12 @@ Recent changes at the end of the page (\cref{sec:citations,sec:changes}).
 A post is a dated blog entry. This walks through a post that solves an exercise.
 
 \begin{enumerate}[1.]
-  \item \textbf{Create the post}, giving any categories and tags with \Verb|--category| and
-    \Verb|--tag|, once per name:
+  \item \textbf{Create the post}, giving any tags with \Verb|--tag|, once per name:
 \begin{shell}
-ruby _scripts/new.rb post "Units in a Product of Rings" --category algebra --tag rings --tag exercises
+ruby _scripts/new.rb post "Units in a Product of Rings" --tag rings --tag exercises
 \end{shell}
     It creates \Verb|_posts/2026-12-10-units-in-a-product-of-rings.md|, dated today (the date in the
-    file name is the post's date), and lists the tags and categories already in use, so you reuse
+    file name is the post's date), and lists the tags already in use, so you reuse
     them rather than inventing near-duplicates:
     \example{text}{new-post-output.txt}
     \begin{pitfall}[Future dates]
@@ -72,16 +71,16 @@ ruby _scripts/new.rb post "Units in a Product of Rings" --category algebra --tag
       appears on the day of its date, at the next build. The command always uses today's date.
     \end{pitfall}
   \item \textbf{Replace every \Verb|PLACEHOLDER:|}: the plain-text \Verb|description|, the first
-    paragraph and the heading. To change categories or tags later, edit the front matter.
+    paragraph and the heading. To change the tags later, edit the front matter.
     \begin{itemize}
-      \item \textbf{Categories} become part of the URL: with \Verb|categories: [algebra]| the post is
-        at \Verb|/algebra/2026/12/10/units-in-a-product-of-rings.html|, and without them at
-        \Verb|/2026/12/10/units-in-a-product-of-rings.html|.
+      \item \textbf{The URL} is \Verb|/blog/YEAR/MONTH/SLUG/|, from the date and the rest of the file
+        name: \Verb|/blog/2026/12/units-in-a-product-of-rings/|. Renaming the file or changing its
+        date moves the post (\cref{sec:moving}).
       \item \textbf{Tags} are lowercase and hyphenated. Tag the post \Verb|exercises| if it works
         through a textbook exercise: \Verb|/exercises/| lists posts with that tag.
     \end{itemize}
   \item \textbf{Write the first paragraph carefully.} It becomes the summary in every list of posts
-    (Tags, Categories, ``You may also enjoy''). Don't put a footnote in it: the footnote's text is
+    (Blog, Exercises, Tags, ``You may also enjoy''). Don't put a footnote in it: the footnote's text is
     pulled into those summaries (\cref{sec:footnotes}).
   \item \textbf{Preview, run the proof, commit and push,} as for a note (steps 5--8 above).
 \end{enumerate}
@@ -95,10 +94,10 @@ The example file \Verb|post-new.md| is a finished post with an exercise and solu
 \example{html+jinja}{post-new.md}
 
 The defaults give every post the \Verb|content| layout, the date and reading time under the title,
-tags and categories at the end, the theme's Previous/Next buttons and related posts.
+tags at the end, the theme's Previous/Next buttons and related posts.
 
 \shot[0.6\linewidth]{post-header}{A post's title, date and reading time.}{fig:post-header}
-\shot{post-footer}{The end of a post: tags, categories, ``Updated'' and the Previous/Next buttons.}{fig:post-footer}
+\shot{post-footer}{The end of a post: tags, ``Updated'' and the Previous/Next buttons.}{fig:post-footer}
 
 \begin{note}[Status on posts]
 Posts don't get a \Verb|status| by convention, but the badge works on them too.

@@ -7,6 +7,7 @@ gem "minimal-mistakes-jekyll", "~> 4.28"
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
   gem "jekyll-include-cache", "~> 0.2"
+  gem "jekyll-redirect-from", "~> 0.16"
 end
 
 # Windows and JRuby have no zoneinfo files, so bundle the time zone data
