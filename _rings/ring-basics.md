@@ -1,18 +1,22 @@
 ---
 layout: content
-title: Ring Basics
+title: "Ring Basics"
 permalink: /algebra/rings/ring-basics/
-excerpt: "Ring definitions, polynomial rings, ring homomorphisms, the category of rings, products of rings, ideals, quotient rings and canonical decomposition."
+toc: true
+toc_sticky: true
+excerpt: "Covers the definition of a ring and provides some important examples."
 status: stub
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-13
 order: 1
+published: false
 ---
 
-<!-- <figure class="diagram-figure">
-<img
-src="{{ '/assets/diagrams/svg/diagram.svg' | relative_url }}"
-alt="Description"
-class="diagram-small">
-</figure> -->
+PLACEHOLDER: an introductory paragraph.
 
-This page will be dedicated to notes on rings.
+## Definitions
+
+PLACEHOLDER: write this section, or rename it.
+
+## Examples
+
+PLACEHOLDER: write this section, or rename it.

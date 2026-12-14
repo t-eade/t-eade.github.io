@@ -1,18 +1,22 @@
 ---
 layout: content
-title: Group Basics
+title: "Group Basics"
 permalink: /algebra/groups/group-basics/
-excerpt: "Group definitions, group homomorphisms, the associated category, abelian groups, free groups, subgroups, quotient groups, Lagrange's theorem and group actions."
-status: stub
-last_modified_at: 2026-12-09
+toc: true
+toc_sticky: true
+excerpt: "Defines what a group is and gives some examples."
+status: in-progress
+last_modified_at: 2026-12-13
 order: 1
+published: false
 ---
 
-<!-- <figure class="diagram-figure">
-<img
-src="{{ '/assets/diagrams/svg/diagram.svg' | relative_url }}"
-alt="Description"
-class="diagram-small">
-</figure> -->
+PLACEHOLDER: an introductory paragraph.
 
-This page will be dedicated to notes on groups.
+## Definitions
+
+PLACEHOLDER: write this section, or rename it.
+
+## Examples
+
+PLACEHOLDER: write this section, or rename it.

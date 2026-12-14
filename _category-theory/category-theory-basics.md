@@ -265,32 +265,34 @@ We will give a few more important examples before moving on to exercises.
 
 </div>
 
-<!--### Exercises
+### Exercises
 
 This section now rounds itself off with some exercises that I encourage you to complete before moving on.
 
-<div class="exercise" id="exr-z-poset" markdown="1">
+<div class="exercise" id="exr-zposet" markdown="1">
 
-**$\Z$ as a poset**
+Show how we may visualise $\Z$ with the typical $\leq$ relation as a category.
 
-Show how we may consider $\Z$ with the typical $\leq$ relation as a [poset category](#ex-cat-poset).
-
-<details class="solution" id="sol-z-poset" markdown="1">
+<details class="solution" id="sol-zposet" markdown="1">
 
 <summary>Solution</summary>
 
-This is a solution.
+Clearly, $\leq$ provides a {% include term.html key="poset" text="poset" %} (or more generally, a {% include term.html key="preorder" text="preorder" %}) structure on $\Z$, and thus $(\Z,\leq)$ may be viewed as a category as seen in our [example](#ex-cat-poset). The structure of morphisms in the category $(\Z,\leq)$ may be visualised as an ascending chain of arrows as shown in the figure below.
 
-<figure class="diagram-figure">
+<figure class="diagram-figure" id="fig-zposet">
 <img
 src="{{ '/assets/diagrams/svg/category-theory/zposet-visual.svg' | relative_url }}"
 alt="Visualisation of the set of integers as a poset category."
 class="diagram-full">
 </figure>
 
+Morphisms like $-1\rightarrow2$ are established as the composition of all the arrows lying between the two numbers.
+
+Admittedly, this is not a difficult exercise and is really here to establish visualising categories as a spread of objects with arrows between them representing morphisms.
+
 </details>
 
-</div>-->
+</div>
 
 <!--## Constructions
 
